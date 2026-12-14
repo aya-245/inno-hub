@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% if form.instance.id %}
+        <h1> Update User </h1>
+
+        <form method="post">
+            {% csrf_token %}
+            {{form}}
+            <button> Update </button>
+        </form>
+    {% endif %}
+{% endblock content %}
+

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Profile</h1>
+    <p><b>CPR:</b> {{user.cpr}}</p>
+    <p><b>Name:</b> {{user.name}}</p>
+    <p><b>Email:</b> {{user.email}}</p>
+    <p><b>Role:</b> {{user.role}}</p>
+
+    <a href="/users/{{user.id}}/update/">Update</a>
+
+    <form action="/users/{{user.id}}/delete/" method='POST'>
+        {% csrf_token %}
+        <button>Delete</button>
+    </form>
+{% endblock content %}

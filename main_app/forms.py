@@ -22,6 +22,11 @@ class SignUpForm(UserCreationForm):
         model = get_user_model()
         fields = ['cpr', 'name', 'email']
 
+class UserUpdateForm(forms.ModelForm):
+    class Meta:
+        model = get_user_model()
+        fields = ["name", "email"]
+
 # team
 
 
