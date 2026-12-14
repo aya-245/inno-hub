@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>All Awards</h1>
+
+    <a href="/awards/create/">Create Award</a>
+
+    {% for award in awards %}
+        <p>Name: {{award.name}}</p>
+        <p>Competition: {{award.competition_id.name}}</p>
+        <p>Team: {{award.team_id.name}}</p>
+
+        <form action="/awards/{{one_award.id}}/delete/" method="post">
+            {% csrf_token %}
+            <button>Delete Award</button>
+        </form>
+
+        {% empty %}
+        <p>No Awards Yet</p>
+    {% endfor %}
+
+{% endblock content %}
