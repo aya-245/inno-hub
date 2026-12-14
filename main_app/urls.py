@@ -1,6 +1,6 @@
 # from django.contrib.auth import views as auth_views
 from django.urls import path
-from .views import views, users_views
+from .views import views, users_views, awards_views
 
 urlpatterns = [
     path('', views.home, name='home'),
@@ -14,10 +14,10 @@ urlpatterns = [
 
 
     # award routes
-
-
-
-
+    path('awards/', awards_views.AwardListView.as_view()),
+    path('awards/create/', awards_views.AwardCreateView.as_view()),
+    path('awards/<int:award_id>/update/', awards_views.AwardUpdateView.as_view()),
+    path('awards/', awards_views.AwardDeleteView.as_view())
 
     # user routes
     path('users/<int:user_id>/', users_views.UserDetails.as_view()),
