@@ -13,11 +13,14 @@ class CustomUser(AbstractUser):
         TEAMLEAD = "TeamLead", "TeamLead"
         PARTICIPANT = "Participant", "Participant"
 
-    cpr = models.IntegerField(unique=True)
+    cpr = models.CharField("CPR", max_length=9, unique=True)
     name = models.CharField(max_length=100)
     email = models.EmailField()
     role = models.CharField(max_length=20, choices=Roles.choices, default=Roles.PARTICIPANT)
     accepted = models.BooleanField(default=False)
+
+    username = None
+    USERNAME_FIELD = "cpr"
 
     def __str__(self):
         return self.name
@@ -52,7 +55,7 @@ class Competition(models.Model):
         MinValueValidator(-180)
     ])
     start_date = models.DateField()
-    desctiption = models.TextField()
+    description = models.TextField()
     comp_image =  models.ImageField(upload_to='book_covers/', blank=True, null=True)
     is_open = models.BooleanField()
     comp_Admin = models.ForeignKey(get_user_model(), on_delete=models.SET_NULL, null=True, related_name='competitions_created')

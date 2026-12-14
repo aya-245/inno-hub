@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Criteria</h1>
+    <a href="/criteria/create/">Create Criteria</a>
+
+    {% for oneCriteria in criteria %}
+        <div>
+            <a href="/criteria/{{oneCriteria.id}}">{{ oneCriteria.criteria }}</a>
+            <span>Max rating: {{ oneCriteria.max_rating }}</span>
+            <a href="/criteria/{{oneCriteria.id}}/edit/">Edit</a>
+        </div>
+    {% empty %}
+        <p>No criteria have been created yet.</p>
+    {% endfor %}
+{% endblock content %}
