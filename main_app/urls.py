@@ -1,9 +1,46 @@
 # from django.contrib.auth import views as auth_views
 from django.urls import path
-from . import views
+from .views import views, users_views
 
 urlpatterns = [
     path('', views.home, name='home'),
-    path('signup/', views.signup),
+    path('signup/', users_views.SignUpView.as_view()),
     path('dashboard/', views.dashboard),
+
+    # competition routes
+
+
+
+
+
+    # award routes
+
+
+
+
+
+    # user routes
+    path('users/<int:user_id>/', users_views.UserDetails.as_view()),
+    path('users/<int:user_id>/update/', users_views.UpdateUserView.as_view()),
+    path('users/<int:user_id>/delete/', users_views.DeleteUserView.as_view())
+
+
+    # team routes
+
+
+
+
+
+    # evaluation routes
+
+
+
+
+
+    # critera routes
+
+
+
+
+
 ]
