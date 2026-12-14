@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Evaluations</h1>
+    <a href="/evaluations/create/">Create Evaluation</a>
+
+    {% for oneEvaluation in evaluations %}
+        <div>
+            <a href="/evaluations/{{oneEvaluation.id}}">{{ oneEvaluation.criteria }}</a>
+            <span>Max rating: {{ oneEvaluation.max_rating }}</span>
+            <a href="/evaluations/{{oneEvaluation.id}}/edit/">Edit</a>
+        </div>
+    {% empty %}
+        <p>No evaluations have been created yet.</p>
+    {% endfor %}
+{% endblock content %}

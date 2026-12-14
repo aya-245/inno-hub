@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>Criteria Details</h1>
+
+    <p>Name: {{criteria.criteria}}</p>
+    <p>Max Rating: {{criteria.max_rating}}</p>
+    <a href="/criteria/{{criteria.id}}/edit/">Edit Criteria</a>
+    <form action="/criteria/{{criteria.id}}/delete/" method="post">
+        {% csrf_token %}
+        <button>Delete Criteria</button>
+    </form>
+
+{% endblock content %}
