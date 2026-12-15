@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Judge Dashboard</h1>
+    <h2>Overview</h2>
+
+    <p>Assigned Teams: {{assigned_teams_count}}</p>
+    <p>Pending Evaluations: {{pending_teams_count}}</p>
+    <p>Submitted Evaluations: {{evaluations_count}}</p>
+
+    <hr>
+
+    <h2>My Assigned Teams</h2>
+    {% for team in assigned_teams %}
+        <h3>{{team.name}}</h3>
+
+        <p>Project: {{team.project_title}}</p>
+        <p>Competition: {{team.competition_id.name}}</p>
+        <p>Team Leader: {{team.leader.name}}</p>
+
+        {% if team.id in evaluated_team_ids %}
+            <p>Already Evaluated</p>
+        {% else %}
+            <p>Pending Evaluation</p>
+        {% endif %}
+
+    {%empty%}
+        <p>You have no assigned teams yet</p>
+    
+    {% endfor %}
+    
+    <h2>Evaluation Criteria</h2>
+    {% for one_criteria in criteria %}
+        <p>{{one_criteria.criteria}}</p>
+        <p>Maximum Ratin: {{one_criteria.max_rating}}</p>
+    
+    {%empty%}
+        <p>No evaluation criteria available</p>
+    
+    {% endfor %}
+
+{% endblock content %}

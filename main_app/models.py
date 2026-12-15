@@ -74,9 +74,11 @@ class Team(models.Model):
     competition_id = models.ForeignKey(Competition, on_delete=models.CASCADE, related_name='competition_teams')
     project_title = models.CharField(max_length=100)
     project_description = models.TextField()
-    accepeted_status = models.CharField(max_length=50, default='pending')
+    accepted = models.BooleanField(default=False)
     total_points = models.PositiveIntegerField(default=0)
     booth_number = models.PositiveIntegerField(null=True, blank=True)
+    assigned_judges = models.ManyToManyField(get_user_model(), related_name='assigned_teams', blank=True)
+
 
     def __str__(self):
         return self.name
