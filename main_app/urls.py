@@ -1,6 +1,6 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path
-from .views import views, users_views, awards_views, teams_views, criteria_views, evaluation_views, competitions_views
+from .views import views, users_views, awards_views, teams_views, criteria_views, evaluation_views, competitions_views, dashboard_views
 
 urlpatterns = [
     path('', views.home, name='home'),
@@ -15,10 +15,11 @@ urlpatterns = [
     path('competitions/<int:competition_id>/delete/', competitions_views.CompetitionDeleteView.as_view()),
 
     # award routes
-    path('awards/', awards_views.AwardListView.as_view()),
-    path('awards/create/', awards_views.AwardCreateView.as_view()),
+    path('competitions/<int:competition_id>/awards/', awards_views.AwardListView.as_view()),
+    path('competitions/<int:competition_id>/awards/create/', awards_views.AwardCreateView.as_view()),
     path('awards/<int:award_id>/update/', awards_views.AwardUpdateView.as_view()),
-    path('awards/', awards_views.AwardDeleteView.as_view()),
+    path('awards/<int:award_id>/delete/', awards_views.AwardDeleteView.as_view()),
+    path('awards/<int:award_id>/assign-team/', awards_views.AssignWiningTeam.as_view()),
 
     # user routes
     path('users/<int:user_id>/', users_views.UserDetails.as_view()),
@@ -28,7 +29,7 @@ urlpatterns = [
 
     # team routes
     path('teams/', teams_views.TeamListView.as_view()),
-    path('competitions/<int:competition_id>/teams/new/', teams_views.CreateTeamView.as_view()),
+    path('competitions/<int:competition_id>/teams/create/', teams_views.CreateTeamView.as_view()),
     path('teams/<int:team_id>/', teams_views.TeamDetailsView.as_view()),
     path('teams/<int:team_id>/update/', teams_views.UpdateTeamView.as_view()),
     path('teams/<int:team_id>/accept/', teams_views.AcceptTeam.as_view()),
@@ -50,4 +51,7 @@ urlpatterns = [
     path('criteria/<int:criteria_id>/', criteria_views.CriteriaDetailView.as_view()),
     path('criteria/<int:criteria_id>/edit/', criteria_views.CriteriaUpdateView.as_view()),
     path('criteria/<int:criteria_id>/delete/', criteria_views.CriteriaDeleteView.as_view()),
+
+    # dashboards routes
+    path('compAdmin/dashboard/', dashboard_views.CompetitionAdminDashboardView.as_view()),
 ]
