@@ -14,19 +14,26 @@ class CompetitionForm(forms.ModelForm):
 class AwardForm(forms.ModelForm):
     class Meta:
         model = Award
-        fields = ['competition_id', 'name', 'team_id']
+        fields = ['name']
         labels = {
-            'competition_id': 'Competition',
             'name': 'Award Name',
-            'team_id': 'Team',
         }
         help_texts = {
-            'competition_id': 'Select the competition where this award is given.',
-            'name': 'Visible on team certificates and public leaderboard.',
-            'team_id': 'The team receiving this award.',
+            'name': 'Visible on team certificates and public leaderboard.'
         }
         widgets = {
             'name': forms.TextInput(attrs={'placeholder': 'e.g., Best AI Innovation Award'}),
+        }
+
+class AsignWiningTeam(forms.ModelForm):
+    class Meta:
+        model = Award
+        fields = ['team_id']
+        labels = {
+            'team_id': 'Team',
+        }
+        help_texts = {
+            'team_id': 'The team receiving this award.',
         }
 
 # user

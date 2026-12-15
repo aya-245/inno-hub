@@ -108,7 +108,7 @@ class Member(models.Model):
 class Award(models.Model):
     competition_id = models.ForeignKey(Competition, on_delete=models.CASCADE, related_name='awards')
     name = models.CharField(max_length=150)
-    team_id = models.ForeignKey(Team, on_delete=models.CASCADE, related_name='awards')
+    team_id = models.ForeignKey(Team, on_delete=models.CASCADE, related_name='awards', null=True)
 
     def __str__(self):
         return self.name
