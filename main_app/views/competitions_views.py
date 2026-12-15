@@ -12,7 +12,7 @@ class CompetitionCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView)
     success_url = '/competitions/'
 
     def test_func(self):
-            return self.request.user.role in (CustomUser.Roles.COMPADMIN) and self.request.user.accepted
+            return self.request.user.role == CustomUser.Roles.COMPADMIN and self.request.user.accepted
 
     def form_valid(self, form):
         form.instance.comp_Admin = self.request.user

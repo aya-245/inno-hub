@@ -1,8 +1,10 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.views.generic import CreateView, DetailView, UpdateView, DeleteView
 from django.contrib.auth import logout
 from django.shortcuts import redirect
+from django.views import View
 
+from ..models import CustomUser
 from django.contrib.auth import get_user_model
 from ..forms import SignUpForm, UserUpdateForm
 
@@ -24,7 +26,9 @@ class SignUpView(CreateView):
     success_url = '/auth/login'
 
     def form_valid(self, form):
-        form.instance.accepted = True
+        form.instance.accepted = form.cleaned_data['role'] in (
+            CustomUser.Roles.PARTICIPANT
+        )
         return super().form_valid(form)
 
 
@@ -58,3 +62,28 @@ class DeleteUserView(LoginRequiredMixin, DeleteView):
         user.save(update_fields=["is_active"])
         logout(self.request)
         return redirect(self.success_url)
+
+
+# accepting/rejecting role request
+class AcceptRoleRequest(LoginRequiredMixin, UserPassesTestMixin, View):
+    def test_func(self):
+        return self.request.user.role == CustomUser.Roles.ADMIN
+
+    def post(self):
+        user = get_user_model().objects.get(id= self.kwargs['user_id'])
+        user.accepted = True
+        user.save(update_fields=['accepted'])
+        return redirect('/dashboard/admin')
+
+class RejecttRoleRequest(LoginRequiredMixin, UserPassesTestMixin, View):
+    def test_func(self):
+        return self.request.user.role == CustomUser.Roles.ADMIN
+
+
+    def post(self):
+        user = get_user_model().objects.get(id= self.kwargs['user_id'])
+        user.role = CustomUser.Roles.PARTICIPANT
+        user.accepted = True
+        user.save(update_fields=['accepted', 'role'])
+        return redirect('/dashboard/admin')
+     

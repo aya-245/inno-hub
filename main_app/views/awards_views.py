@@ -12,7 +12,7 @@ class AwardCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     form_class = AwardForm
 
     def test_func(self):
-        return self.request.user.role in (CustomUser.Roles.COMPADMIN) and self.request.user.accepted
+        return self.request.user.role == CustomUser.Roles.COMPADMIN and self.request.user.accepted
 
     def form_valid(self, form):
         form.instance.competition_id = Competition.objects.get(id=self.kwargs['competition_id'])
