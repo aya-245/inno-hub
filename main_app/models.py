@@ -55,7 +55,7 @@ class Competition(models.Model):
     ], null=True)
     start_date = models.DateField()
     description = models.TextField()
-    comp_image =  models.ImageField(upload_to='book_covers/', blank=True, null=True)
+    comp_image =  models.ImageField(upload_to='event_images/', blank=True, null=True)
     is_open = models.BooleanField()
     comp_Admin = models.ForeignKey(get_user_model(), on_delete=models.SET_NULL, null=True, related_name='competitions_created')
 

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Competition Admin Dashboard</h1>
+    <h2>Overview</h2>
+
+    <p>My Competitions: {{competitions_count}}</p>
+    <p>Open Competitions: {{open_competitions_count}}</p>
+    <p>Total Teams: {{teams_count}}</p>
+    <p>Total Awards: {{awards_count}}</p>
+
+    <hr>
+
+    <h2>Requests</h2>
+
+    <h3>Pending Judges: {{pending_judges_count}}</h3>
+    {% for judge in pending_judges %}
+        <p>{{judge.name}} - {{judge.email}}</p>
+    {%empty%}
+        <p>No pending judge requests</p>
+    {% endfor %}
+    
+    <h3>Pending Projects: {{pending_projects_count}}</h3>
+    {% for team in pending_projects %}
+        <p>Team: {{team.name}}</p>
+        <p>Project: {{team.project_title}}</p>
+        <p>Competition: {{team.competition_id.name}}</p>
+    {%empty%}
+        <p>No pending projects</p>
+    {% endfor %}
+
+    <h2>My Competitions</h2>
+
+    <a href="/competitions/create">Create Competition</a>
+
+    {% for competition in competitions %}
+        <p>Name: {{competition.name}}</p>
+        <p>Location: {{competition.location}}</p>
+
+        <a href="/competitions/{{competition.id}}"> See Details</a>
+
+        <hr>
+
+    {%empty%}
+        <p>You haven't created any competitions yet</p>
+    {% endfor %}
+
+    <a href="/competitions/">Manage all competitions</a>
+    <br>
+    <a href="/awards/">Manage Awards</a>
+{% endblock content %}

@@ -1,4 +1,145 @@
-nav{
+:root {
+    --bg-cream: #F2EFE9;
+    --teal-dark: #14403E;
+    --burgundy: #6E1423;
+    --burgundy-hover: #570F1B;
+    --border-muted: #9BA3A0;
+    --text-dark: #1A2421;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Navbar Container */
+.navbar {
     display: flex;
-    gap:20px
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem 2.5rem;
+    background-color: var(--bg-cream);
+    border-top: 6px solid var(--teal-dark); /* Matches top dark frame border */
+    border-bottom: 1px solid rgba(20, 64, 62, 0.15);
+}
+
+/* Left Brand Logo */
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--teal-dark);
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+}
+
+/* Center Pill Search Bar */
+.nav-search {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 340px;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--border-muted);
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.35);
+    color: #5C6663;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-search:focus-within {
+    border-color: var(--teal-dark);
+    background-color: #FFFFFF;
+}
+
+.nav-search input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.875rem;
+    color: var(--text-dark);
+}
+
+.nav-search input::placeholder {
+    color: #6E7875;
+}
+
+/* Right Action Buttons Group */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+/* Shared Button Base */
+.btn-primary,
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    line-height: 1.2;
+}
+
+/* Solid Burgundy Button ("Host Competition" / "Dashboard") */
+.btn-primary {
+    background-color: var(--burgundy);
+    color: #FFFFFF;
+    border: 1px solid var(--burgundy);
+}
+
+.btn-primary:hover {
+    background-color: var(--burgundy-hover);
+    border-color: var(--burgundy-hover);
+}
+
+/* Outlined Button ("Sign In / Register" / "Logout") */
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-dark);
+    border: 1px solid var(--teal-dark);
+}
+
+.btn-outline:hover {
+    background-color: var(--teal-dark);
+    color: #FFFFFF;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 1rem 1.25rem;
+    }
+
+    .nav-search {
+        order: 3;
+        max-width: 100%;
+    }
 }
