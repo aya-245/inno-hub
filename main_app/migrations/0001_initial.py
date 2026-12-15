@@ -92,6 +92,7 @@ class Migration(migrations.Migration):
                 ('project_title', models.CharField(max_length=100)),
                 ('project_description', models.TextField()),
                 ('accepted', models.BooleanField(default=False)),
+                ('accepeted_status', models.CharField(default='pending', max_length=50)),
                 ('total_points', models.PositiveIntegerField(default=0)),
                 ('booth_number', models.PositiveIntegerField(blank=True, null=True)),
                 ('assigned_judges', models.ManyToManyField(blank=True, related_name='assigned_teams', to=settings.AUTH_USER_MODEL)),
@@ -127,7 +128,7 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('name', models.CharField(max_length=150)),
                 ('competition_id', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='awards', to='main_app.competition')),
-                ('team_id', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='awards', to='main_app.team')),
+                ('team_id', models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, related_name='awards', to='main_app.team')),
             ],
             options={
                 'db_table': 'award',

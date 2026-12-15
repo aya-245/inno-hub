@@ -1,5 +1,5 @@
 from django import forms
-from .models import Competition, Criteria, Award, Team, Evaluation
+from .models import Competition, Criteria, Award, Team, Evaluation, CustomUser
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import ValidationError
@@ -14,31 +14,54 @@ class CompetitionForm(forms.ModelForm):
 class AwardForm(forms.ModelForm):
     class Meta:
         model = Award
-        fields = ['competition_id', 'name', 'team_id']
+        fields = ['name']
         labels = {
-            'competition_id': 'Competition',
             'name': 'Award Name',
-            'team_id': 'Team',
         }
         help_texts = {
-            'competition_id': 'Select the competition where this award is given.',
-            'name': 'Visible on team certificates and public leaderboard.',
-            'team_id': 'The team receiving this award.',
+            'name': 'Visible on team certificates and public leaderboard.'
         }
         widgets = {
             'name': forms.TextInput(attrs={'placeholder': 'e.g., Best AI Innovation Award'}),
         }
 
+class AsignWiningTeam(forms.ModelForm):
+    class Meta:
+        model = Award
+        fields = ['team_id']
+        labels = {
+            'team_id': 'Team',
+        }
+        help_texts = {
+            'team_id': 'The team receiving this award.',
+        }
+
 # user
 class SignUpForm(UserCreationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['role'].choices = [
+            (value, label)
+            for value, label in CustomUser.Roles.choices
+            if value != CustomUser.Roles.ADMIN
+        ]
+
     class Meta(UserCreationForm.Meta):
         model = get_user_model()
-        fields = ['cpr', 'name', 'email']
+        fields = ['cpr', 'name', 'email', 'role']
+
+    def clean_role(self):
+        role = self.cleaned_data["role"]
+        if role == CustomUser.Roles.ADMIN:
+            raise ValidationError("This role isn't available.")
+        return role
+    
 
 class UserUpdateForm(forms.ModelForm):
     class Meta:
         model = get_user_model()
         fields = ["name", "email"]
+    
 
 # team
 class TeamForm(forms.ModelForm):
