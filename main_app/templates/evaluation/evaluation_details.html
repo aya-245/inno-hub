@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>Evaluation Details</h1>
+
+    <p>Team Name: {{evaluation.team_id}}</p>
+    <p>Rating: {{evaluation.rating}}</p>
+    <a href="/evaluations/{{evaluation.id}}/edit/">Edit Evaluation</a>
+    <form action="/evaluations/{{evaluation.id}}/delete/" method="post">
+        {% csrf_token %}
+        <button>Delete Evaluation</button>
+    </form>
+
+{% endblock content %}

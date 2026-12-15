@@ -28,8 +28,10 @@ class UserUpdateForm(forms.ModelForm):
         fields = ["name", "email"]
 
 # team
-
-
+class TeamForm(forms.ModelForm):
+    class Meta:
+        model = Team
+        fields = ['name', 'project_title', 'project_description', 'members']
 
 # evaluation
 class EvaluationForm(forms.ModelForm):
