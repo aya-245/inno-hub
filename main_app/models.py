@@ -48,11 +48,11 @@ class Competition(models.Model):
     latitude = models.IntegerField(validators=[
         MaxValueValidator(90),
         MinValueValidator(-90)
-    ])
+    ],null=True)
     longitude = models.IntegerField(validators=[
         MaxValueValidator(180),
         MinValueValidator(-180)
-    ])
+    ], null=True)
     start_date = models.DateField()
     description = models.TextField()
     comp_image =  models.ImageField(upload_to='book_covers/', blank=True, null=True)
