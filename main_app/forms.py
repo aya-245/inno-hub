@@ -14,7 +14,12 @@ class CompetitionForm(forms.ModelForm):
 class AwardForm(forms.ModelForm):
     class Meta:
         model = Award
-        fields = ['competition_id', 'name', 'team_id']
+        fields = ['name']
+
+class AsignWiningTeam(forms.ModelForm):
+    class Meta:
+        model = Award
+        fields = ['team_id']
 
 # user
 class SignUpForm(UserCreationForm):
