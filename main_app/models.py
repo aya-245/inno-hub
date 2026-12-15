@@ -48,11 +48,11 @@ class Competition(models.Model):
     latitude = models.IntegerField(validators=[
         MaxValueValidator(90),
         MinValueValidator(-90)
-    ])
+    ],null=True)
     longitude = models.IntegerField(validators=[
         MaxValueValidator(180),
         MinValueValidator(-180)
-    ])
+    ], null=True)
     start_date = models.DateField()
     description = models.TextField()
     comp_image =  models.ImageField(upload_to='book_covers/', blank=True, null=True)
@@ -74,7 +74,7 @@ class Team(models.Model):
     competition_id = models.ForeignKey(Competition, on_delete=models.CASCADE, related_name='competition_teams')
     project_title = models.CharField(max_length=100)
     project_description = models.TextField()
-    accepeted = models.BooleanField(default=False)
+    accepeted_status = models.CharField(max_length=50, default='pending')
     total_points = models.PositiveIntegerField(default=0)
     booth_number = models.PositiveIntegerField(null=True, blank=True)
 

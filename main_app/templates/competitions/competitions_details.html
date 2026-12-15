@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Competition Details</h1>
+    {% if competition.comp_image %}
+        <img src="{{competition.comp_image.url}}" alt="competition image">
+    {% endif %}
+
+    <p>Name: {{competition.name}}</p>
+    <p>Location: {{competition.location}}</p>
+    <p>Start Date: {{competition.start_date}}</p>
+    <p>Description: {{competition.description}}</p>
+    <p>Organizer: {{competition.comp_Admin.name}}</p>
+
+    {% if competition.is_open %}
+        <p>Status: Open</p>
+    {% else %}
+        <p>Status: Closed</p>
+    {% endif %}
+
+    <a href="/competitions/{{competition.id}}/edit/">Edit Competition</a>
+    <form action="/competitions/{{competition.id}}/delete/" method="post">
+        {% csrf_token %}
+        <button>Delete Competition</button>
+    </form>
+
+    <a href="/competitions/">Back to Competitions</a>
+{% endblock content %}

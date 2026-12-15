@@ -1,9 +1,13 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
 from django.db.models import Q
+from django.views.generic import FormView
+from django.shortcuts import get_object_or_404, redirect
+from django.views import View
+from functools import cached_property
 
-from ..models import Team, CustomUser
-from ..forms import TeamForm
+from ..models import Team, CustomUser, Competition
+from ..forms import TeamForm, AddMemberForm
 
 
 class TeamAccessMixin(LoginRequiredMixin):
@@ -25,19 +29,19 @@ class TeamListView(TeamAccessMixin, ListView):
 
 class TeamDetailsView(TeamAccessMixin, DetailView):
     model = Team
-    template_name = 'teams/team_detail.html'
+    template_name = 'teams/team_details.html'
     pk_url_kwarg = 'team_id'
     context_object_name = 'team'
 
     
 # create
-class CreateTeamView(LoginRequiredMixin, UserPassesTestMixin, CreateView):    
+class CreateTeamView(LoginRequiredMixin, CreateView):    
     model = Team
     form_class = TeamForm
     template_name = 'teams/team_form.html'
 
     def form_valid(self, form):
-        form.instance.competition_id = self.kwargs["competition_id"]
+        form.instance.competition_id = Competition.objects.get(id=self.kwargs['competition_id'])
         form.instance.leader = self.request.user
         form.instance.status = "pending"
 
@@ -81,3 +85,66 @@ class DeleteTeamView(LoginRequiredMixin, DeleteView):
 
     def get_queryset(self):
         return super().get_queryset().filter(leader=self.request.user)
+
+# member management
+class AddMemberView(LoginRequiredMixin, FormView):
+    form_class = AddMemberForm
+    template_name = 'teams/add_member.html'
+
+    @cached_property
+    def team(self):
+        return get_object_or_404(Team, pk=self.kwargs['team_id'], leader=self.request.user)
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['team'] = self.team
+        return kwargs
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['team'] = self.team
+        return context
+
+    def form_valid(self, form):
+        self.team.members.add(form.member)
+        self.team.number_of_members = self.team.members.count()
+        self.team.save(update_fields=['number_of_members'])
+        return redirect(f'/teams/{self.team.id}/')
+
+
+class RemoveMemberView(LoginRequiredMixin, View):
+    def post(self, request, team_id, member_id):
+        team = get_object_or_404(Team, pk=team_id, leader=request.user)
+        if member_id != team.leader_id:
+            team.members.remove(member_id)
+            team.number_of_members = team.members.count()
+            team.save(update_fields=['number_of_members'])
+        return redirect(f"/teams/{team.id}/")
+
+
+# accepting/rejecting team
+class AcceptTeam(LoginRequiredMixin, View):
+    def test_func(self):
+        team = Team.objects.get(id=self.kwargs['team_id'])
+        return self.request.user.role in (
+            CustomUser.Roles.COMPADMIN
+        ) and self.request.user == team.competition_id.comp_Admin
+    
+    def post(self):
+        team = Team.objects.get(id=self.kwargs['team_id'])
+        team.accepeted = 'accepted'
+        team.save(update_fields=['accepeted'])
+        return redirect(f"/teams/{team.id}/")
+
+class RejectTeam(LoginRequiredMixin, View):
+    def test_func(self):
+        team = Team.objects.get(id=self.kwargs['team_id'])
+        return self.request.user.role in (
+            CustomUser.Roles.COMPADMIN
+        ) and self.request.user == team.competition_id.comp_Admin
+
+    def post(self):
+        team = Team.objects.get(id=self.kwargs['team_id'])
+        team.accepeted = 'rejected'
+        team.save(update_fields=['accepeted'])
+        return redirect(f"/teams/{team.id}/")
