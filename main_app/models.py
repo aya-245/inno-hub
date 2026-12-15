@@ -10,7 +10,6 @@ class CustomUser(AbstractUser):
         ADMIN = "Admin", "Admin"
         JUDGE = "Judge", "Judge"
         COMPADMIN = "CompAdmin", "CompAdmin"
-        TEAMLEAD = "TeamLead", "TeamLead"
         PARTICIPANT = "Participant", "Participant"
 
     cpr = models.CharField("CPR", max_length=9, unique=True)
@@ -20,7 +19,7 @@ class CustomUser(AbstractUser):
     accepted = models.BooleanField(default=False)
 
     username = None
-    USERNAME_FIELD = "cpr"
+    USERNAME_FIELD = 'cpr'
 
     def __str__(self):
         return self.name
@@ -69,14 +68,15 @@ class Competition(models.Model):
 
 class Team(models.Model):
     name = models.CharField(max_length=100)
-    number_of_members = models.PositiveIntegerField()
-    leader = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, related_name='teams_lead')
+    number_of_members = models.PositiveIntegerField(default=0)
+    leader = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='teams_lead')
+    members = models.ManyToManyField(CustomUser, through='Member', related_name='teams', blank=True)
     competition_id = models.ForeignKey(Competition, on_delete=models.CASCADE, related_name='competition_teams')
     project_title = models.CharField(max_length=100)
     project_description = models.TextField()
     accepeted = models.BooleanField(default=False)
-    total_points = models.PositiveIntegerField()
-    booth_number = models.PositiveIntegerField()
+    total_points = models.PositiveIntegerField(default=0)
+    booth_number = models.PositiveIntegerField(null=True, blank=True)
 
     def __str__(self):
         return self.name
@@ -89,9 +89,8 @@ class Team(models.Model):
 
 
 class Member(models.Model):
-    pk = models.CompositePrimaryKey("team_id", "member_id")
-    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name='members')
-    member = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='teams')
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name='memberships')
+    member = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='memberships')
 
     def __str__(self):
         return self.member.name
@@ -100,7 +99,10 @@ class Member(models.Model):
         return f'{self.member.name} is a member of {self.team.name} team'
 
     class Meta:
-        db_table = 'member'
+        db_table = "member"
+        constraints = [
+            models.UniqueConstraint(fields=['team', 'member'], name='unique_team_member')
+        ]
 
 
 class Award(models.Model):

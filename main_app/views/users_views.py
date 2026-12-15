@@ -1,4 +1,3 @@
-from django.urls import reverse
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import CreateView, DetailView, UpdateView, DeleteView
 from django.contrib.auth import logout
@@ -10,7 +9,7 @@ from ..forms import SignUpForm, UserUpdateForm
 # read one
 class UserDetails(LoginRequiredMixin, DetailView):
     model = get_user_model()
-    template_name = 'user/user_details.html'
+    template_name = 'users/user_details.html'
     pk_url_kwarg = 'user_id'
     context_object_name = 'user'
 
@@ -22,14 +21,18 @@ class UserDetails(LoginRequiredMixin, DetailView):
 class SignUpView(CreateView):
     form_class = SignUpForm
     template_name = 'registration/signup.html'
-    success_url = '/'
+    success_url = '/auth/login'
+
+    def form_valid(self, form):
+        form.instance.accepted = True
+        return super().form_valid(form)
 
 
 # update
 class UpdateUserView(LoginRequiredMixin, UpdateView):
     model = get_user_model()
     form_class = UserUpdateForm
-    template_name = 'user/user_form.html'
+    template_name = 'users/user_form.html'
     pk_url_kwarg = 'user_id'
     context_object_name = 'user'
 
@@ -37,7 +40,7 @@ class UpdateUserView(LoginRequiredMixin, UpdateView):
         return super().get_queryset().filter(pk=self.request.user.pk)
 
     def get_success_url(self):
-        return f"/users/{self.object.pk}/"
+        return f'/users/{self.object.pk}/'
 
 
 # delete
@@ -45,6 +48,9 @@ class DeleteUserView(LoginRequiredMixin, DeleteView):
     model = get_user_model()
     pk_url_kwarg = 'user_id'
     success_url = '/'
+
+    def get_queryset(self):
+        return super().get_queryset().filter(pk=self.request.user.pk)
 
     def form_valid(self, form):
         user = self.request.user

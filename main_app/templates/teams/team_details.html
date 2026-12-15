@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Team Details</h1>
+    <p><b>Competition: </b>{{team.competition_id.name}}</p>
+    <p><b>Name:</b> {{team.name}}</p>
+    <p><b>Number Of Members:</b> {{team.number_of_members}}</p>
+    <p><b>Leader:</b> {{team.leader.name}}</p>
+    <p><b>Members: </b><p>
+    <ul>
+        {% for member in team.members %}
+            <li>{{member.name}}</li>
+        {% endfor %}
+    </ul>
+    <p><b>Project Title:</b> {{team.project_title}}</p>
+    <p><b>Project Description:</b> {{team.project_description}}</p>
+    <p><b>Total Points:</b> {{team.total_points}}</p>
+    <p><b>Booth Number:</b> {{team.booth_number}}</p>
+
+    <a href="/teams/{{team.id}}/update/">Update</a>
+
+    <form action="/teams/{{team.id}}/delete/" method='POST'>
+        {% csrf_token %}
+        <button>Delete</button>
+    </form>
+{% endblock content %}
