@@ -55,7 +55,7 @@ class Competition(models.Model):
     ], null=True)
     start_date = models.DateField()
     description = models.TextField()
-    comp_image =  models.ImageField(upload_to='book_covers/', blank=True, null=True)
+    comp_image =  models.ImageField(upload_to='event_images/', blank=True, null=True)
     is_open = models.BooleanField()
     comp_Admin = models.ForeignKey(get_user_model(), on_delete=models.SET_NULL, null=True, related_name='competitions_created')
 
@@ -74,7 +74,7 @@ class Team(models.Model):
     competition_id = models.ForeignKey(Competition, on_delete=models.CASCADE, related_name='competition_teams')
     project_title = models.CharField(max_length=100)
     project_description = models.TextField()
-    accepeted = models.BooleanField(default=False)
+    accepted = models.BooleanField(default=False)
     total_points = models.PositiveIntegerField(default=0)
     booth_number = models.PositiveIntegerField(null=True, blank=True)
 

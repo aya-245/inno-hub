@@ -5,7 +5,7 @@ from ..models import Competition
 from ..forms import CompetitionForm
 
 # create competition
-class CompetitionCreateView(CreateView):
+class CompetitionCreateView(LoginRequiredMixin, CreateView):
     model = Competition
     template_name = 'competitions/competitions_form.html'
     form_class = CompetitionForm
