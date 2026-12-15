@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Teams</h1>
+
+    {% for one_team in teams %}
+        <div>
+            <p>Team name: {{one_team.name}}</p>
+            <p>Competition: {{one_team.competition_id.name}}</p>
+            <a href="/teams/{{one_team.id}}/">See Details</a>
+        </div>
+    {% endfor %}
+{% endblock content %}

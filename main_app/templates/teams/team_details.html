@@ -6,12 +6,27 @@
     <p><b>Name:</b> {{team.name}}</p>
     <p><b>Number Of Members:</b> {{team.number_of_members}}</p>
     <p><b>Leader:</b> {{team.leader.name}}</p>
-    <p><b>Members: </b><p>
+    <p><b>Members:</b></p>
     <ul>
-        {% for member in team.members %}
-            <li>{{member.name}}</li>
+        {% for member in team.members.all %}
+            <li>
+                {{ member.name }}
+                {% if user == team.leader and member != team.leader %}
+                    <form method="post" style="display:inline"
+                        action="/teams/{{team.id}}/members/{{member.id}}/remove/">
+                        {% csrf_token %}
+                        <button type="submit">Remove</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No members yet.</li>
         {% endfor %}
     </ul>
+
+    {% if user == team.leader %}
+        <a href="/teams/{{team.id}}/members/add">Add member</a>
+    {% endif %}
     <p><b>Project Title:</b> {{team.project_title}}</p>
     <p><b>Project Description:</b> {{team.project_description}}</p>
     <p><b>Total Points:</b> {{team.total_points}}</p>

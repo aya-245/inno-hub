@@ -2,7 +2,7 @@ from django import forms
 from .models import Competition, Criteria, Award, Team, Evaluation
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
-
+from django.core.exceptions import ValidationError
 
 # competition
 class CompetitionForm(forms.ModelForm):
@@ -15,6 +15,19 @@ class AwardForm(forms.ModelForm):
     class Meta:
         model = Award
         fields = ['competition_id', 'name', 'team_id']
+        labels = {
+            'competition_id': 'Competition',
+            'name': 'Award Name',
+            'team_id': 'Team',
+        }
+        help_texts = {
+            'competition_id': 'Select the competition where this award is given.',
+            'name': 'Visible on team certificates and public leaderboard.',
+            'team_id': 'The team receiving this award.',
+        }
+        widgets = {
+            'name': forms.TextInput(attrs={'placeholder': 'e.g., Best AI Innovation Award'}),
+        }
 
 # user
 class SignUpForm(UserCreationForm):
@@ -31,7 +44,24 @@ class UserUpdateForm(forms.ModelForm):
 class TeamForm(forms.ModelForm):
     class Meta:
         model = Team
-        fields = ['name', 'project_title', 'project_description', 'members']
+        fields = ['name', 'project_title', 'project_description']
+
+class AddMemberForm(forms.Form):
+    cpr = forms.CharField(max_length=9, label='CPR')
+
+    def __init__(self, *args, team, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.team = team
+
+    def clean_cpr(self):
+        cpr = self.cleaned_data["cpr"]
+        try:
+            self.member = get_user_model().objects.get(cpr=cpr)
+        except get_user_model().DoesNotExist:
+            raise ValidationError("No user found with this CPR.")
+        if self.team.members.filter(pk=self.member.pk).exists():
+            raise ValidationError("This user is already in the team.")
+        return cpr
 
 # evaluation
 class EvaluationForm(forms.ModelForm):
