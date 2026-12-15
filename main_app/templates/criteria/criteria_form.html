@@ -1,20 +1,95 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+{% endblock head %}
 
 {% block content %}
-    {% if form.instance.id %}
-    <h1>Edit Criteria</h1>
-    {% else %}
-    <h1>Create Criteria</h1>
-    {% endif %}
+<div class="form-wrapper">
+    <div class="form-card">
+        <span class="form-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                <path d="M5 17L5.8 19.2L8 20L5.8 20.8L5 23L4.2 20.8L2 20L4.2 19.2L5 17Z"/>
+            </svg>
+            Judging Rubric
+        </span>
 
-    <form method='post'>
-        {% csrf_token %}
-        {{form}}
+        <div class="form-header">
+            <div class="header-icon-container">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                    <path d="m9 14 2 2 4-4"></path>
+                </svg>
+            </div>
+            <div class="header-text">
+                {% if form.instance.id %}
+                    <h1>Edit Criteria</h1>
+                    <p class="form-subtitle">Modify this judging criterion and its maximum score.</p>
+                {% else %}
+                    <h1>Create Criteria</h1>
+                    <p class="form-subtitle">Define a new judging criterion and point scale for evaluating teams.</p>
+                {% endif %}
+            </div>
+        </div>
 
-        {% if form.instance.id %}
-            <button>Edit Criteria</button>
-        {% else %}
-            <button>Create Criteria</button>
-        {% endif %}
-    </form>
+        <form method="post" class="styled-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="errorlist">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="form-fields-container">
+                <div class="field-group">
+                    <label for="{{ form.criteria.id_for_label }}" class="field-label">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="8" y1="6" x2="21" y2="6"></line>
+                            <line x1="8" y1="12" x2="21" y2="12"></line>
+                            <line x1="8" y1="18" x2="21" y2="18"></line>
+                            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                        </svg>
+                        <span>{{ form.criteria.label }}</span>
+                    </label>
+                    {{ form.criteria.errors }}
+                    {{ form.criteria }}
+            
+                </div>
+
+                <div class="field-group">
+                    <label for="{{ form.max_rating.id_for_label }}" class="field-label">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        <span>{{ form.max_rating.label }}</span>
+                    </label>
+                    {{ form.max_rating.errors }}
+                    {{ form.max_rating }}
+                    {% if form.max_rating.help_text %}
+                        <span class="helptext">{{ form.max_rating.help_text }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="/dashboard" class="btn-outline">Cancel</a>
+                <button type="submit" class="btn-teal">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                        <path d="M5 17L5.8 19.2L8 20L5.8 20.8L5 23L4.2 20.8L2 20L4.2 19.2L5 17Z"/>
+                    </svg>
+                    {% if form.instance.id %}
+                        <span>Edit Criteria</span>
+                    {% else %}
+                        <span>Create Criteria</span>
+                    {% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 {% endblock content %}
