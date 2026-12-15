@@ -15,6 +15,19 @@ class AwardForm(forms.ModelForm):
     class Meta:
         model = Award
         fields = ['competition_id', 'name', 'team_id']
+        labels = {
+            'competition_id': 'Competition',
+            'name': 'Award Name',
+            'team_id': 'Team',
+        }
+        help_texts = {
+            'competition_id': 'Select the competition where this award is given.',
+            'name': 'Visible on team certificates and public leaderboard.',
+            'team_id': 'The team receiving this award.',
+        }
+        widgets = {
+            'name': forms.TextInput(attrs={'placeholder': 'e.g., Best AI Innovation Award'}),
+        }
 
 # user
 class SignUpForm(UserCreationForm):

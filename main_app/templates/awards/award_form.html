@@ -1,13 +1,115 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+{% endblock head %}
 
 {% block content %}
-    <h1>{{form.instance.pk|yesno:"Update,Create"}} Award</h1>
+<div class="form-wrapper">
+    <div class="form-card">
+        
+        <span class="form-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                <path d="M5 17L5.8 19.2L8 20L5.8 20.8L5 23L4.2 20.8L2 20L4.2 19.2L5 17Z"/>
+            </svg>
+            Competition Awards
+        </span>
 
-    <form method="post">
-        {% csrf_token %}
-        {{form.as_p}}
+        
+        <div class="form-header">
+            <div class="header-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="6"></circle>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+            </div>
+            <div class="header-text">
+                <h1>{{ form.instance.pk|yesno:"Update,Create" }} Award</h1>
+                <p class="form-subtitle">
+                    {{ form.instance.pk|yesno:"Modify the details for this existing award.,Recognize outstanding achievement by assigning an award to a team." }}
+                </p>
+            </div>
+        </div>
 
-        <button>{{form.instance.pk|yesno:"Update,Create"}} Award</button>
-    </form>
+        <form method="post" class="styled-form">
+            {% csrf_token %}
 
+            {% if form.non_field_errors %}
+                <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="form-fields-container">
+                
+                <div class="field-group">
+                    <label for="{{ form.competition_id.id_for_label }}" class="field-label">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                            <line x1="4" y1="22" x2="4" y2="15"></line>
+                        </svg>
+                        <span>{{ form.competition_id.label }}</span>
+                    </label>
+                    {{ form.competition_id.errors }}
+                    {{ form.competition_id }}
+                    {% if form.competition_id.help_text %}
+                        <span class="helptext">{{ form.competition_id.help_text }}</span>
+                    {% endif %}
+                </div>
+
+                
+                <div class="field-group">
+                    <label for="{{ form.name.id_for_label }}" class="field-label">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="5"></circle>
+                            <path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5"></path>
+                        </svg>
+                        <span>{{ form.name.label }}</span>
+                    </label>
+                    {{ form.name.errors }}
+                    {{ form.name }}
+                    {% if form.name.help_text %}
+                        <span class="helptext">{{ form.name.help_text }}</span>
+                    {% endif %}
+                </div>
+
+             
+                <div class="field-group">
+                    <label for="{{ form.team_id.id_for_label }}" class="field-label">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <span>{{ form.team_id.label }}</span>
+                    </label>
+                    {{ form.team_id.errors }}
+                    {{ form.team_id }}
+                    {% if form.team_id.help_text %}
+                        <span class="helptext">{{ form.team_id.help_text }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            
+            <div class="form-actions">
+                <span class="help-text-row">
+                    Need help? <a href="/dashboard" class="help-link">View awards guide</a>
+                </span>
+
+                <div class="action-buttons">
+                    <a href="/dashboard" class="btn-outline">Cancel</a>
+                    <button type="submit" class="btn-teal">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                            <path d="M5 17L5.8 19.2L8 20L5.8 20.8L5 23L4.2 20.8L2 20L4.2 19.2L5 17Z"/>
+                        </svg>
+                        <span>{{ form.instance.pk|yesno:"Update,Create" }} Award</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
 {% endblock content %}
