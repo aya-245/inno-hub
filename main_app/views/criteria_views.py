@@ -10,7 +10,7 @@ class CriteriaCreateView(UserPassesTestMixin, CreateView):
     success_url='/criteria'
 
     def test_func(self):
-        return self.request.user.role in (CustomUser.Roles.ADMIN) and self.request.user.accepted
+        return self.request.user.role == CustomUser.Roles.ADMIN and self.request.user.accepted
 
 class CriteriaListView(LoginRequiredMixin, ListView):
     model=Criteria
@@ -34,7 +34,7 @@ class CriteriaUpdateView(UserPassesTestMixin, LoginRequiredMixin, UpdateView):
     pk_url_kwarg = 'criteria_id'
 
     def test_func(self):
-            return self.request.user.role in (CustomUser.Roles.ADMIN) and self.request.user.accepted
+        return self.request.user.role == CustomUser.Roles.ADMIN and self.request.user.accepted
 
 class CriteriaDeleteView(UserPassesTestMixin, LoginRequiredMixin, DeleteView):
     model= Criteria
@@ -42,4 +42,4 @@ class CriteriaDeleteView(UserPassesTestMixin, LoginRequiredMixin, DeleteView):
     pk_url_kwarg='criteria_id'
 
     def test_func(self):
-        return self.request.user.role in (CustomUser.Roles.ADMIN) and self.request.user.accepted
+        return self.request.user.role == CustomUser.Roles.ADMIN and self.request.user.accepted
