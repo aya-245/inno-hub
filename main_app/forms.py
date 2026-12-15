@@ -8,7 +8,7 @@ from django.contrib.auth.forms import UserCreationForm
 class CompetitionForm(forms.ModelForm):
     class Meta:
         model = Competition
-        fields = ['name', 'location', 'latitude', 'longitude', 'start_date', 'description', 'comp_image', 'is_open']
+        fields = ['name', 'location', 'start_date', 'description', 'comp_image', 'is_open']
 
 # award
 class AwardForm(forms.ModelForm):
