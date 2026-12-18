@@ -126,25 +126,25 @@ class RemoveMemberView(LoginRequiredMixin, View):
 class AcceptTeam(LoginRequiredMixin, View):
     def test_func(self):
         team = Team.objects.get(id=self.kwargs['team_id'])
-        return self.request.user.role in (
-            CustomUser.Roles.COMPADMIN
-        ) and self.request.user == team.competition_id.comp_Admin
+        return( self.request.user.role == CustomUser.Roles.COMPADMIN 
+            and self.request.user == team.competition_id.comp_Admin
+        )
     
     def post(self):
         team = Team.objects.get(id=self.kwargs['team_id'])
-        team.accepeted = 'accepted'
-        team.save(update_fields=['accepeted'])
-        return redirect(f"/teams/{team.id}/")
+        team.accepeted_status = 'accepted'
+        team.save(update_fields=['accepeted_status'])
+        return redirect(f'/teams/{team.id}/')
 
 class RejectTeam(LoginRequiredMixin, View):
     def test_func(self):
         team = Team.objects.get(id=self.kwargs['team_id'])
-        return self.request.user.role in (
-            CustomUser.Roles.COMPADMIN
-        ) and self.request.user == team.competition_id.comp_Admin
+        return( self.request.user.role == CustomUser.Roles.COMPADMIN 
+            and self.request.user == team.competition_id.comp_Admin
+        )
 
     def post(self):
         team = Team.objects.get(id=self.kwargs['team_id'])
-        team.accepeted = 'rejected'
-        team.save(update_fields=['accepeted'])
-        return redirect(f"/teams/{team.id}/")
+        team.accepeted_status = 'rejected'
+        team.save(update_fields=['accepeted_status'])
+        return redirect('/teams/{team.id}/')

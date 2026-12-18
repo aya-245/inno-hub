@@ -1,35 +1,54 @@
-from ..models import Evaluation
+from ..models import Evaluation, CustomUser, Competition
 from ..forms import EvaluationForm
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
 
-class EvaluationCreateView(CreateView):
+class EvaluationAccessMixin(LoginRequiredMixin):
+    model = Evaluation
+
+    def get_queryset(self):
+        evaluations = super().get_queryset()
+        user = self.request.user
+
+        if user.role == CustomUser.Roles.ADMIN: 
+            return evaluations
+        if user.role == CustomUser.Roles.COMPADMIN:
+            return evaluations.filter(team_id__competition_id__comp_Admin=user)
+        if user.role == CustomUser.Roles.JUDGE:
+            return evaluations.filter(judge_id=user)
+        return evaluations.none()
+                    
+
+class EvaluationCreateView(UserPassesTestMixin, CreateView):
     model = Evaluation
     template_name='evaluation/evaluation_form.html'
     form_class= EvaluationForm
     success_url='/evaluations'
 
+    def test_func(self):
+        return self.request.user.role == CustomUser.Roles.COMPADMIN and self.request.user.accepted
 
-
-
-class EvaluationListView(ListView):
+class EvaluationListView(EvaluationAccessMixin, ListView):
     model=Evaluation
     template_name='evaluation/evaluation_list.html'
     context_object_name = 'evaluations'
-    queryset = Evaluation.objects.all()
 
+class CompetitionEvaluationListView(ListView):
+    model=Evaluation
+    template_name='evaluation/evaluation_list.html'
+    context_object_name = 'evaluations'
 
+    def get_queryset(self):
+        evaluations = super().get_queryset()
+        comp = Competition.objects.get(id=self.kwargs['competition_id'])
+        evaluations.filter(team_id__competition_id = comp)
 
-
-class EvaluationDetailView(DetailView):
+class EvaluationDetailView(EvaluationAccessMixin, DetailView):
     model = Evaluation
     template_name = 'evaluation/evaluation_details.html'
     context_object_name = 'evaluation'
     pk_url_kwarg = 'evaluation_id'
-
-
-
-
 
 class EvaluationUpdateView(UpdateView):
     model = Evaluation
@@ -38,7 +57,18 @@ class EvaluationUpdateView(UpdateView):
     success_url = "/evaluations/"
     pk_url_kwarg = 'evaluation_id'
 
+    def get_queryset(self):
+        return super().get_queryset().filter(
+            judge_id=self.request.user
+        )
+
+
 class EvaluationDeleteView(DeleteView):
     model= Evaluation
     success_url='/evaluations/'
     pk_url_kwarg='evaluation_id'
+
+    def get_queryset(self):
+        return super().get_queryset().filter(
+            judge_id=self.request.user
+        )

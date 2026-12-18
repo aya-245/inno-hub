@@ -1,5 +1,5 @@
 from django import forms
-from .models import Competition, Criteria, Award, Team, Evaluation
+from .models import Competition, Criteria, Award, Team, Evaluation, CustomUser
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import ValidationError
@@ -38,14 +38,30 @@ class AsignWiningTeam(forms.ModelForm):
 
 # user
 class SignUpForm(UserCreationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['role'].choices = [
+            (value, label)
+            for value, label in CustomUser.Roles.choices
+            if value != CustomUser.Roles.ADMIN
+        ]
+
     class Meta(UserCreationForm.Meta):
         model = get_user_model()
-        fields = ['cpr', 'name', 'email']
+        fields = ['cpr', 'name', 'email', 'role']
+
+    def clean_role(self):
+        role = self.cleaned_data["role"]
+        if role == CustomUser.Roles.ADMIN:
+            raise ValidationError("This role isn't available.")
+        return role
+    
 
 class UserUpdateForm(forms.ModelForm):
     class Meta:
         model = get_user_model()
         fields = ["name", "email"]
+    
 
 # team
 class TeamForm(forms.ModelForm):
