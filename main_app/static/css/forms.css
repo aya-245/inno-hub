@@ -8,7 +8,7 @@
 
 .form-card {
     width: 100%;
-    max-width: 540px;
+    max-width: 600px; /* slightly wider to comfortably fit 2-column rows */
     background-color: #FAF8F5;
     border: 1px solid rgba(20, 64, 62, 0.16);
     border-top: 5px solid var(--teal-dark, #14403E);
@@ -31,7 +31,7 @@
     margin-bottom: 0.9rem;
 }
 
-/* Header with Circular Medal Icon */
+/* Header with Circular Icon */
 .form-header {
     display: flex;
     align-items: center;
@@ -75,6 +75,13 @@
     margin-bottom: 1.5rem;
 }
 
+/* Side-by-side 2-column row (e.g., Location + Start date) */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.15rem;
+}
+
 .field-group,
 .styled-form p {
     display: flex;
@@ -112,7 +119,13 @@
     background-color: #FFFFFF;
     border: 1px solid rgba(20, 64, 62, 0.25);
     border-radius: 8px;
+    box-sizing: border-box;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.styled-form textarea {
+    min-height: 110px;
+    resize: vertical;
 }
 
 .styled-form input::placeholder,
@@ -139,6 +152,68 @@
     box-shadow: 0 0 0 3px rgba(20, 64, 62, 0.12);
 }
 
+/* File Upload Box (Competition Image) */
+.file-input-wrapper {
+    display: flex;
+    align-items: center;
+    padding: 0.7rem 0.9rem;
+    background-color: #FFFFFF;
+    border: 1px dashed rgba(20, 64, 62, 0.35);
+    border-radius: 8px;
+}
+
+.styled-form input[type="file"] {
+    width: 100%;
+    font-size: 0.85rem;
+    color: #5C6663;
+}
+
+.styled-form input[type="file"]::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--teal-dark, #14403E);
+    background-color: #FFFFFF;
+    border: 1px solid rgba(20, 64, 62, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.styled-form input[type="file"]::file-selector-button:hover {
+    background-color: rgba(20, 64, 62, 0.06);
+    border-color: var(--teal-dark, #14403E);
+}
+
+/* Checkbox Row (Is open) */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(20, 64, 62, 0.2);
+    border-radius: 8px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: var(--teal-dark, #14403E);
+    cursor: pointer;
+    margin: 0;
+}
+
+.checkbox-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--teal-dark, #14403E);
+    cursor: pointer;
+    margin: 0;
+}
+
 /* Helper Micro-text & Error Lists */
 .styled-form .helptext {
     font-size: 0.75rem;
@@ -158,10 +233,11 @@
 /* Footer Action Row */
 .form-actions {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(20, 64, 62, 0.1);
+    gap: 0.65rem;
+    padding-top: 0.5rem;
+    border-top: none;
 }
 
 .help-text-row {
@@ -228,12 +304,22 @@
     border-color: #0E2E2C;
 }
 
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .form-card {
+        padding: 1.5rem;
+    }
 
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 0.65rem;
-    padding-top: 0.5rem;
-    border-top: none;
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .btn-outline,
+    .btn-teal {
+        width: 100%;
+    }
 }

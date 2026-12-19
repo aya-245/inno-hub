@@ -12,12 +12,15 @@ class CompetitionCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView)
     success_url = '/competitions/'
 
     def test_func(self):
-        return self.request.user.role == CustomUser.Roles.COMPADMIN and self.request.user.accepted
+        user = self.request.user
+        return user.role == CustomUser.Roles.ADMIN or (
+            user.role == CustomUser.Roles.COMPADMIN and user.accepted
+        )
 
     def form_valid(self, form):
         form.instance.comp_Admin = self.request.user
         return super().form_valid(form)
-    
+
 # read competitions
 class CompetitionListView(ListView):
     model = Competition
@@ -40,9 +43,10 @@ class CompetitionUpdateView(LoginRequiredMixin, UpdateView):
     pk_url_kwarg = 'competition_id'
 
     def get_queryset(self):
-        return super().get_queryset().filter(
-            comp_Admin=self.request.user
-        )
+        qs = super().get_queryset()
+        if self.request.user.role == CustomUser.Roles.ADMIN:
+            return qs
+        return qs.filter(comp_Admin=self.request.user)
 
 # delete competition
 class CompetitionDeleteView(LoginRequiredMixin, DeleteView):
@@ -52,6 +56,7 @@ class CompetitionDeleteView(LoginRequiredMixin, DeleteView):
     http_method_names = ['post']
 
     def get_queryset(self):
-        return super().get_queryset().filter(
-            comp_Admin=self.request.user
-        )
+        qs = super().get_queryset()
+        if self.request.user.role == CustomUser.Roles.ADMIN:
+            return qs
+        return qs.filter(comp_Admin=self.request.user)

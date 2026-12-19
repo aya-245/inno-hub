@@ -7,10 +7,11 @@
     <title>{% block title %}Inno Hub{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/global.css' %}">
     {% block head %}{% endblock %}
+    {% block extra_css %}{% endblock %}
 </head>
 <body>
 <nav class="navbar">
-    <!-- Left: Brand Logo (links to Home) -->
+    <!-- Left: Brand Logo -->
     <a href="{% url 'home' %}" class="nav-brand">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 4.5a3 3 0 0 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 0 0 12 18.5Z"/>
@@ -43,16 +44,35 @@
 
     <!-- Right: Auth & Navigation Links -->
     <div class="nav-actions">
+        <!-- Home (All Users) -->
+        <a href="{% url 'home' %}" class="nav-link {% if request.path == '/' %}active{% endif %}">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>Home</span>
+        </a>
+
         {% if user.is_authenticated %}
             <!-- Dashboard (All Authenticated Roles) -->
-            {% if user.role == 'CompAdmin' or user.role == 'Admin' %}
+            {% if user.role == 'Admin' or user.role == 'CompAdmin' %}
                 <a href="/compAdmin/dashboard/" class="nav-link {% if '/compAdmin/dashboard' in request.path %}active{% endif %}">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
                     <span>Dashboard</span>
                 </a>
             {% else %}
                 <a href="/dashboard/" class="nav-link {% if request.path == '/dashboard/' %}active{% endif %}">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
                     <span>Dashboard</span>
                 </a>
             {% endif %}
@@ -82,7 +102,9 @@
 
                     {% if user.role == 'Admin' or user.role == 'CompAdmin' %}
                         <a href="/competitions/create/" class="dropdown-item {% if request.path == '/competitions/create/' %}is-selected{% endif %}" role="menuitem">
-                            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
                             <span>Create Competition</span>
                         </a>
                     {% endif %}
@@ -116,12 +138,16 @@
                         {% if user.role == 'Admin' or user.role == 'Participant' %}
                             {% if competition %}
                                 <a href="/competitions/{{ competition.id }}/teams/create/" class="dropdown-item {% if '/teams/create/' in request.path %}is-selected{% endif %}" role="menuitem">
-                                    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 5v14M5 12h14"/>
+                                    </svg>
                                     <span>Create Team</span>
                                 </a>
                             {% else %}
                                 <a href="/competitions/" class="dropdown-item" role="menuitem">
-                                    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 5v14M5 12h14"/>
+                                    </svg>
                                     <span>Create Team</span>
                                 </a>
                             {% endif %}
@@ -130,7 +156,7 @@
                 </div>
             {% endif %}
 
-            <!-- Evaluations Dropdown (Admin, Judge — both View & Create) -->
+            <!-- Evaluations Dropdown (Admin & Judge — View & Create) -->
             {% if user.role == 'Admin' or user.role == 'Judge' %}
                 <div class="nav-dropdown">
                     <button type="button" class="nav-link dropdown-toggle {% if '/evaluations' in request.path %}active{% endif %}" aria-haspopup="true" aria-expanded="false">
@@ -151,7 +177,9 @@
                         </a>
 
                         <a href="/evaluations/create/" class="dropdown-item {% if request.path == '/evaluations/create/' %}is-selected{% endif %}" role="menuitem">
-                            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
                             <span>Create Evaluation</span>
                         </a>
                     </div>
@@ -179,7 +207,9 @@
 
                     {% if user.role == 'Admin' or user.role == 'CompAdmin' %}
                         <a href="/criteria/create/" class="dropdown-item {% if request.path == '/criteria/create/' %}is-selected{% endif %}" role="menuitem">
-                            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
                             <span>Create Criteria</span>
                         </a>
                     {% endif %}
@@ -190,7 +220,11 @@
             <form action="/auth/logout/" method="post" class="logout-form">
                 {% csrf_token %}
                 <button type="submit" class="btn-logout">
-                    <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
                     <span>Logout</span>
                 </button>
             </form>
