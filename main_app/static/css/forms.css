@@ -75,7 +75,7 @@
     margin-bottom: 1.5rem;
 }
 
-/* Side-by-side 2-column row (e.g., Location + Start date) */
+/* Side-by-side 2-column row (e.g., Location + Start date, CPR + Role) */
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -108,6 +108,7 @@
 .styled-form input[type="text"],
 .styled-form input[type="number"],
 .styled-form input[type="email"],
+.styled-form input[type="password"],
 .styled-form input[type="date"],
 .styled-form select,
 .styled-form textarea {
@@ -218,7 +219,15 @@
 .styled-form .helptext {
     font-size: 0.75rem;
     color: #6E7875;
-    line-height: 1.3;
+    line-height: 1.35;
+}
+
+.styled-form .helptext ul {
+    margin: 0.25rem 0 0 1.1rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
 }
 
 .styled-form .errorlist {
@@ -238,6 +247,10 @@
     gap: 0.65rem;
     padding-top: 0.5rem;
     border-top: none;
+}
+
+.form-actions.auth-actions {
+    justify-content: space-between;
 }
 
 .help-text-row {
@@ -318,8 +331,60 @@
         flex-direction: column-reverse;
     }
 
+    .form-actions.auth-actions {
+        align-items: stretch;
+        gap: 0.85rem;
+    }
+
+    .help-text-row {
+        text-align: center;
+    }
+
     .btn-outline,
     .btn-teal {
         width: 100%;
     }
+}
+
+
+
+/* Fix 1: Give CPR + Role (and Location + Start date) proper spacing */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.15rem;
+}
+
+/* Fix 2: Style Password inputs to match Text / Email / Select */
+.styled-form input[type="text"],
+.styled-form input[type="number"],
+.styled-form input[type="email"],
+.styled-form input[type="password"],
+.styled-form input[type="date"],
+.styled-form select,
+.styled-form textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--text-dark, #1A2421);
+    background-color: #FFFFFF;
+    border: 1px solid rgba(20, 64, 62, 0.25);
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Fix 3: Align Django's password rules neatly under the input */
+.styled-form .helptext ul {
+    margin: 0.25rem 0 0 1.25rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+/* Fix 4: Footer link + button row for Sign up */
+.form-actions.auth-actions {
+    justify-content: space-between;
 }

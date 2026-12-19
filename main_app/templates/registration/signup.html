@@ -1,13 +1,111 @@
 {% extends 'base.html' %}
-{% block title %}Sign up | Django Starter{% endblock %}
+{% load static %}
+
+{% block title %}Sign up | INNO HUB{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/forms.css' %}?v=3">
+{% endblock %}
+
 {% block content %}
-<section class="card auth-card">
-    <h1>Create an account</h1>
-    <form method="post" action="/signup/">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Sign up</button>
+<div class="form-wrapper">
+  <div class="form-card">
+    <div class="form-badge">
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+      Account Setup
+    </div>
+
+    <div class="form-header">
+      <div class="header-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+      </div>
+      <div class="header-text">
+        <h1>Create an account</h1>
+        <p class="form-subtitle">Join INNO HUB to participate in competitions, form teams, or judge.</p>
+      </div>
+    </div>
+
+    <form method="post" action="/signup/" class="styled-form">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        {{ form.non_field_errors }}
+      {% endif %}
+
+      <div class="form-fields-container">
+        <div class="form-row">
+          <div class="field-group">
+            <label for="{{ form.cpr.id_for_label }}" class="field-label">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              CPR
+            </label>
+            {{ form.cpr }}
+            {{ form.cpr.errors }}
+          </div>
+
+          <div class="field-group">
+            <label for="{{ form.role.id_for_label }}" class="field-label">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Role
+            </label>
+            {{ form.role }}
+            {{ form.role.errors }}
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="{{ form.name.id_for_label }}" class="field-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Name
+          </label>
+          {{ form.name }}
+          {{ form.name.errors }}
+        </div>
+
+        <div class="field-group">
+          <label for="{{ form.email.id_for_label }}" class="field-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Email
+          </label>
+          {{ form.email }}
+          {{ form.email.errors }}
+        </div>
+
+        <div class="field-group">
+          <label for="{{ form.password1.id_for_label }}" class="field-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Password
+          </label>
+          {{ form.password1 }}
+          {% if form.password1.help_text %}
+            <div class="helptext">{{ form.password1.help_text|safe }}</div>
+          {% endif %}
+          {{ form.password1.errors }}
+        </div>
+
+        <div class="field-group">
+          <label for="{{ form.password2.id_for_label }}" class="field-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            Password confirmation
+          </label>
+          {{ form.password2 }}
+          {% if form.password2.help_text %}
+            <span class="helptext">{{ form.password2.help_text }}</span>
+          {% endif %}
+          {{ form.password2.errors }}
+        </div>
+      </div>
+
+      <div class="form-actions auth-actions">
+        <span class="help-text-row">
+          Already have an account? <a href="/auth/login" class="help-link">Log in</a>.
+        </span>
+        <button type="submit" class="btn-teal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          Sign up
+        </button>
+      </div>
     </form>
-    <p>Already have an account? <a href="/auth/login">Log in</a>.</p>
-</section>
+  </div>
+</div>
 {% endblock %}
