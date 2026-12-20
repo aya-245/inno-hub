@@ -31,7 +31,7 @@ class EvaluationAccessMixin(LoginRequiredMixin):
         return evaluations.none()
                     
 
-class EvaluationCreateView(UserPassesTestMixin, CreateView):
+class EvaluationCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = Evaluation
     template_name='evaluation/evaluation_form.html'
     form_class= EvaluationForm
@@ -42,7 +42,10 @@ class EvaluationCreateView(UserPassesTestMixin, CreateView):
         return super().form_valid(form)
 
     def test_func(self):
-        return self.request.user.role == CustomUser.Roles.COMPADMIN and self.request.user.accepted
+        user = self.request.user
+        return user.role == CustomUser.Roles.ADMIN or (
+            user.role == CustomUser.Roles.COMPADMIN and user.accepted
+        )
 
 class EvaluationListView(EvaluationAccessMixin, ListView):
     model=Evaluation
@@ -57,7 +60,7 @@ class CompetitionEvaluationListView(ListView):
     def get_queryset(self):
         evaluations = super().get_queryset()
         comp = Competition.objects.get(id=self.kwargs['competition_id'])
-        evaluations.filter(team_id__competition_id = comp)
+        return evaluations.filter(team_id__competition_id=comp)
 
 class EvaluationDetailView(EvaluationAccessMixin, DetailView):
     model = Evaluation
