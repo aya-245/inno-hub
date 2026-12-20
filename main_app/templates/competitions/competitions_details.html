@@ -21,6 +21,30 @@
     </form>
     <a href="/competitions/{{competition.id}}/teams/create/">Register</a>
 
+    <br>
+
+    <a href="/competitions/{{competition.id}}/awards/create/">Create Award</a>
+    
+    {% for award in awards %}
+        <p>Name: {{award.name}}</p>
+        <p>Competition: {{award.competition_id.name}}</p>
+        <p>Team:
+            {% if award.team_id %}
+                {{award.team_id.name}}
+            {% else %}
+                not assigned
+            {% endif %} 
+            </p>
+
+        <form action="/awards/{{award.id}}/delete/" method="post">
+            {% csrf_token %}
+            <button>Delete Award</button>
+        </form>
+
+        {% empty %}
+        <p>No Awards Yet</p>
+    {% endfor %}
+
 
     <a href="/competitions/">Back to Competitions</a>
 {% endblock content %}
