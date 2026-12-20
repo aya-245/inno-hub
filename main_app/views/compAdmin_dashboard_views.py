@@ -31,12 +31,12 @@ class CompetitionAdminDashboardView(LoginRequiredMixin, UserPassesTestMixin, Tem
         )
 
         # get pending project ideas
-        pending_projects = teams.filter(accepted=False)
+        pending_projects = teams.filter(accepeted_status=False)
 
         # get pending judges
         pending_judges = User.objects.filter(
             role=User.Roles.JUDGE,
-            accepted=False
+            accepeted_status=False
         )
 
         # stats
