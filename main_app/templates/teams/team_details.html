@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 
 {% block content %}
     <h1>Team Details</h1>
@@ -12,10 +12,10 @@
             <li>
                 {{ member.name }}
                 {% if user == team.leader and member != team.leader %}
-                    <form method="post" style="display:inline"
-                        action="/teams/{{team.id}}/members/{{member.id}}/remove/">
+                    <form method='post' style='display:inline'
+                        action='/teams/{{team.id}}/members/{{member.id}}/remove/'>
                         {% csrf_token %}
-                        <button type="submit">Remove</button>
+                        <button type='submit'>Remove</button>
                     </form>
                 {% endif %}
             </li>
@@ -25,17 +25,53 @@
     </ul>
 
     {% if user == team.leader %}
-        <a href="/teams/{{team.id}}/members/add">Add member</a>
+        <a href='/teams/{{team.id}}/members/add'>Add member</a>
     {% endif %}
     <p><b>Project Title:</b> {{team.project_title}}</p>
     <p><b>Project Description:</b> {{team.project_description}}</p>
     <p><b>Total Points:</b> {{team.total_points}}</p>
-    <p><b>Booth Number:</b> {{team.booth_number}}</p>
 
-    <a href="/teams/{{team.id}}/update/">Update</a>
+    <p><b>Booth Number:</b> {{ team.booth_number|default:'Not assigned' }}</p>
+    {% if user.role == 'Admin' or user.role == 'CompAdmin' %}
+        <form method='post' action='/teams/{{team.id}}/booth/'>
+            {% csrf_token %}
+            {{ booth_form.as_p }}
+            <button type='submit'>Set booth number</button>
+        </form>
+    {% endif %}
+    
+    <p><b>Judges:</b></p>
+    <ul>
+        {% for judge in team.assigned_judges.all %}
+            <li>
+                {{ judge.name }}
+                {% if user.role == 'Admin' or user.role == 'CompAdmin' %}
+                    <form method='post' style='display:inline'
+                        action='/teams/{{team.id}}/judges/{{judge.id}}/remove/'>
+                        {% csrf_token %}
+                        <button type='submit'>Remove</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No judges assigned.</li>
+        {% endfor %}
+    </ul>
 
-    <form action="/teams/{{team.id}}/delete/" method='POST'>
-        {% csrf_token %}
-        <button>Delete</button>
-    </form>
+    {% if user.role == 'Admin' or user.role == 'CompAdmin' %}
+        <form method='post' action='/teams/{{team.id}}/judges/add/'>
+            {% csrf_token %}
+            {{ judge_form.as_p }}
+            <button type='submit'>Assign judge</button>
+        </form>
+    {% endif %}
+
+    {% if user == team.leader %}
+        <a href='/teams/{{team.id}}/update/'>Update</a>
+
+        <form action='/teams/{{team.id}}/delete/' method='POST'>
+            {% csrf_token %}
+            <button>Delete</button>
+        </form>
+    {% endif %}
 {% endblock content %}

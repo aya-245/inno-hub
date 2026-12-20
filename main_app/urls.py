@@ -37,6 +37,9 @@ urlpatterns = [
     path('teams/<int:team_id>/delete/', teams_views.DeleteTeamView.as_view()),
     path('teams/<int:team_id>/members/add', teams_views.AddMemberView.as_view()),
     path('teams/<int:team_id>/members/<int:member_id>/remove/', teams_views.RemoveMemberView.as_view()),
+    path('teams/<int:team_id>/booth/', teams_views.AssignBoothView.as_view()),
+    path('teams/<int:team_id>/judges/add/', teams_views.AssignJudgeView.as_view()),
+    path('teams/<int:team_id>/judges/<int:judge_id>/remove/', teams_views.RemoveJudgeView.as_view()),
 
     # evaluation routes
     path('evaluations/', evaluation_views.EvaluationListView.as_view()),

@@ -74,7 +74,7 @@ class Team(models.Model):
     competition_id = models.ForeignKey(Competition, on_delete=models.CASCADE, related_name='competition_teams')
     project_title = models.CharField(max_length=100)
     project_description = models.TextField()
-    accepted = models.BooleanField(default=False)
+    accepeted_status = models.CharField(max_length=50, default='pending')
     total_points = models.PositiveIntegerField(default=0)
     booth_number = models.PositiveIntegerField(null=True, blank=True)
     assigned_judges = models.ManyToManyField(get_user_model(), related_name='assigned_teams', blank=True)
@@ -101,7 +101,7 @@ class Member(models.Model):
         return f'{self.member.name} is a member of {self.team.name} team'
 
     class Meta:
-        db_table = "member"
+        db_table = 'member'
         constraints = [
             models.UniqueConstraint(fields=['team', 'member'], name='unique_team_member')
         ]
