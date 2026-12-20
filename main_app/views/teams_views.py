@@ -43,10 +43,14 @@ class TeamDetailsView(TeamAccessMixin, DetailView):
 
     
 # create
-class CreateTeamView(LoginRequiredMixin, CreateView):    
+class CreateTeamView(LoginRequiredMixin, UserPassesTestMixin, CreateView):    
     model = Team
     form_class = TeamForm
     template_name = 'teams/team_form.html'
+
+    def test_func(self):
+        comp = Competition.objects.get(id=self.kwargs['competition_id'])
+        return comp.comp_status == Competition.Status.OPEN
 
     def form_valid(self, form):
         form.instance.competition_id = Competition.objects.get(id=self.kwargs['competition_id'])

@@ -43,6 +43,11 @@ class Criteria(models.Model):
 
 
 class Competition(models.Model):
+    class Status(models.TextChoices):
+        OPEN = "Open", "Open"
+        PENDING = "Pending", "Pending"
+        CLOSED = "Closed", "Closed"
+
     name = models.CharField(max_length=150)
     location = models.CharField(max_length=150)
     latitude = models.IntegerField(validators=[
@@ -56,7 +61,7 @@ class Competition(models.Model):
     start_date = models.DateField()
     description = models.TextField()
     comp_image =  models.ImageField(upload_to='event_images/', blank=True, null=True)
-    is_open = models.BooleanField()
+    comp_status = models.CharField(max_length=50, choices=Status.choices, default=Status.OPEN)
     comp_Admin = models.ForeignKey(get_user_model(), on_delete=models.SET_NULL, null=True, related_name='competitions_created')
 
     def __str__(self):
