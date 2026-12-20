@@ -23,6 +23,8 @@
         {% csrf_token %}
         <button>Delete Competition</button>
     </form>
+    <a href="/competitions/{{competition.id}}/teams/create/">Register</a>
+
 
     <a href="/competitions/">Back to Competitions</a>
 {% endblock content %}

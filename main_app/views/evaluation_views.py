@@ -38,7 +38,8 @@ class EvaluationCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     success_url='/evaluations'
 
     def form_valid(self, form):
-        calculate_team_points(self.team_id)
+        form.instance.judge_id= self.request.user
+        calculate_team_points(form.instance.team_id)
         return super().form_valid(form)
 
     def test_func(self):
