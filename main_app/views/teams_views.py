@@ -7,7 +7,7 @@ from django.views import View
 from functools import cached_property
 
 from ..models import Team, CustomUser, Competition
-from ..forms import TeamForm, AddMemberForm
+from ..forms import TeamForm, AddMemberForm, AssignJudgeForm, AssignBoothForm
 
 
 class TeamAccessMixin(LoginRequiredMixin):
@@ -19,6 +19,8 @@ class TeamAccessMixin(LoginRequiredMixin):
 
         if user.role in (CustomUser.Roles.ADMIN, CustomUser.Roles.COMPADMIN):
             return teams
+        if user.role == CustomUser.Roles.JUDGE:
+            return teams.filter(assigned_judges=user)
         return teams.filter(Q(leader=user) | Q(members=user)).distinct()
 
 # read
@@ -33,6 +35,12 @@ class TeamDetailsView(TeamAccessMixin, DetailView):
     pk_url_kwarg = 'team_id'
     context_object_name = 'team'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['judge_form'] = AssignJudgeForm(team=self.object)
+        context['booth_form'] = AssignBoothForm()
+        return context
+
     
 # create
 class CreateTeamView(LoginRequiredMixin, CreateView):    
@@ -43,13 +51,13 @@ class CreateTeamView(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.competition_id = Competition.objects.get(id=self.kwargs['competition_id'])
         form.instance.leader = self.request.user
-        form.instance.status = "pending"
+        form.instance.status = 'pending'
 
         response = super().form_valid(form)
 
         self.object.members.add(self.object.leader)
         self.object.number_of_members = self.object.members.count()
-        self.object.save(update_fields=["number_of_members"])
+        self.object.save(update_fields=['number_of_members'])
         return response
 
     def get_success_url(self):
@@ -71,7 +79,7 @@ class UpdateTeamView(LoginRequiredMixin, UpdateView):
 
         self.object.members.add(self.object.leader)
         self.object.number_of_members = self.object.members.count()
-        self.object.save(update_fields=["number_of_members"])
+        self.object.save(update_fields=['number_of_members'])
         return response
 
     def get_success_url(self):
@@ -119,7 +127,7 @@ class RemoveMemberView(LoginRequiredMixin, View):
             team.members.remove(member_id)
             team.number_of_members = team.members.count()
             team.save(update_fields=['number_of_members'])
-        return redirect(f"/teams/{team.id}/")
+        return redirect(f'/teams/{team.id}/')
 
 
 # accepting/rejecting team
@@ -148,3 +156,45 @@ class RejectTeam(LoginRequiredMixin, View):
         team.accepeted_status = 'rejected'
         team.save(update_fields=['accepeted_status'])
         return redirect('/teams/{team.id}/')
+
+# assigning to teams 
+class AssignJudgeView(LoginRequiredMixin, UserPassesTestMixin, View):
+    def test_func(self):
+        user = self.request.user
+        team = Team.objects.get(id=self.kwargs['team_id'])
+        return user.role == CustomUser.Roles.ADMIN or (
+            user.role == CustomUser.Roles.COMPADMIN
+            and team.competition_id.comp_Admin_id == user.pk
+        )
+
+    def post(self, request, team_id):
+        team = Team.objects.get(id=self.kwargs['team_id'])
+        form = AssignJudgeForm(request.POST, team=team)
+        if form.is_valid():
+            team.assigned_judges.add(form.cleaned_data['judge'])
+        return redirect(f'/teams/{team.pk}/')
+
+
+class RemoveJudgeView(AssignJudgeView):
+    def post(self, request, team_id, judge_id):
+        team = Team.objects.get(id=self.kwargs['team_id'])
+        team.assigned_judges.remove(judge_id)
+        return redirect(f'/teams/{team.pk}/')
+
+
+class AssignBoothView(LoginRequiredMixin, UserPassesTestMixin, View):
+    def test_func(self):
+        user = self.request.user
+        team = Team.objects.get(id=self.kwargs['team_id'])
+        return user.role == CustomUser.Roles.ADMIN or (
+            user.role == CustomUser.Roles.COMPADMIN
+            and team.competition_id.comp_Admin_id == user.pk
+        )
+
+    def post(self, request, team_id):
+        team = Team.objects.get(id=self.kwargs['team_id'])
+        form = AssignBoothForm(request.POST, instance=team)
+        if form.is_valid():
+            team.booth_number = form.cleaned_data['booth_number']
+            team.save(update_fields=['booth_number'])
+        return redirect(f'/teams/{team.pk}/')

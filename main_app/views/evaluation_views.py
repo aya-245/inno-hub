@@ -1,8 +1,19 @@
-from ..models import Evaluation, CustomUser, Competition
+from ..models import Evaluation, CustomUser, Competition, Team
 from ..forms import EvaluationForm
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
+
+from django.db.models import Avg
+from django.db.models.functions import Round
+
+# Calculate points
+def calculate_team_points(team):
+    evaluations = Evaluation.objects.filter(team_id=team)
+    result = evaluations.aggregate(
+        points=Round(Avg("rating", default=0), 0)
+    )
+    team.total_points = int(result['points'])
+    team.save(update_fields=['total_points'])
 
 class EvaluationAccessMixin(LoginRequiredMixin):
     model = Evaluation
@@ -25,6 +36,10 @@ class EvaluationCreateView(UserPassesTestMixin, CreateView):
     template_name='evaluation/evaluation_form.html'
     form_class= EvaluationForm
     success_url='/evaluations'
+
+    def form_valid(self, form):
+        calculate_team_points(self.team_id)
+        return super().form_valid(form)
 
     def test_func(self):
         return self.request.user.role == CustomUser.Roles.COMPADMIN and self.request.user.accepted

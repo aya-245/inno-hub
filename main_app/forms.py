@@ -51,16 +51,16 @@ class SignUpForm(UserCreationForm):
         fields = ['cpr', 'name', 'email', 'role']
 
     def clean_role(self):
-        role = self.cleaned_data["role"]
+        role = self.cleaned_data['role']
         if role == CustomUser.Roles.ADMIN:
-            raise ValidationError("This role isn't available.")
+            raise ValidationError('This role is not available.')
         return role
     
 
 class UserUpdateForm(forms.ModelForm):
     class Meta:
         model = get_user_model()
-        fields = ["name", "email"]
+        fields = ['name', 'email']
     
 
 # team
@@ -77,14 +77,46 @@ class AddMemberForm(forms.Form):
         self.team = team
 
     def clean_cpr(self):
-        cpr = self.cleaned_data["cpr"]
+        cpr = self.cleaned_data['cpr']
         try:
             self.member = get_user_model().objects.get(cpr=cpr)
         except get_user_model().DoesNotExist:
-            raise ValidationError("No user found with this CPR.")
+            raise ValidationError('No user found with this CPR.')
         if self.team.members.filter(pk=self.member.pk).exists():
-            raise ValidationError("This user is already in the team.")
+            raise ValidationError('This user is already in the team.')
         return cpr
+
+class AssignJudgeForm(forms.Form):
+    
+    judge = forms.ModelChoiceField(queryset=get_user_model().objects.none())
+
+    def __init__(self, *args, team, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['judge'].queryset = get_user_model().objects.filter(
+            role=CustomUser.Roles.JUDGE, accepted=True
+        ).exclude(pk__in=team.assigned_judges.values('pk'))
+
+class AssignBoothForm(forms.ModelForm):
+    class Meta:
+        model = Team
+        fields = ['booth_number']
+        labels = {
+            'booth_number': 'Booth Number',
+        }
+        help_texts = {
+            'booth_number': 'The booth assigned to this team.',
+        }
+
+    def clean_booth_number(self):
+        number = self.cleaned_data['booth_number']
+        if number is None: 
+            return number
+        taken = Team.objects.filter(
+            competition_id=self.instance.competition_id, booth_number=number
+        ).exclude(pk=self.instance.pk)
+        if taken.exists():
+            raise ValidationError('This booth number is already taken.')
+        return number
 
 # evaluation
 class EvaluationForm(forms.ModelForm):
