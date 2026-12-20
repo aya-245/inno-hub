@@ -8,7 +8,7 @@ from django.core.exceptions import ValidationError
 class CompetitionForm(forms.ModelForm):
     class Meta:
         model = Competition
-        fields = ['name', 'location', 'start_date', 'description', 'comp_image', 'is_open']
+        fields = ['name', 'location', 'start_date', 'description', 'comp_image', 'comp_status']
 
 # award
 class AwardForm(forms.ModelForm):
