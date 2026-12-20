@@ -44,15 +44,6 @@
 
     <!-- Right: Auth & Navigation Links -->
     <div class="nav-actions">
-        <!-- Home (All Users) -->
-        <a href="{% url 'home' %}" class="nav-link {% if request.path == '/' %}active{% endif %}">
-            <svg viewBox="0 0 24 24">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                <polyline points="9 22 9 12 15 12 15 22"/>
-            </svg>
-            <span>Home</span>
-        </a>
-
         {% if user.is_authenticated %}
             <!-- Dashboard (All Authenticated Roles) -->
             {% if user.role == 'Admin' or user.role == 'CompAdmin' %}
@@ -111,7 +102,7 @@
                 </div>
             </div>
 
-            <!-- Teams Dropdown (Admin, Judge, Participant; Create for Admin & Participant) -->
+            <!-- Teams Dropdown (Admin, Judge, Participant) -->
             {% if user.role == 'Admin' or user.role == 'Judge' or user.role == 'Participant' %}
                 <div class="nav-dropdown">
                     <button type="button" class="nav-link dropdown-toggle {% if '/teams' in request.path %}active{% endif %}" aria-haspopup="true" aria-expanded="false">
@@ -134,24 +125,6 @@
                             </svg>
                             <span>View Teams</span>
                         </a>
-
-                        {% if user.role == 'Admin' or user.role == 'Participant' %}
-                            {% if competition %}
-                                <a href="/competitions/{{ competition.id }}/teams/create/" class="dropdown-item {% if '/teams/create/' in request.path %}is-selected{% endif %}" role="menuitem">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M12 5v14M5 12h14"/>
-                                    </svg>
-                                    <span>Create Team</span>
-                                </a>
-                            {% else %}
-                                <a href="/competitions/" class="dropdown-item" role="menuitem">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M12 5v14M5 12h14"/>
-                                    </svg>
-                                    <span>Create Team</span>
-                                </a>
-                            {% endif %}
-                        {% endif %}
                     </div>
                 </div>
             {% endif %}
@@ -229,8 +202,7 @@
                 </button>
             </form>
         {% else %}
-            <a href="/signup/" class="btn-primary">Sign Up</a>
-            <a href="/auth/login/" class="btn-outline">Login</a>
+            <a href="/auth/login/" class="btn-primary">Login</a>
         {% endif %}
     </div>
 </nav>
