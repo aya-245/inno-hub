@@ -22,7 +22,7 @@ class AwardForm(forms.ModelForm):
             'name': 'Visible on team certificates and public leaderboard.'
         }
         widgets = {
-            'name': forms.TextInput(attrs={'placeholder': 'e.g., Best AI Innovation Award'}),
+            'name': forms.TextInput(attrs={'placeholder': 'e.g., Best Innovation Award'}),
         }
 
 class AsignWiningTeam(forms.ModelForm):
