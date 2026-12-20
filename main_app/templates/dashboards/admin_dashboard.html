@@ -1,0 +1,136 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h1>Platform Admin Dashboard</h1>
+
+    <h2>Platform Overview</h2>
+
+    <h3>Users</h3>
+    <p>Total Users: {{ users_count }}</p>
+    <p>Admins: {{ admins_count }}</p>
+    <p>Competition Admins: {{ comp_admins_count }}</p>
+    <p>Judges: {{ judges_count }}</p>
+    <p>Participants: {{ participants_count }}</p>
+
+    <hr>
+
+    <h3>Competitions</h3>
+    <p>Total Competitions: {{ competitions_count }}</p>
+    <p>Open Competitions: {{ open_competitions_count }}</p>
+
+    <hr>
+
+    <h3>Other Statistics</h3>
+    <p>Pending User Requests: {{ pending_users_count }}</p>
+    <p>Total Evaluations: {{ evaluations_count }}</p>
+    <p>Total Criteria: {{ criteria_count }}</p>
+    <p>Total Awards: {{ awards_count }}</p>
+    <hr>
+
+    <h2>All Competitions</h2>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Start Date</th>
+            <th>Competition Admin</th>
+            <th>Open</th>
+        </tr>
+
+        {% for competition in competitions %}
+        <tr>
+            <td>{{ competition.name }}</td>
+            <td>{{ competition.location }}</td>
+            <td>{{ competition.start_date }}</td>
+            <td>{{ competition.comp_Admin.name }}</td>
+            <td>{{ competition.is_open|yesno:"Yes,No" }}</td>
+        </tr>
+        {% empty %}
+        <tr>No competitions found.</tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <h2>Pending Role Requests</h2>
+
+    <p>
+        Total Pending Requests: {{ pending_role_requests_count }}
+    </p>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>CPR</th>
+            <th>Email</th>
+            <th>Requested Role</th>
+            <th>Request Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for user in pending_role_requests %}
+        <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.cpr }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.role }}</td>
+            <td>{{ user.date_joined|date:"d M Y" }}</td>
+            <td>
+                <form method="POST"
+                    action="{% url 'approve_role_request' user.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Approve</button>
+                </form>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td>No pending role requests.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+
+    <hr>
+
+    <h2>All Users</h2>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>CPR</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Approval Status</th>
+        </tr>
+
+        {% for user in users %}
+        <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.cpr }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.role }}</td>
+            <td>
+                {% if user.accepted %}
+                    Approved
+                {% elif user.role == "Participant" %}
+                    Active
+                {% else %}
+                    Pending Approval
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>No users found.</tr>
+        {% endfor %}
+    </table>
+
+
+
+
+
+{% endblock content %}
