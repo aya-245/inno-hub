@@ -155,18 +155,35 @@
 
 /* File Upload Box (Competition Image) */
 .file-input-wrapper {
-    display: flex;
-    align-items: center;
-    padding: 0.7rem 0.9rem;
+    display: block;
+    padding: 0.75rem 0.9rem;
     background-color: #FFFFFF;
     border: 1px dashed rgba(20, 64, 62, 0.35);
     border-radius: 8px;
+    font-size: 0.85rem;
+    color: #5C6663;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.file-input-wrapper a {
+    color: var(--teal-dark, #14403E);
+    font-weight: 600;
+}
+
+.file-input-wrapper input[type="checkbox"] {
+    margin: 0 0.25rem 0 0.5rem;
+    accent-color: var(--teal-dark, #14403E);
+    vertical-align: middle;
 }
 
 .styled-form input[type="file"] {
     width: 100%;
     font-size: 0.85rem;
     color: #5C6663;
+    margin-top: 0.4rem;
+    display: block;
 }
 
 .styled-form input[type="file"]::file-selector-button {
@@ -223,11 +240,11 @@
 }
 
 .styled-form .helptext ul {
-    margin: 0.25rem 0 0 1.1rem;
+    margin: 0.25rem 0 0 1.25rem;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
+    gap: 0.2rem;
 }
 
 .styled-form .errorlist {
@@ -344,47 +361,4 @@
     .btn-teal {
         width: 100%;
     }
-}
-
-
-
-/* Fix 1: Give CPR + Role (and Location + Start date) proper spacing */
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.15rem;
-}
-
-/* Fix 2: Style Password inputs to match Text / Email / Select */
-.styled-form input[type="text"],
-.styled-form input[type="number"],
-.styled-form input[type="email"],
-.styled-form input[type="password"],
-.styled-form input[type="date"],
-.styled-form select,
-.styled-form textarea {
-    width: 100%;
-    padding: 0.65rem 0.85rem;
-    font-size: 0.9rem;
-    font-family: inherit;
-    color: var(--text-dark, #1A2421);
-    background-color: #FFFFFF;
-    border: 1px solid rgba(20, 64, 62, 0.25);
-    border-radius: 8px;
-    box-sizing: border-box;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* Fix 3: Align Django's password rules neatly under the input */
-.styled-form .helptext ul {
-    margin: 0.25rem 0 0 1.25rem;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-}
-
-/* Fix 4: Footer link + button row for Sign up */
-.form-actions.auth-actions {
-    justify-content: space-between;
 }
