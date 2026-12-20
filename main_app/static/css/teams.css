@@ -1,0 +1,331 @@
+/* Color Palette & Variables matching INNO HUB */
+:root {
+  --bg-app: #FAF8F5;
+  --color-primary: #14403E;
+  --color-primary-hover: #0E2E2C;
+  --color-border: #E5E0D5;
+  --color-text-dark: #14403E;
+  --color-text-muted: #647270;
+  --color-text-body: #2B3A38;
+
+  --badge-green-bg: #E6F4ED;
+  --badge-green-text: #145A3D;
+  --badge-green-dot: #1E8259;
+
+  --note-paper-bg: #FCFBF7;
+  --note-line-color: #F1ECE0;
+  --note-border: #E3DCCF;
+  --note-shadow: 0 4px 12px rgba(60, 50, 40, 0.05), 0 1px 3px rgba(60, 50, 40, 0.03);
+}
+
+/* Page Layout */
+.page-container {
+  max-width: 1320px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--color-text-body);
+}
+
+/* Header Area */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.header-title-group h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0 0 0.25rem 0;
+  letter-spacing: -0.02em;
+}
+
+.header-title-group p {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Create Button */
+.btn-create {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(20, 64, 62, 0.12);
+  transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+.btn-create:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(20, 64, 62, 0.18);
+}
+
+/* Grid Layout */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2.5rem 1.5rem;
+  align-items: stretch;
+}
+
+/* Note Card Structure */
+.note-card {
+  position: relative;
+  margin-top: 1.65rem; /* Space for the binder clip */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Clip Placement */
+.clip-container {
+  position: absolute;
+  top: -1.45rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 48px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.binder-clip-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.18));
+}
+
+/* Memo Note Body (Lined Paper Effect) */
+.note-body {
+  position: relative;
+  background-color: var(--note-paper-bg);
+  background-image: linear-gradient(var(--note-line-color) 1px, transparent 1px);
+  background-size: 100% 1.85rem;
+  border: 1px solid var(--note-border);
+  border-radius: 4px;
+  padding: 1.65rem 1.25rem 1.25rem 1.25rem;
+  box-shadow: var(--note-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  height: 100%;
+  flex-grow: 1;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 2;
+}
+
+/* Slight random notebook angle for tactile look */
+.note-card:nth-child(even) .note-body {
+  transform: rotate(0.4deg);
+}
+.note-card:nth-child(odd) .note-body {
+  transform: rotate(-0.3deg);
+}
+
+.note-card:hover .note-body {
+  transform: translateY(-3px) scale(1.005);
+  box-shadow: 0 8px 20px rgba(60, 50, 40, 0.08), 0 2px 6px rgba(60, 50, 40, 0.04);
+}
+
+/* Note Header */
+.note-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.15rem;
+}
+
+.note-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #938977;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Status Pill */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--badge-green-dot);
+}
+
+/* Note Title Row */
+.note-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.icon-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.note-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+  min-height: 2.3rem;
+}
+
+/* Info Rows (Lined paper layout) */
+.note-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid #EFEAE1;
+  padding-top: 0.65rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.45rem;
+  min-width: 0;
+}
+
+.info-icon {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.info-label {
+  color: var(--color-text-muted);
+  width: 72px;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.info-value {
+  color: var(--color-text-body);
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Avatar Stack & Count */
+.avatar-stack {
+  display: flex;
+  align-items: center;
+  margin-top: 0.25rem;
+  gap: 0.25rem;
+}
+
+.avatar-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--note-paper-bg);
+  background-color: #5C6E6B;
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -6px;
+}
+
+.avatar-circle:first-child {
+  margin-left: 0;
+}
+
+.avatar-circle.more {
+  background-color: #D6CFC1;
+  color: #5C5243;
+}
+
+.member-count-text {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-left: 0.35rem;
+  font-weight: 500;
+}
+
+/* Perforated / Dashed Action Button */
+.btn-details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+  background-color: #FFFFFF;
+  border: 1px dashed #CFC6B7;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.55rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.note-card:hover .btn-details {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  border-style: solid;
+  color: #FFFFFF;
+}
+
+/* Empty State */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background-color: #FFFFFF;
+  border: 1px dashed var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}

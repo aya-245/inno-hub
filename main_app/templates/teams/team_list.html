@@ -1,13 +1,128 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/teams.css' %}">
+{% endblock %}
 
 {% block content %}
-    <h1>Teams</h1>
+<div class="page-container">
 
+  <!-- Header Area -->
+  <div class="page-header">
+    <div class="header-title-group">
+      <h1>Teams</h1>
+      <p>Browse and manage innovation challenge teams.</p>
+    </div>
+  </div>
+
+  <!-- Lined Memo Notes Grid -->
+  <div class="notes-grid">
     {% for one_team in teams %}
-        <div>
-            <p>Team name: {{one_team.name}}</p>
-            <p>Competition: {{one_team.competition_id.name}}</p>
-            <a href="/teams/{{one_team.id}}/">See Details</a>
+      <div class="note-card">
+        <!-- Detailed Metallic Binder Clip -->
+        <div class="clip-container">
+          <svg class="binder-clip-svg" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Wire Handle Shadow -->
+            <path d="M12 24 C12 6, 28 6, 28 24" stroke="rgba(0,0,0,0.2)" stroke-width="2.5" stroke-linecap="round" fill="none" transform="translate(1, 1)"/>
+            <!-- Metallic Wire Handle -->
+            <path d="M12 24 C12 6, 28 6, 28 24" stroke="#9A9386" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M13 24 C13 7, 27 7, 27 24" stroke="#D3C9B8" stroke-width="1" stroke-linecap="round" fill="none"/>
+            <!-- Metal Clamp Shadow -->
+            <rect x="5" y="24" width="30" height="18" rx="2" fill="rgba(0,0,0,0.25)" />
+            <!-- Metal Clamp Base -->
+            <rect x="5" y="23" width="30" height="18" rx="2.5" fill="url(#metalGrad)" stroke="#38332B" stroke-width="1"/>
+            <!-- Highlight Accent -->
+            <line x1="7" y1="25" x2="33" y2="25" stroke="#7A7163" stroke-width="1" stroke-linecap="round"/>
+            <line x1="7" y1="27" x2="33" y2="27" stroke="#A89E8E" stroke-width="1" stroke-linecap="round"/>
+            <!-- Clamp Inner Indent -->
+            <rect x="11" y="32" width="18" height="4" rx="1" fill="#2E2A23" />
+            
+            <defs>
+              <linearGradient id="metalGrad" x1="5" y1="23" x2="35" y2="41" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#544E44"/>
+                <stop offset="35%" stop-color="#413C34"/>
+                <stop offset="70%" stop-color="#2D2923"/>
+                <stop offset="100%" stop-color="#464036"/>
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
+
+        <!-- Memo Note Body -->
+        <div class="note-body">
+          <div class="note-meta-top">
+            <span class="note-tag">TEAM NOTE #{{ forloop.counter|stringformat:"02d" }}</span>
+            <span class="status-pill">
+              <span class="status-dot"></span> Active
+            </span>
+          </div>
+
+          <div class="note-title-row">
+            <div class="icon-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h2 class="note-title" title="{{ one_team.name }}">{{ one_team.name }}</h2>
+          </div>
+
+          <div class="note-info-list">
+            <div class="info-item">
+              <svg class="info-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+              </svg>
+              <span class="info-label">Competition</span>
+              <span class="info-value" title="{{ one_team.competition_id.name }}">{{ one_team.competition_id.name }}</span>
+            </div>
+
+            <div class="info-item">
+              <svg class="info-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+              <span class="info-label">Members</span>
+              <span class="info-value">{{ one_team.members.count }} Member{{ one_team.members.count|pluralize }}</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Team Avatars Row -->
+          {% if one_team.members.all %}
+            <div class="avatar-stack">
+              {% for member in one_team.members.all|slice:":3" %}
+                <div class="avatar-circle" title="{{ member.name }}">
+                  {{ member.name|slice:":2"|upper }}
+                </div>
+              {% endfor %}
+
+              {% if one_team.members.count > 3 %}
+                <div class="avatar-circle more">+{{ one_team.members.count|add:"-3" }}</div>
+              {% endif %}
+
+              <span class="member-count-text">
+                {{ one_team.members.count }} Member{{ one_team.members.count|pluralize }}
+              </span>
+            </div>
+          {% endif %}
+
+          <a href="/teams/{{ one_team.id }}/" class="btn-details">
+            See Details →
+          </a>
+        </div>
+      </div>
+    {% empty %}
+      <div class="empty-state">
+        <p>No Teams Yet</p>
+      </div>
     {% endfor %}
+  </div>
+</div>
 {% endblock content %}
