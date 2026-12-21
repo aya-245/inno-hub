@@ -2,6 +2,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import path
 from .views import views, users_views, awards_views, teams_views, criteria_views, evaluation_views, competitions_views, compAdmin_dashboard_views, judge_dashboard_views, participant_dashboard_views, admin_dashboard_views
 
+
 urlpatterns = [
     path('', views.home, name='home'),
     path('signup/', users_views.SignUpView.as_view()),
