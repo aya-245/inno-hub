@@ -34,15 +34,15 @@
     <!-- Center: Search Bar (Home, All Dashboards, View Competitions, and View Teams) -->
     {% if request.path == '/' or 'dashboard' in request.path or request.path == '/competitions/' or request.path == '/teams/' %}
         <div class="nav-search-container">
-            <form method="get" class="nav-search">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <input type="text" name="q" placeholder="Search..." aria-label="Search" value="{{ request.GET.q }}"
-                oninput="clearTimeout(this.timer); this.timer = setTimeout(() => this.form.submit(), 500);">
-            </form>
-        </div>
+        <form method="get" class="nav-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" name="q" placeholder="Search..." aria-label="Search" value="{{ request.GET.q }}">
+        </form>
+    </div>
+
     {% endif %}
 
     <!-- Right: Auth & Navigation Links -->
