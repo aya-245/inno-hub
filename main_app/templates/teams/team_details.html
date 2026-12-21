@@ -67,7 +67,7 @@
     {% endif %}
 
     {% if user == team.leader %}
-        <a href='/teams/{{team.id}}/update/'>Update</a>
+        <a href='/teams/{{team.id}}/edit/'>Update</a>
 
         <form action='/teams/{{team.id}}/delete/' method='POST'>
             {% csrf_token %}
