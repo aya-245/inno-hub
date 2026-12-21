@@ -29,6 +29,13 @@ class CompetitionListView(ListView):
     template_name = 'competitions/competitions_list.html'
     context_object_name = 'competitions'
 
+    def get_queryset(self):
+        query = self.request.GET.get('q', '')
+        competitions = super().get_queryset()
+        if query:
+            return competitions.filter(name__icontains = query)
+        return competitions
+
 # read one competition
 class CompetitionDetailView(DetailView):
     model = Competition
