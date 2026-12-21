@@ -7,7 +7,7 @@
     <p><b>Email:</b> {{user.email}}</p>
     <p><b>Role:</b> {{user.role}}</p>
 
-    <a href="/users/{{user.id}}/update/">Update</a>
+    <a href="/users/{{user.id}}/edit/">Update</a>
 
     <form action="/users/{{user.id}}/delete/" method='POST'>
         {% csrf_token %}
