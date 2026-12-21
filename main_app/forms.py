@@ -132,11 +132,10 @@ class AssignBoothForm(forms.ModelForm):
 class EvaluationForm(forms.ModelForm):
     class Meta:
         model=Evaluation
-        fields=['criteria_id','team_id','rating']
+        fields=['criteria_id','rating']
         widgets = {
             'rating': forms.NumberInput(attrs={'min': 0}),
         }
-
 
 # critera
 class CriteriaForm(forms.ModelForm):
