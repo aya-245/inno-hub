@@ -24,7 +24,14 @@ class AdminDashboardView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
         ctx = super().get_context_data(**kwargs)
 
         # all users
-        users = User.objects.all()
+        users = User.objects.filter(
+        role__in=[
+            User.Roles.JUDGE,
+            User.Roles.COMPADMIN
+            ]
+        )
+
+
 
         # all competitions
         competitions = Competition.objects.all().order_by('-start_date')
