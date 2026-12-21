@@ -27,7 +27,6 @@ class CompetitionForm(forms.ModelForm):
             'description',
             'comp_image',
             'comp_status',
-            'comp_Admin',
             'organizing_company',
         ]
         widgets = {
