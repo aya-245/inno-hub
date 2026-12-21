@@ -29,6 +29,13 @@ class TeamListView(TeamAccessMixin, ListView):
     template_name = 'teams/team_list.html'
     context_object_name = 'teams'  
 
+    def get_queryset(self):
+        query = self.request.GET.get('q', '')
+        teams= super().get_queryset()
+        if query:
+            return teams.filter(name__icontains = query)
+        return teams
+
 class TeamDetailsView(TeamAccessMixin, DetailView):
     model = Team
     template_name = 'teams/team_details.html'
@@ -202,3 +209,13 @@ class AssignBoothView(LoginRequiredMixin, UserPassesTestMixin, View):
             team.booth_number = form.cleaned_data['booth_number']
             team.save(update_fields=['booth_number'])
         return redirect(f'/teams/{team.pk}/')
+    
+class CompetitionTeamsView(LoginRequiredMixin, ListView):
+    model = Team
+    template_name = 'teams/team_list.html'
+    context_object_name = 'teams'
+
+    def get_queryset(self):
+        return Team.objects.filter(
+            competition_id=self.kwargs['competition_id']
+        )
