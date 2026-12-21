@@ -3,18 +3,25 @@ from ..models import Criteria, CustomUser, Competition
 from ..forms import CriteriaForm
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
 
-class CriteriaCreateView(UserPassesTestMixin, CreateView):
+class CriteriaCreateView(CreateView):
     model = Criteria
     template_name='criteria/criteria_form.html'
     form_class= CriteriaForm
     success_url='/criteria'    
 
-    def test_func(self):
-        return self.request.user.role == CustomUser.Roles.ADMIN and self.request.user.accepted
+    def get_queryset(self):
+        criteria = super().get_queryset()
+        if self.request.user.role == CustomUser.Roles.ADMIN:
+            return criteria
+        return criteria.filter(competition_id__comp_Admin=self.request.user)
 
     def form_valid(self, form):
         form.instance.competition_id = Competition.objects.get(id=self.kwargs['competition_id'])
         return super().form_valid(form)
+    
+    def get_success_url(self):
+        return f'/competitions/{self.object.competition_id.pk}/criteria'
+    
 
 class CriteriaListView(LoginRequiredMixin, ListView):
     model=Criteria
@@ -35,20 +42,26 @@ class CriteriaDetailView(LoginRequiredMixin, DetailView):
     pk_url_kwarg = 'criteria_id'
 
 
-class CriteriaUpdateView(UserPassesTestMixin, LoginRequiredMixin, UpdateView):
+class CriteriaUpdateView(LoginRequiredMixin, UpdateView):
     model = Criteria
     template_name = 'criteria/criteria_form.html'
     form_class = CriteriaForm
     success_url = "/criteria/"
     pk_url_kwarg = 'criteria_id'
 
-    def test_func(self):
-        return self.request.user.role == CustomUser.Roles.ADMIN and self.request.user.accepted
+    def get_queryset(self):
+        criteria = super().get_queryset()
+        if self.request.user.role == CustomUser.Roles.ADMIN:
+            return criteria
+        return criteria.filter(competition_id__comp_Admin=self.request.user)
 
 class CriteriaDeleteView(UserPassesTestMixin, LoginRequiredMixin, DeleteView):
     model= Criteria
     success_url='/criteria/'
     pk_url_kwarg='criteria_id'
 
-    def test_func(self):
-        return self.request.user.role == CustomUser.Roles.ADMIN and self.request.user.accepted
+    def get_queryset(self):
+        criteria = super().get_queryset()
+        if self.request.user.role == CustomUser.Roles.ADMIN:
+            return criteria
+        return criteria.filter(competition_id__comp_Admin=self.request.user)
