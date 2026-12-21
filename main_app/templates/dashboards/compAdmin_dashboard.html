@@ -6,28 +6,44 @@
 
     <p>My Competitions: {{competitions_count}}</p>
     <p>Open Competitions: {{open_competitions_count}}</p>
-    <p>Total Teams: {{teams_count}}</p>
     <p>Total Awards: {{awards_count}}</p>
 
     <hr>
 
     <h2>Requests</h2>
 
-    <h3>Pending Judges: {{pending_judges_count}}</h3>
-    {% for judge in pending_judges %}
-        <p>{{judge.name}} - {{judge.email}}</p>
-    {%empty%}
-        <p>No pending judge requests</p>
-    {% endfor %}
-    
-    <h3>Pending Projects: {{pending_projects_count}}</h3>
+    <h2>Pending Project Ideas</h2>
+
+    <p>Pending Projects: {{ pending_projects_count }}</p>
+
     {% for team in pending_projects %}
-        <p>Team: {{team.name}}</p>
-        <p>Project: {{team.project_title}}</p>
-        <p>Competition: {{team.competition_id.name}}</p>
-    {%empty%}
-        <p>No pending projects</p>
+
+        <h3>{{ team.project_title }}</h3>
+
+        <p>Team: {{ team.name }}</p>
+
+        <p>Description:
+            {{ team.project_description }}
+        </p>
+
+        <p>Competition:
+            {{ team.competition_id.name }}
+        </p>
+
+        <form method="POST"
+            action="{% url 'approve_project' team.id %}">
+            {% csrf_token %}
+            <button type="submit">Approve Project</button>
+        </form>
+
+        <hr>
+
+    {% empty %}
+
+        <p>No pending project ideas.</p>
+
     {% endfor %}
+
 
     <h2>My Competitions</h2>
 

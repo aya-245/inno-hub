@@ -72,6 +72,10 @@ class Competition(models.Model):
 
 
 class Team(models.Model):
+    class Status(models.TextChoices):
+        OPEN = "Accepted", "Accepted"
+        PENDING = "Pending", "Pending"
+        CLOSED = "Rejected", "Rejected"
     name = models.CharField(max_length=100)
     number_of_members = models.PositiveIntegerField(default=0)
     leader = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='teams_lead')
@@ -79,7 +83,7 @@ class Team(models.Model):
     competition_id = models.ForeignKey(Competition, on_delete=models.CASCADE, related_name='competition_teams')
     project_title = models.CharField(max_length=100)
     project_description = models.TextField()
-    accepeted_status = models.CharField(max_length=50, default='pending')
+    accepeted_status = models.CharField(max_length=50, choices=Status.choices, default=Status.PENDING)
     total_points = models.PositiveIntegerField(default=0)
     booth_number = models.PositiveIntegerField(null=True, blank=True)
     assigned_judges = models.ManyToManyField(get_user_model(), related_name='assigned_teams', blank=True)

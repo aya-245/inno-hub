@@ -55,7 +55,7 @@ class CreateTeamView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     def form_valid(self, form):
         form.instance.competition_id = Competition.objects.get(id=self.kwargs['competition_id'])
         form.instance.leader = self.request.user
-        form.instance.status = 'pending'
+        form.instance.accepeted_status = Team.Status.PENDING
 
         response = super().form_valid(form)
 
@@ -144,7 +144,7 @@ class AcceptTeam(LoginRequiredMixin, View):
     
     def post(self):
         team = Team.objects.get(id=self.kwargs['team_id'])
-        team.accepeted_status = 'accepted'
+        team.accepeted_status = Team.Status.OPEN
         team.save(update_fields=['accepeted_status'])
         return redirect(f'/teams/{team.id}/')
 
@@ -157,7 +157,7 @@ class RejectTeam(LoginRequiredMixin, View):
 
     def post(self):
         team = Team.objects.get(id=self.kwargs['team_id'])
-        team.accepeted_status = 'rejected'
+        team.accepeted_status = Team.Status.CLOSED
         team.save(update_fields=['accepeted_status'])
         return redirect('/teams/{team.id}/')
 

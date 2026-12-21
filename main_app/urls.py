@@ -57,8 +57,9 @@ urlpatterns = [
 
     # dashboards routes
     path('dashboard/compAdmin/', compAdmin_dashboard_views.CompetitionAdminDashboardView.as_view()),
+    path('dashboard/compAdmin/approve-project/<int:team_id>/', compAdmin_dashboard_views.ApproveProjectView.as_view(),name='approve_project'),
     path('dashboard/judge/', judge_dashboard_views.JudgeDashboardView.as_view()),
-    path('competitions/<int:competition_id>/participant/dashboard/', participant_dashboard_views.ParticipantDashboardView.as_view()),
-    path('admins/dashboard', admin_dashboard_views.AdminDashboardView.as_view(), name='admin_dashboard'),
-    path('admins/approve-request/<int:user_id>/', admin_dashboard_views.ApproveRoleRequestView.as_view(), name='approve_role_request'),
+    path('dashboard/competitions/<int:competition_id>/participant/', participant_dashboard_views.ParticipantDashboardView.as_view()),
+    path('dashboard/admin', admin_dashboard_views.AdminDashboardView.as_view(), name='admin_dashboard'),
+    path('dashboard/admin/approve-request/<int:user_id>/', admin_dashboard_views.ApproveRoleRequestView.as_view(), name='approve_role_request'),
 ]

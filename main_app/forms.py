@@ -6,9 +6,19 @@ from django.core.exceptions import ValidationError
 
 # competition
 class CompetitionForm(forms.ModelForm):
+
+    comp_Admin = forms.ModelChoiceField(
+        queryset=CustomUser.objects.filter(
+            role=CustomUser.Roles.COMPADMIN,
+            accepted=True
+        ),
+        required=False,
+        label="Assign Competition Admin"
+    )
+
     class Meta:
         model = Competition
-        fields = ['name', 'location', 'start_date', 'description', 'comp_image', 'comp_status']
+        fields = ['name', 'location', 'start_date', 'description', 'comp_image', 'comp_status', 'comp_Admin']
 
 # award
 class AwardForm(forms.ModelForm):

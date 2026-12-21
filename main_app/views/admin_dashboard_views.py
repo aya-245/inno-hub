@@ -39,7 +39,7 @@ class AdminDashboardView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
 
         # pending requests
         pending_users = users.filter(accepted=False)
-        pending_teams = teams.filter(accepeted_status=False)
+        pending_teams = teams.filter(accepeted_status='pending')
 
         # all evaluations
         evaluations = Evaluation.objects.select_related(

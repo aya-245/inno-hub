@@ -18,7 +18,9 @@ class CompetitionCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView)
         )
 
     def form_valid(self, form):
-        form.instance.comp_Admin = self.request.user
+        if self.request.user.role == CustomUser.Roles.COMPADMIN:
+            form.instance.comp_Admin = self.request.user
+
         return super().form_valid(form)
 
 # read competitions

@@ -52,9 +52,13 @@
               </svg>
             </div>
             
-            {% if competition.is_open %}
+            {% if competition.comp_status == "Open" %}
               <span class="status-pill status-open">
                 <span class="status-dot"></span> Open
+              </span>
+            {% elif competition.comp_status == "Pending" %}
+              <span class="status-pill status-open">
+                <span class="status-dot"></span> Pending
               </span>
             {% else %}
               <span class="status-pill status-closed">
