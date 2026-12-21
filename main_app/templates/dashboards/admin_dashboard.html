@@ -37,7 +37,7 @@
             <th>Location</th>
             <th>Start Date</th>
             <th>Competition Admin</th>
-            <th>Open</th>
+            <th>Status</th>
         </tr>
 
         {% for competition in competitions %}
@@ -46,7 +46,7 @@
             <td>{{ competition.location }}</td>
             <td>{{ competition.start_date }}</td>
             <td>{{ competition.comp_Admin.name }}</td>
-            <td>{{ competition.is_open|yesno:"Yes,No" }}</td>
+            <td>{{ competition.comp_status }}</td>
         </tr>
         {% empty %}
         <tr>No competitions found.</tr>

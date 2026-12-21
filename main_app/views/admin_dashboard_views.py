@@ -80,7 +80,7 @@ class AdminDashboardView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
         ctx['competitions'] = competitions
         ctx['competitions_count'] = competitions.count()
         ctx['open_competitions_count'] = competitions.filter(
-            is_open=True
+            comp_status = 'Pending'
         ).count()
 
         # team and project counts
