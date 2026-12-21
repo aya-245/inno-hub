@@ -23,9 +23,9 @@ urlpatterns = [
     path('awards/<int:award_id>/assign-team/', awards_views.AssignWiningTeam.as_view()),
 
     # user routes
-    path('users/<int:user_id>/', users_views.UserDetails.as_view()),
-    path('users/<int:user_id>/update/', users_views.UpdateUserView.as_view()),
-    path('users/<int:user_id>/delete/', users_views.DeleteUserView.as_view()),
+    #path('users/<int:user_id>/', users_views.UserDetails.as_view()),
+    #path('users/<int:user_id>/update/', users_views.UpdateUserView.as_view()),
+    #path('users/<int:user_id>/delete/', users_views.DeleteUserView.as_view()),
 
 
     # team routes
@@ -51,8 +51,8 @@ urlpatterns = [
     path('evaluations/<int:evaluation_id>/delete/', evaluation_views.EvaluationDeleteView.as_view()),
 
     # critera routes
-    path('criteria/', criteria_views.CriteriaListView.as_view()),
-    path('criteria/create/', criteria_views.CriteriaCreateView.as_view()),
+    path('competitions/<int:competition_id>/criteria/', criteria_views.CriteriaListView.as_view()),
+    path('competitions/<int:competition_id>/criteria/create/', criteria_views.CriteriaCreateView.as_view()),
     path('criteria/<int:criteria_id>/', criteria_views.CriteriaDetailView.as_view()),
     path('criteria/<int:criteria_id>/edit/', criteria_views.CriteriaUpdateView.as_view()),
     path('criteria/<int:criteria_id>/delete/', criteria_views.CriteriaDeleteView.as_view()),
