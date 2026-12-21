@@ -1,4 +1,4 @@
-from ..models import Evaluation, CustomUser, Competition, Team
+from ..models import Evaluation, CustomUser, Competition, Team, Criteria
 from ..forms import EvaluationForm
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
@@ -38,9 +38,20 @@ class EvaluationCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     success_url='/evaluations'
 
     def form_valid(self, form):
-        form.instance.judge_id= self.request.user
+        form.instance.judge_id = self.request.user
+        form.instance.team_id = Team.objects.get(id=self.kwargs['team_id'])
         calculate_team_points(form.instance.team_id)
         return super().form_valid(form)
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['criterias'] = Criteria.objects.get(id=self.kwargs['team_id'])
+        return kwargs
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['criterias'] = Criteria.objects.get(id=self.kwargs['team_id'])
+        return context
 
     def test_func(self):
         user = self.request.user

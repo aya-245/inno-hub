@@ -18,7 +18,7 @@ urlpatterns = [
     # award routes
     path('competitions/<int:competition_id>/awards/', awards_views.AwardListView.as_view()),
     path('competitions/<int:competition_id>/awards/create/', awards_views.AwardCreateView.as_view()),
-    path('awards/<int:award_id>/update/', awards_views.AwardUpdateView.as_view()),
+    path('awards/<int:award_id>/edit/', awards_views.AwardUpdateView.as_view()),
     path('awards/<int:award_id>/delete/', awards_views.AwardDeleteView.as_view()),
     path('awards/<int:award_id>/assign-team/', awards_views.AssignWiningTeam.as_view()),
 
@@ -32,7 +32,7 @@ urlpatterns = [
     path('teams/', teams_views.TeamListView.as_view()),
     path('competitions/<int:competition_id>/teams/create/', teams_views.CreateTeamView.as_view()),
     path('teams/<int:team_id>/', teams_views.TeamDetailsView.as_view()),
-    path('teams/<int:team_id>/update/', teams_views.UpdateTeamView.as_view()),
+    path('teams/<int:team_id>/edit/', teams_views.UpdateTeamView.as_view()),
     path('teams/<int:team_id>/accept/', teams_views.AcceptTeam.as_view()),
     path('teams/<int:team_id>/reject/', teams_views.RejectTeam.as_view()),
     path('teams/<int:team_id>/delete/', teams_views.DeleteTeamView.as_view()),

@@ -13,24 +13,28 @@ class CompetitionAdminDashboardView(LoginRequiredMixin, UserPassesTestMixin, Tem
     template_name = 'dashboards/compAdmin_dashboard.html'
 
     def test_func(self):
-        return(
-            self.request.user.is_superuser or self.request.user.role in [
-                User.Roles.ADMIN,
-                User.Roles.COMPADMIN
-            ]
+        return (
+            self.request.user.is_superuser or
+            self.request.user.role == User.Roles.ADMIN or
+            (
+                self.request.user.role == User.Roles.COMPADMIN
+                and self.request.user.accepted
+            )
         )
     
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
 
-        # getting competitions created by this admin
-        if self.request.user.role == User.Roles.ADMIN:
+        if (
+            self.request.user.is_superuser or
+            self.request.user.role == User.Roles.ADMIN
+        ):
             competitions = Competition.objects.all()
         else:
             competitions = Competition.objects.filter(
                 comp_Admin=self.request.user
-            )
-
+        )
+        
         # get teams belonging to this competition
         teams = Team.objects.filter(
             competition_id__in=competitions
