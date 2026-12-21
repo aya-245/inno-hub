@@ -27,21 +27,6 @@ class CustomUser(AbstractUser):
     class Meta:
         db_table = 'custom_user'
 
-
-class Criteria(models.Model):
-    criteria = models.TextField()
-    max_rating = models.PositiveIntegerField()
-
-    def __str__(self):
-        return self.criteria
-
-    def __repr__(self):
-        return f'The criteria is {self.criteria} with a max reting of {self.max_rating}'
-
-    class Meta:
-        db_table = 'criteria'
-
-
 class Competition(models.Model):
     class Status(models.TextChoices):
         OPEN = "Open", "Open"
@@ -50,19 +35,14 @@ class Competition(models.Model):
 
     name = models.CharField(max_length=150)
     location = models.CharField(max_length=150)
-    latitude = models.IntegerField(validators=[
-        MaxValueValidator(90),
-        MinValueValidator(-90)
-    ],null=True)
-    longitude = models.IntegerField(validators=[
-        MaxValueValidator(180),
-        MinValueValidator(-180)
-    ], null=True)
+    location_url = models.URLField()
     start_date = models.DateField()
+    end_date = models.DateField()
     description = models.TextField()
     comp_image =  models.ImageField(upload_to='event_images/', blank=True, null=True)
     comp_status = models.CharField(max_length=50, choices=Status.choices, default=Status.OPEN)
     comp_Admin = models.ForeignKey(get_user_model(), on_delete=models.SET_NULL, null=True, related_name='competitions_created')
+    organizing_company = models.CharField(max_length=50)
 
     def __str__(self):
         return self.name
@@ -130,6 +110,19 @@ class Award(models.Model):
     class Meta:
         db_table = 'award'
 
+class Criteria(models.Model):
+    criteria = models.TextField()
+    max_rating = models.PositiveIntegerField()
+    competition_id = models.ForeignKey(Competition, on_delete=models.CASCADE, related_name='competition_criteria')
+
+    def __str__(self):
+        return self.criteria
+
+    def __repr__(self):
+        return f'The criteria is {self.criteria} with a max reting of {self.max_rating}'
+
+    class Meta:
+        db_table = 'criteria'
 
 class Evaluation(models.Model):
     criteria_id = models.ForeignKey(Criteria, on_delete=models.SET_NULL, null=True, related_name='evaluations')
