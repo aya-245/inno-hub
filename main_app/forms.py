@@ -18,8 +18,31 @@ class CompetitionForm(forms.ModelForm):
 
     class Meta:
         model = Competition
-        fields = ['name', 'location', 'start_date', 'description', 'comp_image', 'comp_status', 'comp_Admin']
+        fields = [
+            'name',
+            'location',
+            'location_url',
+            'start_date',
+            'end_date',
+            'description',
+            'comp_image',
+            'comp_status',
+            'comp_Admin',
+            'organizing_company',
+        ]
+        widgets = {
+            'start_date': forms.DateInput(attrs={'type': 'date'}),
+            'end_date': forms.DateInput(attrs={'type': 'date'}),
+            'location_url': forms.URLInput(attrs={'placeholder': 'https://maps.google.com/...'}),
+        }
 
+    def clean(self):
+        cleaned_data = super().clean()
+        start_date = cleaned_data.get('start_date')
+        end_date = cleaned_data.get('end_date')
+        if start_date and end_date and end_date < start_date:
+            raise ValidationError("End date cannot be earlier than start date.")
+        return cleaned_data
 # award
 class AwardForm(forms.ModelForm):
     class Meta:
@@ -132,11 +155,10 @@ class AssignBoothForm(forms.ModelForm):
 class EvaluationForm(forms.ModelForm):
     class Meta:
         model=Evaluation
-        fields=['criteria_id','team_id','rating']
+        fields=['criteria_id','rating']
         widgets = {
             'rating': forms.NumberInput(attrs={'min': 0}),
         }
-
 
 # critera
 class CriteriaForm(forms.ModelForm):
