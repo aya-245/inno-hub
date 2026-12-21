@@ -31,23 +31,26 @@
         <span>INNO HUB</span>
     </a>
 
-    <!-- Center: Search Bar -->
-    <div class="nav-search-container">
-        <form action="/search/" method="get" class="nav-search">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" name="q" placeholder="Search..." aria-label="Search">
-        </form>
-    </div>
+    <!-- Center: Search Bar (Home, All Dashboards, View Competitions, and View Teams) -->
+    {% if request.path == '/' or 'dashboard' in request.path or request.path == '/competitions/' or request.path == '/teams/' %}
+        <div class="nav-search-container">
+            <form method="get" class="nav-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" name="q" placeholder="Search..." aria-label="Search" value="{{ request.GET.q }}"
+                oninput="clearTimeout(this.timer); this.timer = setTimeout(() => this.form.submit(), 500);">
+            </form>
+        </div>
+    {% endif %}
 
     <!-- Right: Auth & Navigation Links -->
     <div class="nav-actions">
         {% if user.is_authenticated %}
-            <!-- Dashboard (All Authenticated Roles) -->
-            {% if user.role == 'Admin' or user.role == 'CompAdmin' %}
-                <a href="/compAdmin/dashboard/" class="nav-link {% if '/compAdmin/dashboard' in request.path %}active{% endif %}">
+            <!-- Dashboard (Unique Route Per Role) -->
+            {% if user.role == 'Admin' %}
+                <a href="/dashboard/admin" class="nav-link {% if '/dashboard/admin' in request.path %}active{% endif %}">
                     <svg viewBox="0 0 24 24">
                         <rect x="3" y="3" width="7" height="7"/>
                         <rect x="14" y="3" width="7" height="7"/>
@@ -56,8 +59,8 @@
                     </svg>
                     <span>Dashboard</span>
                 </a>
-            {% else %}
-                <a href="/dashboard/" class="nav-link {% if request.path == '/dashboard/' %}active{% endif %}">
+            {% elif user.role == 'CompAdmin' %}
+                <a href="/dashboard/compAdmin/" class="nav-link {% if '/dashboard/compAdmin' in request.path %}active{% endif %}">
                     <svg viewBox="0 0 24 24">
                         <rect x="3" y="3" width="7" height="7"/>
                         <rect x="14" y="3" width="7" height="7"/>
@@ -66,6 +69,38 @@
                     </svg>
                     <span>Dashboard</span>
                 </a>
+            {% elif user.role == 'Judge' %}
+                <a href="/dashboard/judge/" class="nav-link {% if '/dashboard/judge' in request.path %}active{% endif %}">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+            {% elif user.role == 'Participant' %}
+                {% if competition %}
+                    <a href="/dashboard/competitions/{{ competition.id }}/participant/" class="nav-link {% if '/participant/' in request.path %}active{% endif %}">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                {% else %}
+                    <a href="/competitions/" class="nav-link {% if '/participant/' in request.path %}active{% endif %}">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                {% endif %}
             {% endif %}
 
             <!-- Competitions Dropdown (All Authenticated Roles; Create for Admin & CompAdmin) -->
