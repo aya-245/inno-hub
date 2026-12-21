@@ -149,7 +149,8 @@
   transform: translateY(-1px);
 }
 
-.btn-secondary {
+.btn-secondary,
+.btn-top-action {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -165,7 +166,13 @@
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.btn-secondary:hover {
+.btn-top-action {
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(20, 64, 62, 0.04);
+}
+
+.btn-secondary:hover,
+.btn-top-action:hover {
   background-color: #FAF8F4;
   border-color: #CFC6B7;
 }
@@ -367,15 +374,112 @@
   align-items: center;
   gap: 0.5rem;
   color: var(--color-primary);
+  margin-bottom: 0.75rem;
 }
 
 .sidebar-card-header h3 {
   margin: 0;
 }
 
+.sidebar-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+/* Award Row */
+.award-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.15rem;
+}
+
+.item-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.item-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+/* Criteria Boxed Card */
+.criteria-row-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background-color: #FCFBF7;
+  border: 1px solid #EFEAE1;
+  border-radius: 10px;
+  padding: 0.85rem 0.9rem;
+}
+
+.criteria-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.criteria-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.criteria-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.item-desc {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+
+.criteria-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.criteria-weight {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+/* Text-only Delete Link */
+.link-delete {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #D93838;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.link-delete:hover {
+  text-decoration: underline;
+}
+
+/* Empty States */
 .empty-awards-state {
   text-align: center;
-  padding: 1.5rem 0.5rem;
+  padding: 1.25rem 0.5rem;
 }
 
 .trophy-icon-wrapper {
@@ -392,7 +496,49 @@
 .empty-awards-state p {
   font-size: 0.8rem;
   color: var(--color-text-muted);
-  margin: 0 0 1rem 0;
+  margin: 0;
+}
+
+/* Sidebar Card Footer Buttons (Create & View All) */
+.card-footer-actions {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.btn-card-soft,
+.btn-card-outline {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-card-soft {
+  background-color: #F4F1EB;
+  color: var(--color-primary);
+  border: 1px solid #F4F1EB;
+}
+
+.btn-card-soft:hover {
+  background-color: #EAE5DC;
+}
+
+.btn-card-outline {
+  background-color: #FFFFFF;
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+}
+
+.btn-card-outline:hover {
+  background-color: #FAF8F4;
+  border-color: #CFC6B7;
 }
 
 .btn-secondary-full {
@@ -446,7 +592,12 @@
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
+  margin-bottom: 0.6rem;
   transition: background-color 0.15s ease;
+}
+
+.btn-primary-full:last-child {
+  margin-bottom: 0;
 }
 
 .btn-primary-full:hover {

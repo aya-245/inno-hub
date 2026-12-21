@@ -51,9 +51,16 @@
           </a>
         {% endif %}
 
-        <!-- Create Award: Admin and CompAdmin -->
-        {% if user.role == "Admin" or user == competition.comp_Admin%}
-          <a href="/competitions/{{ competition.id }}/awards/create/" class="btn-secondary">
+        <!-- Create Criteria & Award: Admin and competition's CompAdmin -->
+        {% if user.role == "Admin" or user == competition.comp_Admin %}
+          <a href="/competitions/{{ competition.id }}/criteria/create/" class="btn-top-action">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            Create Criteria
+          </a>
+          <a href="/competitions/{{ competition.id }}/awards/create/" class="btn-top-action">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="8" r="7"></circle>
               <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
@@ -62,7 +69,7 @@
           </a>
         {% endif %}
 
-        <!-- Edit & Delete: Creator of the competition only -->
+        <!-- Edit & Delete: Creator of the competition or Admin -->
         {% if user == competition.comp_Admin or user.role == "Admin" %}
           <a href="/competitions/{{ competition.id }}/edit/" class="btn-secondary">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -228,7 +235,7 @@
       <!-- Awards Card -->
       <div class="sidebar-card">
         <div class="sidebar-card-header">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="8" r="7"></circle>
             <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
           </svg>
@@ -236,36 +243,29 @@
         </div>
         <div class="section-divider"></div>
 
-        <div class="awards-list">
+        <div class="sidebar-items-list">
           {% for award in awards %}
-            <div class="award-item" style="border: 1px solid #EFEAE1; border-radius: 8px; padding: 0.85rem; margin-bottom: 0.75rem; background: #FCFBF7;">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
-                <div>
-                  <span class="award-badge" style="display: inline-block; font-weight: 700; color: #14403E; font-size: 0.92rem; margin-bottom: 0.25rem;">
-                    🏆 {{ award.name }}
-                  </span>
-                  <p style="margin: 0.15rem 0; font-size: 0.8rem; color: #647270;">
-                    Competition: <strong style="color: #2B3A38;">{{ award.competition_id.name }}</strong>
-                  </p>
-                  <p style="margin: 0.15rem 0 0 0; font-size: 0.8rem; color: #647270;">
-                    Team:
-                    {% if award.team_id %}
-                      <strong style="color: #145A3D;">{{ award.team_id.name }}</strong>
-                    {% else %}
-                      <span style="font-style: italic; color: #8A8175;">not assigned</span>
-                    {% endif %}
-                  </p>
-                </div>
+            <div class="award-row">
+              <div class="item-title-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B68A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+                <span class="item-name">{{ award.name }}</span>
+              </div>
 
-                {% if user.is_authenticated and user.role == "Admin" or user.is_authenticated and user.role == "CompAdmin" %}
+              {% if user.is_authenticated %}
+                {% if user.role == "Admin" or user == competition.comp_Admin %}
                   <form action="/awards/{{ award.id }}/delete/" method="post" onsubmit="return confirm('Delete this award?');">
                     {% csrf_token %}
-                    <button type="submit" class="btn-danger" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;">
-                      Delete Award
-                    </button>
+                    <button type="submit" class="link-delete">Delete Award</button>
                   </form>
                 {% endif %}
-              </div>
+              {% endif %}
             </div>
           {% empty %}
             <div class="empty-awards-state">
@@ -281,15 +281,96 @@
               </div>
               <h4>No Awards Yet</h4>
               {% if user.is_authenticated %}
-                {% if user.role == "Admin" or user.role == "CompAdmin" %}
+                {% if user.role == "Admin" or user == competition.comp_Admin %}
                   <p>+ Create Award to recognize top teams</p>
-                  <a href="/competitions/{{ competition.id }}/awards/create/" class="btn-secondary-full">
-                    Create Award
-                  </a>
                 {% endif %}
               {% endif %}
             </div>
           {% endfor %}
+        </div>
+
+        <div class="card-footer-actions">
+          {% if user.is_authenticated %}
+            {% if user.role == "Admin" or user == competition.comp_Admin %}
+              <a href="/competitions/{{ competition.id }}/awards/create/" class="btn-card-soft">
+                + Create Award
+              </a>
+            {% endif %}
+          {% endif %}
+          <a href="/competitions/{{ competition.id }}/awards/" class="btn-card-outline">
+            View All Awards →
+          </a>
+        </div>
+      </div>
+
+      <!-- Criteria Card -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-header">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <h3>Criteria</h3>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="sidebar-items-list">
+          {% for criterion in criteria %}
+            <div class="criteria-row-card">
+              <div class="criteria-left">
+                <svg class="criteria-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B68A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+                <div class="criteria-info">
+                  <span class="item-name">{{ criterion.name }}</span>
+                  {% if criterion.description %}
+                    <p class="item-desc">{{ criterion.description }}</p>
+                  {% endif %}
+                </div>
+              </div>
+
+              <div class="criteria-right">
+                <span class="criteria-weight">{{ criterion.weight }}%</span>
+                {% if user.is_authenticated %}
+                  {% if user.role == "Admin" or user == competition.comp_Admin %}
+                    <form action="/criteria/{{ criterion.id }}/delete/" method="post" onsubmit="return confirm('Delete this criteria?');">
+                      {% csrf_token %}
+                      <button type="submit" class="link-delete">Delete Criteria</button>
+                    </form>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </div>
+          {% empty %}
+            <div class="empty-awards-state">
+              <div class="trophy-icon-wrapper">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A89E8E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+              </div>
+              <h4>No Criteria Yet</h4>
+              {% if user.is_authenticated %}
+                {% if user.role == "Admin" or user == competition.comp_Admin %}
+                  <p>+ Create Criteria to define judging standards</p>
+                {% endif %}
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="card-footer-actions">
+          {% if user.is_authenticated %}
+            {% if user.role == "Admin" or user == competition.comp_Admin %}
+              <a href="/competitions/{{ competition.id }}/criteria/create/" class="btn-card-soft">
+                + Create Criteria
+              </a>
+            {% endif %}
+          {% endif %}
+          <a href="/competitions/{{ competition.id }}/criteria/" class="btn-card-outline">
+            View All Criteria →
+          </a>
         </div>
       </div>
 

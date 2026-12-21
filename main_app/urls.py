@@ -23,9 +23,9 @@ urlpatterns = [
     path('awards/<int:award_id>/assign-team/', awards_views.AssignWiningTeam.as_view()),
 
     # user routes
-    path('users/<int:user_id>/', users_views.UserDetails.as_view()),
-    path('users/<int:user_id>/edit/', users_views.UpdateUserView.as_view()),
-    path('users/<int:user_id>/delete/', users_views.DeleteUserView.as_view()),
+    #path('users/<int:user_id>/', users_views.UserDetails.as_view()),
+    #path('users/<int:user_id>/update/', users_views.UpdateUserView.as_view()),
+    #path('users/<int:user_id>/delete/', users_views.DeleteUserView.as_view()),
 
 
     # team routes
