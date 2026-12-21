@@ -113,7 +113,7 @@ class Award(models.Model):
 class Criteria(models.Model):
     criteria = models.TextField()
     max_rating = models.PositiveIntegerField()
-    competition_id = models.ForeignKey(Competition, on_delete=models.CASCADE, related_name='competition_teams')
+    competition_id = models.ForeignKey(Competition, on_delete=models.CASCADE, related_name='competition_criteria')
 
     def __str__(self):
         return self.criteria
