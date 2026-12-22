@@ -211,7 +211,8 @@
 }
 
 /* Cards Style */
-.content-card, .sidebar-card {
+.content-card,
+.sidebar-card {
   background-color: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 10px;
@@ -220,7 +221,8 @@
   margin-bottom: 1.5rem;
 }
 
-.content-card h3, .sidebar-card h3 {
+.content-card h3,
+.sidebar-card h3 {
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--color-primary);
@@ -368,112 +370,238 @@
   text-overflow: ellipsis;
 }
 
-/* Sidebar Panels */
-.sidebar-card-header {
+/* =========================================
+   Redesigned Side Cards: Awards & Criteria
+   ========================================= */
+.side-card {
+  background: var(--card-bg);
+  border: 1px solid #EAE5DC;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(20, 64, 62, 0.03);
+}
+
+/* Header with Icon, Title & Count Pill */
+.side-card-header {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #F2EFE9;
+}
+
+.side-card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--color-primary);
-  margin-bottom: 0.75rem;
 }
 
-.sidebar-card-header h3 {
-  margin: 0;
-}
-
-.sidebar-items-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  margin-bottom: 1rem;
-}
-
-/* Award Row */
-.award-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.15rem;
-}
-
-.item-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.item-name {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--color-text-dark);
-}
-
-/* Criteria Boxed Card */
-.criteria-row-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.75rem;
-  background-color: #FCFBF7;
-  border: 1px solid #EFEAE1;
-  border-radius: 10px;
-  padding: 0.85rem 0.9rem;
-}
-
-.criteria-left {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-  min-width: 0;
-}
-
-.criteria-icon {
+.side-card-title-group svg {
+  width: 18px;
+  height: 18px;
+  color: #B48236;
   flex-shrink: 0;
-  margin-top: 2px;
 }
 
-.criteria-info {
+.side-card-title-group h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-primary);
+}
+
+/* Count Badge (e.g., "1 Award", "2 Criteria") */
+.count-pill {
+  background: #FDF5E6;
+  color: #9A6B21;
+  border: 1px solid #F0DFC2;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* List Container */
+.side-card-list {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
-.item-desc {
-  margin: 0;
+/* Individual Award / Criteria Item */
+.award-item,
+.criteria-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-app);
+  border: 1px solid #EDE8E0;
+  border-radius: 12px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.award-item:hover,
+.criteria-item:hover {
+  border-color: #DCD4C6;
+  background: #F7F4EE;
+}
+
+/* Left Content Area */
+.item-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Icon Badge */
+.item-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #FDF5E6;
+  border: 1px solid #F0DFC2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #B48236;
+}
+
+/* Details Text */
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.item-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1A1A1A;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-subtitle {
   font-size: 0.78rem;
   color: var(--color-text-muted);
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
-.criteria-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.2rem;
+/* Criteria Percentage Pill */
+.weight-pill {
+  background: #FDF5E6;
+  color: #9A6B21;
+  border: 1px solid #F0DFC2;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-left: auto;
   flex-shrink: 0;
 }
 
-.criteria-weight {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--color-text-dark);
+/* Right Action Icons (Delete) */
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
-/* Text-only Delete Link */
-.link-delete {
-  background: none;
+.item-actions form {
+  margin: 0;
+  display: flex;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   border: none;
-  padding: 0;
-  color: #D93838;
-  font-size: 0.76rem;
-  font-weight: 600;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.link-delete:hover {
-  text-decoration: underline;
+.icon-btn:hover {
+  background: rgba(20, 64, 62, 0.08);
+}
+
+.icon-btn.delete {
+  color: #6E1423;
+}
+
+.icon-btn.delete:hover {
+  background: rgba(110, 20, 35, 0.08);
+}
+
+/* Bottom Card Buttons */
+.side-card-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-side-primary,
+.btn-side-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-side-primary {
+  background: #FAF6EE;
+  color: #8C621F;
+  border: 1px solid #EBDAB8;
+}
+
+.btn-side-primary:hover {
+  background: #F4EBD9;
+  border-color: #DFC89A;
+}
+
+.btn-side-outline {
+  background: #FFFFFF;
+  color: #8C621F;
+  border: 1px solid #E5DFD5;
+}
+
+.btn-side-outline:hover {
+  background: var(--bg-app);
+  border-color: #D6CEC0;
+}
+
+@media (max-width: 480px) {
+  .side-card-footer {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Empty States */
@@ -499,69 +627,7 @@
   margin: 0;
 }
 
-/* Sidebar Card Footer Buttons (Create & View All) */
-.card-footer-actions {
-  display: flex;
-  gap: 0.65rem;
-}
-
-.btn-card-soft,
-.btn-card-outline {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.6rem 0.75rem;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  text-align: center;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.btn-card-soft {
-  background-color: #F4F1EB;
-  color: var(--color-primary);
-  border: 1px solid #F4F1EB;
-}
-
-.btn-card-soft:hover {
-  background-color: #EAE5DC;
-}
-
-.btn-card-outline {
-  background-color: #FFFFFF;
-  color: var(--color-primary);
-  border: 1px solid var(--color-border);
-}
-
-.btn-card-outline:hover {
-  background-color: #FAF8F4;
-  border-color: #CFC6B7;
-}
-
-.btn-secondary-full {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #FFFFFF;
-  color: var(--color-text-dark);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  padding: 0.55rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.15s, border-color 0.15s;
-}
-
-.btn-secondary-full:hover {
-  background-color: #FAF8F4;
-  border-color: #CFC6B7;
-}
-
-/* Action Panel Box */
+/* Quick Actions Card */
 .action-panel {
   background-color: #F7F5EE;
 }
