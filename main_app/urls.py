@@ -11,7 +11,7 @@ urlpatterns = [
     # competition routes
     path('competitions/', competitions_views.CompetitionListView.as_view()),
     path('competitions/create/', competitions_views.CompetitionCreateView.as_view()),
-    path('competitions/<int:competition_id>/', competitions_views.CompetitionDetailView.as_view()),
+    path('competitions/<int:competition_id>/', competitions_views.CompetitionDetailView.as_view(), name='competition_detail'),
     path('competitions/<int:competition_id>/edit/', competitions_views.CompetitionUpdateView.as_view()),
     path('competitions/<int:competition_id>/delete/', competitions_views.CompetitionDeleteView.as_view()),
 
