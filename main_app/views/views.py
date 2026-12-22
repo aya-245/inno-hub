@@ -17,4 +17,4 @@ def dashboard(request):
     if request.user.role == CustomUser.Roles.JUDGE:
         return redirect('/dashboard/judge/')
     if request.user.role == CustomUser.Roles.PARTICIPANT:
-        return redirect('participant_dashboard')
+        return redirect('/dashboard/participant/')
