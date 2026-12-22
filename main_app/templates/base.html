@@ -193,36 +193,6 @@
                 </div>
             {% endif %}
 
-            <!-- Criteria Dropdown (All Authenticated Roles; Create for Admin & CompAdmin) -->
-            <div class="nav-dropdown">
-                <button type="button" class="nav-link dropdown-toggle {% if '/criteria' in request.path %}active{% endif %}" aria-haspopup="true" aria-expanded="false">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="12" cy="8" r="5"/>
-                        <path d="M8.5 12.5 7 21l5-3 5 3-1.5-8.5"/>
-                    </svg>
-                    <span>Criteria</span>
-                </button>
-
-                <div class="dropdown-menu" role="menu">
-                    <a href="/criteria/" class="dropdown-item {% if request.path == '/criteria/' %}is-selected{% endif %}" role="menuitem">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-                        </svg>
-                        <span>View Criteria</span>
-                    </a>
-
-                    {% if user.role == 'Admin' or user.role == 'CompAdmin' %}
-                        <a href="/criteria/create/" class="dropdown-item {% if request.path == '/criteria/create/' %}is-selected{% endif %}" role="menuitem">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 5v14M5 12h14"/>
-                            </svg>
-                            <span>Create Criteria</span>
-                        </a>
-                    {% endif %}
-                </div>
-            </div>
-
             <!-- Standalone Logout Button (Outside Dropdowns) -->
             <form action="/auth/logout/" method="post" class="logout-form">
                 {% csrf_token %}
