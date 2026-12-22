@@ -1,42 +1,234 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/dashboards.css' %}">
+{% endblock extra_css %}
 
 {% block content %}
-    <h1>Judge Dashboard</h1>
-    <h2>Overview</h2>
+<div class="dashboard-container">
 
-    <p>Assigned Teams: {{assigned_teams_count}}</p>
-    <p>Pending Evaluations: {{pending_teams_count}}</p>
-    <p>Submitted Evaluations: {{evaluations_count}}</p>
+    <!-- Breadcrumbs & Header -->
+    <div class="breadcrumb">
+        Dashboard / <span>Judge Dashboard</span>
+    </div>
 
-    <hr>
+    <header class="dashboard-header">
+        <div class="dashboard-header-row">
+            <div>
+                <h1>Judge Dashboard</h1>
+                <div class="header-meta">
+                    <span>Overview of your assigned teams, pending evaluations, and evaluation criteria.</span>
+                </div>
+            </div>
+            <div>
+                <span class="date-pill">{% now "F j, Y" %}</span>
+            </div>
+        </div>
+    </header>
 
-    <h2>My Assigned Teams</h2>
-    {% for team in assigned_teams %}
-        <h3>{{team.name}}</h3>
+    <!-- 3-Column Overview Statistics Grid -->
+    <section class="stats-grid stats-grid-3">
+        <!-- 1. Assigned Teams -->
+        <div class="stat-card accent-cognac">
+            <div class="stat-card-top">
+                <span class="stat-title">Assigned Teams</span>
+                <span class="stat-icon cognac">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="stat-value-row">
+                <span class="stat-number">{{ assigned_teams_count }}</span>
+            </div>
+            <div class="stat-subtitle">{{ assigned_teams_count }} Active assigned team{{ assigned_teams_count|pluralize }}</div>
+        </div>
 
-        <p>Project: {{team.project_title}}</p>
-        <p>Competition: {{team.competition_id.name}}</p>
-        <p>Team Leader: {{team.leader.name}}</p>
+        <!-- 2. Pending Evaluations -->
+        <div class="stat-card accent-rouge-noir">
+            <div class="stat-card-top">
+                <span class="stat-title">Pending Evaluations</span>
+                <span class="stat-icon rouge-noir">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="stat-value-row">
+                <span class="stat-number">{{ pending_teams_count }}</span>
+                {% if pending_teams_count > 0 %}
+                    <span class="badge-pill action-required">Action Required</span>
+                {% endif %}
+            </div>
+            <div class="stat-subtitle">{{ pending_teams_count }} Pending evaluation{{ pending_teams_count|pluralize }}</div>
+        </div>
 
-        {% if team.id in evaluated_team_ids %}
-            <p>Already Evaluated</p>
+        <!-- 3. Submitted Evaluations -->
+        <div class="stat-card accent-blue-coral">
+            <div class="stat-card-top">
+                <span class="stat-title">Submitted Evaluations</span>
+                <span class="stat-icon blue-coral">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="stat-value-row">
+                <span class="stat-number">{{ evaluations_count }}</span>
+            </div>
+            <div class="stat-subtitle">{{ evaluations_count }} Evaluation{{ evaluations_count|pluralize }} submitted</div>
+        </div>
+    </section>
+
+    <!-- My Assigned Teams Table -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title-group">
+                <h2>My Assigned Teams</h2>
+                <span class="count-badge">{{ assigned_teams_count }} Team{{ assigned_teams_count|pluralize }}</span>
+            </div>
+        </div>
+
+        {% if assigned_teams %}
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Team Name</th>
+                            <th>Project</th>
+                            <th>Competition</th>
+                            <th>Team Leader</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for team in assigned_teams %}
+                            <tr>
+                                <td>
+                                    <div class="cell-with-icon">
+                                        <svg class="cell-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="9" cy="7" r="4"/>
+                                        </svg>
+                                        <span>{{ team.name }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="cell-with-icon" style="font-weight: 400;">
+                                        <svg class="cell-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M9 18h6"/>
+                                            <path d="M10 22h4"/>
+                                            <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/>
+                                        </svg>
+                                        <span>{{ team.project_title }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="cell-with-icon" style="font-weight: 400;">
+                                        <svg class="cell-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                                            <path d="M4 22h16"/>
+                                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                                        </svg>
+                                        <span>{{ team.competition_id.name }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="cell-user">
+                                        <div class="avatar-circle">{{ team.leader.name|slice:":1"|upper }}</div>
+                                        <span>{{ team.leader.name }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    {% if team.id in evaluated_team_ids %}
+                                        <span class="badge-pill open">
+                                            <span class="status-dot green"></span> Already Evaluated
+                                        </span>
+                                    {% else %}
+                                        <span class="badge-pill pending">
+                                            <span class="status-dot orange"></span> Pending Evaluation
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="actions-group">
+                                        {% if team.id in evaluated_team_ids %}
+                                            <a href="/teams/{{ team.id }}/evaluations/create/" class="btn btn-secondary">View Evaluation</a>
+                                        {% else %}
+                                            <a href="/teams/{{ team.id }}/evaluations/create/" class="btn btn-primary">Evaluate ›</a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         {% else %}
-            <p>Pending Evaluation</p>
+            <div class="empty-state">
+                <p>You have no assigned teams yet.</p>
+            </div>
         {% endif %}
+    </section>
 
-    {%empty%}
-        <p>You have no assigned teams yet</p>
-    
-    {% endfor %}
-    
-    <h2>Evaluation Criteria</h2>
-    {% for one_criteria in criteria %}
-        <p>{{one_criteria.criteria}}</p>
-        <p>Maximum Ratin: {{one_criteria.max_rating}}</p>
-    
-    {%empty%}
-        <p>No evaluation criteria available</p>
-    
-    {% endfor %}
+    <!-- Evaluation Criteria Table -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title-group stacked">
+                <h2>Evaluation Criteria</h2>
+                <p class="section-subtitle">Review benchmarks and scoring standards</p>
+            </div>
+        </div>
 
+        {% if criteria %}
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Criteria</th>
+                            <th>Maximum Rating</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for one_criteria in criteria %}
+                            <tr>
+                                <td>
+                                    <div class="cell-with-icon">
+                                        <svg class="cell-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="8" r="6"/>
+                                            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                                        </svg>
+                                        <span>{{ one_criteria.criteria }}</span>
+                                    </div>
+                                </td>
+                                <td><strong>{{ one_criteria.max_rating }} points</strong></td>
+                                <td>
+                                    <span class="badge-pill active-soft">Active</span>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>No evaluation criteria available.</p>
+            </div>
+        {% endif %}
+    </section>
+
+</div>
 {% endblock content %}

@@ -12,6 +12,10 @@
   --badge-green-text: #145A3D;
   --badge-green-dot: #1E8259;
 
+  --badge-amber-bg: #FDF3E1;
+  --badge-amber-text: #8A5A10;
+  --badge-amber-dot: #D18E1E;
+
   --badge-red-bg: #F7EAEB;
   --badge-red-text: #7C2438;
   --badge-red-dot: #A8324B;
@@ -82,7 +86,7 @@
 /* Compact Folder Grid (Fits 4-5 cards across on desktop) */
 .folders-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 2rem 1.1rem;
   align-items: stretch;
 }
@@ -228,6 +232,15 @@
   background-color: var(--badge-green-dot);
 }
 
+.status-pending {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+.status-pending .status-dot {
+  background-color: var(--badge-amber-dot);
+}
+
 .status-closed {
   background-color: var(--badge-red-bg);
   color: var(--badge-red-text);
@@ -279,7 +292,7 @@
 
 .info-label {
   color: var(--color-text-muted);
-  width: 62px;
+  width: 72px;
   flex-shrink: 0;
   font-weight: 500;
 }
@@ -292,6 +305,15 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.info-value a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.info-value a:hover {
+  text-decoration: underline;
 }
 
 /* Smaller Action Button */

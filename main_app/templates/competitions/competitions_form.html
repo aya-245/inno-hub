@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block extra_css %}
-  <link rel="stylesheet" href="{% static 'css/forms.css' %}?v=4">
+  <link rel="stylesheet" href="{% static 'css/forms.css' %}?v=5">
 {% endblock %}
 
 {% block content %}
@@ -111,14 +111,14 @@
           {{ form.comp_image.errors }}
         </div>
 
-        <div class="form-row">
-          <div class="field-group">
-            <label for="{{ form.comp_status.id_for_label }}" class="field-label">
-              Competition Status
-            </label>
-            {{ form.comp_status }}
-            {{ form.comp_status.errors }}
-          </div>
+        <div class="field-group">
+          <label for="{{ form.comp_status.id_for_label }}" class="field-label">
+            Competition Status
+          </label>
+          {{ form.comp_status }}
+          {{ form.comp_status.errors }}
+        </div>
+      </div>
 
       <div class="form-actions">
         <a href="javascript:history.back()" class="btn-outline">Cancel</a>
