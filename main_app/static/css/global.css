@@ -17,16 +17,18 @@ body {
     background-color: var(--bg-cream);
     color: var(--text-dark);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
 }
 
 /* Navbar Container (Flexbox so links stay right-aligned with or without search bar) */
 .navbar {
     position: relative;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 0.85rem 1rem 0.85rem 2.5rem; /* top right bottom left */
+    padding: 0.85rem 0.5rem 0.85rem 2.5rem; /* top right bottom left */
     background-color: var(--bg-cream);
     border-top: 6px solid var(--teal-dark);
     border-bottom: 1px solid rgba(20, 64, 62, 0.15);
@@ -159,7 +161,7 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.45rem 0 0.45rem 0.65rem; /* top right bottom left */
+    padding: 0.45rem 0.65rem;
     border: none;
     border-radius: 6px;
     background: transparent;
