@@ -25,7 +25,19 @@
     </ul>
 
     {% if user == team.leader %}
-        <a href='/teams/{{team.id}}/members/add'>Add member</a>
+        <button type="button" onclick="document.getElementById('addMemberDialog').showModal()">
+            Add member
+        </button>
+
+        <dialog id="addMemberDialog">
+            <h2>Add a member</h2>
+            <form method="post" action="/teams/{{ team.pk }}/members/add">
+                {% csrf_token %}
+                {{ add_member_form.as_p }}
+                <button type="submit">Add</button>
+                <button type="button" onclick="this.closest('dialog').close()">Cancel</button>
+            </form>
+        </dialog>
     {% endif %}
     <p><b>Project Title:</b> {{team.project_title}}</p>
     <p><b>Project Description:</b> {{team.project_description}}</p>
@@ -74,4 +86,18 @@
             <button>Delete</button>
         </form>
     {% endif %}
+
+
+
+
+<script>
+  const dialog = document.getElementById('addMemberDialog');
+  if (dialog) {
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>
+
 {% endblock content %}
+

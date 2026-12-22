@@ -46,6 +46,7 @@ class TeamDetailsView(TeamAccessMixin, DetailView):
         context = super().get_context_data(**kwargs)
         context['judge_form'] = AssignJudgeForm(team=self.object)
         context['booth_form'] = AssignBoothForm()
+        context['add_member_form'] = AddMemberForm(team=self.object)
         return context
 
     
