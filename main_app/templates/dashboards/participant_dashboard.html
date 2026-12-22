@@ -1,79 +1,280 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/dashboards.css' %}">
+{% endblock extra_css %}
 
 {% block content %}
+<div class="dashboard-container">
 
-    <h1>{{ competition.name }} - Participant Dashboard</h1>
+    <!-- Breadcrumbs & Header -->
+    <div class="breadcrumb">
+        Dashboard / <span>Participant Dashboard</span>
+    </div>
 
-    <hr>
-
-    <h2>My Projects</h2>
-
-    <p>Total Teams: {{ teams_count }}</p>
+    <header class="dashboard-header">
+        <div class="dashboard-header-row">
+            <div>
+                <h1>Participant Dashboard</h1>
+                <div class="header-meta">
+                    <span>Overview of your project, team status, competition results, and awards — <strong>{{ competition.name }}</strong></span>
+                </div>
+            </div>
+            <div>
+                <span class="date-pill">{% now "F j, Y" %}</span>
+            </div>
+        </div>
+    </header>
 
     {% for team in teams %}
 
-        <h3>{{ team.name }}</h3>
+        <!-- Five Statistics Cards Grid -->
+        <section class="stats-grid">
+            <!-- 1. My Project -->
+            <div class="stat-card accent-cognac">
+                <div class="stat-card-top">
+                    <span class="stat-title">My Project</span>
+                    <span class="stat-icon cognac">📄</span>
+                </div>
+                <div class="stat-value-row">
+                    <span class="stat-number">{{ team.project_title|truncatechars:20 }}</span>
+                    {% if team.accepted %}
+                        <span class="badge-pill active" style="font-size: 0.68rem; padding: 2px 8px; margin-top: 4px;">Accepted</span>
+                    {% else %}
+                        <span class="badge-pill pending" style="font-size: 0.68rem; padding: 2px 8px; margin-top: 4px;">Pending Approval</span>
+                    {% endif %}
+                </div>
+                <div class="stat-subtitle">1 Active Project</div>
+            </div>
 
-        <h4>Project Information</h4>
+            <!-- 2. Team Members -->
+            <div class="stat-card accent-teal">
+                <div class="stat-card-top">
+                    <span class="stat-title">Team Members</span>
+                    <span class="stat-icon teal">👥</span>
+                </div>
+                <div class="stat-value-row">
+                    <span class="stat-number">{{ team.number_of_members }}</span>
+                </div>
+                <div class="stat-subtitle">{{ team.name }} · Leader: {{ team.leader.name }}</div>
+            </div>
 
-        <p>Project Title: {{ team.project_title }}</p>
-        <p>Description:{{ team.project_description }}</p>
-        <p>Project Status:
-            {% if team.accepted %}
-                Accepted
-            {% else %}
-                Pending Approval
-            {% endif %}
-        </p>
+            <!-- 3. Competition Points -->
+            <div class="stat-card accent-orange">
+                <div class="stat-card-top">
+                    <span class="stat-title">Competition Points</span>
+                    <span class="stat-icon orange">📊</span>
+                </div>
+                <div class="stat-value-row">
+                    <span class="stat-number">{{ team.total_points|default:"0" }} pts</span>
+                </div>
+                <div class="stat-subtitle">{{ team.total_points|default:"0" }} Points Earned</div>
+            </div>
 
-        <hr>
+            <!-- 4. Booth Assignment -->
+            <div class="stat-card accent-blue">
+                <div class="stat-card-top">
+                    <span class="stat-title">Booth Assignment</span>
+                    <span class="stat-icon blue">📍</span>
+                </div>
+                <div class="stat-value-row">
+                    <span class="stat-number">
+                        {% if team.booth_number %}{{ team.booth_number }}{% else %}Not Assigned{% endif %}
+                    </span>
+                    {% if not team.booth_number %}
+                        <span class="badge-pill neutral" style="font-size: 0.68rem; padding: 2px 8px; margin-top: 4px;">Pending Assignment</span>
+                    {% endif %}
+                </div>
+                <div class="stat-subtitle">Venue Space Assignment</div>
+            </div>
 
-        <h4>Team Information</h4>
+            <!-- 5. Awards -->
+            <div class="stat-card accent-burgundy">
+                <div class="stat-card-top">
+                    <span class="stat-title">Awards</span>
+                    <span class="stat-icon neutral">🏅</span>
+                </div>
+                <div class="stat-value-row">
+                    <span class="stat-number">{{ team.awards.count }}</span>
+                </div>
+                <div class="stat-subtitle">
+                    {% if team.awards.exists %}
+                        {{ team.awards.first.name }}
+                    {% else %}
+                        No awards received yet
+                    {% endif %}
+                </div>
+            </div>
+        </section>
 
-        <p>Team Name:{{ team.name }}</p>
-        <p>Team Leader:{{ team.leader.name }}</p>
-        <p>Number of Members: {{ team.number_of_members }}</p>
+        <!-- Project Information Table -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <h2>Project Information</h2>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Project Title</th>
+                            <th>Description</th>
+                            <th>Competition</th>
+                            <th>Status</th>
+                            <th>Date Submitted</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="cell-with-icon">
+                                    <span class="cell-icon">💡</span>
+                                    <span>{{ team.project_title }}</span>
+                                </div>
+                            </td>
+                            <td style="max-width: 300px; white-space: normal; word-break: break-word;">
+                                {{ team.project_description }}
+                            </td>
+                            <td>{{ competition.name }}</td>
+                            <td>
+                                {% if team.accepted %}
+                                    <span class="badge-pill active">Accepted</span>
+                                {% else %}
+                                    <span class="badge-pill pending">
+                                        <span class="status-dot orange"></span> Pending Approval
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>{% now "M j, Y" %}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-        <p>Team Members:</p>
+        <!-- Team Information Table -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <h2>Team Information</h2>
+                    <span class="count-badge">{{ team.number_of_members }} Member{% if team.number_of_members != 1 %}s{% endif %}</span>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Team Name</th>
+                            <th>Team Leader</th>
+                            <th>Members</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ team.name }}</td>
+                            <td>
+                                <div class="cell-user">
+                                    <div class="avatar-circle">
+                                        <!-- Fallback letter or default avatar -->
+                                        <span style="font-weight: 600; font-size: 0.8rem;">{{ team.leader.name|slice:":1" }}</span>
+                                    </div>
+                                    <span>{{ team.leader.name }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                {% for member in team.members.all %}
+                                    {{ member.name }}{% if not forloop.last %}, {% endif %}
+                                {% empty %}
+                                    {{ team.leader.name }} (Leader)
+                                {% endfor %}
+                            </td>
+                            <td>Team Leader</td>
+                            <td>
+                                <span class="badge-pill active">Active</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-        <ul>
-            {% for member in team.members.all %}
-                <li>{{ member.name }}</li>
-            {% empty %}
-                <li>No additional members.</li>
-            {% endfor %}
-        </ul>
+        <!-- Competition Results Table -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <h2>Competition Results</h2>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Competition</th>
+                            <th>Booth Number</th>
+                            <th>Total Points</th>
+                            <th>Rank</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ competition.name }}</td>
+                            <td>
+                                {% if team.booth_number %}
+                                    {{ team.booth_number }}
+                                {% else %}
+                                    Not assigned yet <span class="badge-pill neutral" style="margin-left: 8px;">Pending Assignment</span>
+                                {% endif %}
+                            </td>
+                            <td><strong>{{ team.total_points|default:"0" }} Points</strong></td>
+                            <td>—</td>
+                            <td>
+                                <span class="badge-pill participating">
+                                    <span class="status-dot blue"></span> Participating
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-        <hr>
-
-        <h4>Competition Results</h4>
-
-        <p>Total Points:{{ team.total_points }}</p>
-
-        <p>Booth Number:
-            {% if team.booth_number %}
-                {{ team.booth_number }}
-            {% else %}
-                Not assigned yet
-            {% endif %}
-        </p>
-
-        <hr>
-
-        <h4>Awards</h4>
-
-        {% for award in team.awards.all %}
-            <p>{{ award.name }}</p>
-        {% empty %}
-            <p>No awards received yet.</p>
-        {% endfor %}
-
-        <hr>
+        <!-- Awards Section -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <h2>Awards</h2>
+                </div>
+            </div>
+            <div style="padding: 24px; text-align: center;">
+                {% if team.awards.exists %}
+                    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                        {% for award in team.awards.all %}
+                            <div style="background-color: #FEF3C7; border: 1px solid #FCD34D; border-radius: 8px; padding: 12px 20px; display: inline-flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 1.25rem;">🏅</span>
+                                <span style="font-weight: 600; color: #92400E;">{{ award.name }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div style="color: var(--text-muted);">
+                        <span style="font-size: 1.5rem; display: block; margin-bottom: 8px;">🏅</span>
+                        <span>No awards received yet. Awards will be announced post-evaluation.</span>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
 
     {% empty %}
-
-        <p>You are not registered in any teams for this competition yet.</p>
-
+        <div class="section-card" style="padding: 40px; text-align: center; color: var(--text-muted);">
+            <span style="font-size: 2rem; display: block; margin-bottom: 12px;">👋</span>
+            <p style="font-size: 1rem; margin: 0;">You are not registered in any teams for this competition yet.</p>
+        </div>
     {% endfor %}
 
+</div>
 {% endblock content %}
