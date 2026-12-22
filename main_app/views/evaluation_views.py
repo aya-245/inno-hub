@@ -43,20 +43,10 @@ class EvaluationCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
         calculate_team_points(form.instance.team_id)
         return super().form_valid(form)
 
-    def get_form_kwargs(self):
-        kwargs = super().get_form_kwargs()
-        kwargs['criterias'] = Criteria.objects.get(id=self.kwargs['team_id'])
-        return kwargs
-    
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['criterias'] = Criteria.objects.get(id=self.kwargs['team_id'])
-        return context
-
     def test_func(self):
         user = self.request.user
         return user.role == CustomUser.Roles.ADMIN or (
-            user.role == CustomUser.Roles.COMPADMIN and user.accepted
+            user.role == CustomUser.Roles.JUDGE and user.accepted
         )
 
 class EvaluationListView(EvaluationAccessMixin, ListView):
