@@ -64,7 +64,7 @@ class EvaluationListView(EvaluationAccessMixin, ListView):
     template_name='evaluation/evaluation_list.html'
     context_object_name = 'evaluations'
 
-class CompetitionEvaluationListView(ListView):
+class CompetitionEvaluationListView(LoginRequiredMixin, ListView):
     model=Evaluation
     template_name='evaluation/evaluation_list.html'
     context_object_name = 'evaluations'
