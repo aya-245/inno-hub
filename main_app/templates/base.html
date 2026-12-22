@@ -79,27 +79,15 @@
                     <span>Dashboard</span>
                 </a>
             {% elif user.role == 'Participant' %}
-                {% if competition %}
-                    <a href="{% url 'participant_competition_dashboard' competition.id %}" class="nav-link {% if '/participant/' in request.path %}active{% endif %}">
-                        <svg viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="7" height="7"/>
-                            <rect x="14" y="3" width="7" height="7"/>
-                            <rect x="14" y="14" width="7" height="7"/>
-                            <rect x="3" y="14" width="7" height="7"/>
-                        </svg>
-                        <span>Dashboard</span>
-                    </a>
-                {% else %}
-                    <a href="/competitions/" class="nav-link {% if '/participant/' in request.path %}active{% endif %}">
-                        <svg viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="7" height="7"/>
-                            <rect x="14" y="3" width="7" height="7"/>
-                            <rect x="14" y="14" width="7" height="7"/>
-                            <rect x="3" y="14" width="7" height="7"/>
-                        </svg>
-                        <span>Dashboard</span>
-                    </a>
-                {% endif %}
+                <a href="/dashboard/participant/" class="nav-link {% if '/participant/' in request.path %}active{% endif %}">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
             {% endif %}
 
             <!-- Competitions Dropdown (All Authenticated Roles; Create for Admin & CompAdmin) -->

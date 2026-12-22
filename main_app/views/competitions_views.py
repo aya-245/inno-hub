@@ -1,7 +1,7 @@
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 
-from ..models import Competition, CustomUser
+from ..models import Competition, CustomUser, Award, Criteria
 from ..forms import CompetitionForm
 
 # create competition
@@ -42,6 +42,12 @@ class CompetitionDetailView(DetailView):
     template_name = 'competitions/competitions_details.html'
     context_object_name = 'competition'
     pk_url_kwarg = 'competition_id'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['awards'] = Award.objects.all()
+        context['criteria'] = Criteria.objects.all()
+        return context
 
 # update competition
 class CompetitionUpdateView(LoginRequiredMixin, UpdateView):
