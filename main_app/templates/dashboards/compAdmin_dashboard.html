@@ -1,67 +1,209 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/dashboards.css' %}">
+{% endblock extra_css %}
 
 {% block content %}
-    <h1>Competition Admin Dashboard</h1>
-    <h2>Overview</h2>
+<div class="dashboard-container">
 
-    <p>My Competitions: {{competitions_count}}</p>
-    <p>Open Competitions: {{open_competitions_count}}</p>
-    <p>Total Awards: {{awards_count}}</p>
+    <!-- Page Header & Breadcrumbs -->
+    <div class="breadcrumb">
+        Dashboard / <span>Competition Admin Dashboard</span>
+    </div>
 
-    <hr>
+    <header class="dashboard-header">
+        <h1>Competition Admin Dashboard</h1>
+        <div class="header-meta">
+            <span>Overview, pending requests, and competition management</span>
+            <span class="date-pill">{% now "F j, Y" %}</span>
+        </div>
+    </header>
 
-    <h2>Requests</h2>
+    <!-- 4-Column Statistics Grid -->
+    <section class="stats-grid stats-grid-4">
+        <!-- My Competitions -->
+        <div class="stat-card accent-cognac">
+            <div class="stat-card-top">
+                <span class="stat-title">My Competitions</span>
+                <span class="stat-icon cognac">🏆</span>
+            </div>
+            <div class="stat-value-row">
+                <span class="stat-number">{{ competitions_count }}</span>
+            </div>
+            <div class="stat-subtitle">
+                {{ competitions_count }} Created competition{% if competitions_count != 1 %}s{% endif %}
+            </div>
+        </div>
 
-    <h2>Pending Project Ideas</h2>
+        <!-- Open Competitions -->
+        <div class="stat-card accent-blue-coral">
+            <div class="stat-card-top">
+                <span class="stat-title">Open Competitions</span>
+                <span class="stat-icon blue-coral">🌐</span>
+            </div>
+            <div class="stat-value-row">
+                <span class="stat-number">{{ open_competitions_count }}</span>
+            </div>
+            <div class="stat-subtitle">
+                {{ open_competitions_count }} Open competition{% if open_competitions_count != 1 %}s{% endif %}
+            </div>
+        </div>
 
-    <p>Pending Projects: {{ pending_projects_count }}</p>
+        <!-- Pending Project Ideas -->
+        <div class="stat-card accent-rouge-noir">
+            <div class="stat-card-top">
+                <span class="stat-title">Pending Project Ideas</span>
+                <span class="stat-icon rouge-noir">⚠️</span>
+            </div>
+            <div class="stat-value-row">
+                <span class="stat-number">{{ pending_projects_count }}</span>
+                {% if pending_projects_count > 0 %}
+                    <span class="badge-pill requires-review">Requires Review</span>
+                {% endif %}
+            </div>
+            <div class="stat-subtitle">
+                {{ pending_projects_count }} Project request{% if pending_projects_count != 1 %}s{% endif %} pending
+            </div>
+        </div>
 
-    {% for team in pending_projects %}
+        <!-- Total Awards -->
+        <div class="stat-card accent-neutral">
+            <div class="stat-card-top">
+                <span class="stat-title">Total Awards</span>
+                <span class="stat-icon neutral">🏅</span>
+            </div>
+            <div class="stat-value-row">
+                <span class="stat-number">{{ awards_count|default:"0" }}</span>
+            </div>
+            <div class="stat-subtitle">
+                {{ awards_count|default:"0" }} Awards configured
+            </div>
+        </div>
+    </section>
 
-        <h3>{{ team.project_title }}</h3>
+    <!-- Pending Project Ideas Section -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title-group">
+                <h2>Pending Project Ideas</h2>
+                {% if pending_projects_count > 0 %}
+                    <span class="count-badge pending">{{ pending_projects_count }} Pending</span>
+                {% else %}
+                    <span class="count-badge">0</span>
+                {% endif %}
+            </div>
+        </div>
 
-        <p>Team: {{ team.name }}</p>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Team</th>
+                        <th>Competition</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for team in pending_projects %}
+                    <tr>
+                        <td>
+                            <div class="cell-media">
+                                <span class="cell-icon">💡</span>
+                                <span>{{ team.project_title }}</span>
+                            </div>
+                        </td>
+                        <td>{{ team.name }}</td>
+                        <td>{{ team.competition_id.name }}</td>
+                        <td>{{ team.project_description }}</td>
+                        <td>
+                            <div class="actions-group">
+                                <form method="POST" action="{% url 'approve_project' team.id %}" style="margin: 0;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-primary">Approve Project</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 28px;">
+                            No pending project ideas.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
 
-        <p>Description:
-            {{ team.project_description }}
-        </p>
+    <!-- My Competitions Section -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title-group">
+                <h2>My Competitions</h2>
+                <span class="count-badge">{{ competitions_count }}</span>
+            </div>
+            <div class="section-actions">
+                <a href="/competitions/create" class="btn btn-primary">+ Create Competition</a>
+            </div>
+        </div>
 
-        <p>Competition:
-            {{ team.competition_id.name }}
-        </p>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Competition Name</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for competition in competitions %}
+                    <tr>
+                        <td>
+                            <div class="cell-media">
+                                <span class="cell-icon">🏆</span>
+                                <span>{{ competition.name }}</span>
+                            </div>
+                        </td>
+                        <td>{{ competition.location }}</td>
+                        <td>
+                            {% if competition.comp_status == "Open" %}
+                                <span class="badge-pill open">
+                                    <span class="status-dot green"></span> {{ competition.comp_status }}
+                                </span>
+                            {% elif competition.comp_status == "Pending" %}
+                                <span class="badge-pill requires-review">
+                                    <span class="status-dot cognac"></span> {{ competition.comp_status }}
+                                </span>
+                            {% else %}
+                                <span class="badge badge-rouge-noir">
+                                    <span class="status-dot"></span> {{ competition.comp_status }}
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="actions-group">
+                                <a href="/competitions/{{ competition.id }}" class="btn btn-secondary">See Details</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 28px;">
+                            You haven't created any competitions yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
 
-        <form method="POST"
-            action="{% url 'approve_project' team.id %}">
-            {% csrf_token %}
-            <button type="submit">Approve Project</button>
-        </form>
-
-        <hr>
-
-    {% empty %}
-
-        <p>No pending project ideas.</p>
-
-    {% endfor %}
-
-
-    <h2>My Competitions</h2>
-
-    <a href="/competitions/create">Create Competition</a>
-
-    {% for competition in competitions %}
-        <p>Name: {{competition.name}}</p>
-        <p>Location: {{competition.location}}</p>
-
-        <a href="/competitions/{{competition.id}}"> See Details</a>
-
-        <hr>
-
-    {%empty%}
-        <p>You haven't created any competitions yet</p>
-    {% endfor %}
-
-    <a href="/competitions/">Manage all competitions</a>
-    <br>
-    <a href="/awards/">Manage Awards</a>
+</div>
 {% endblock content %}
