@@ -1,4 +1,6 @@
-
+/* ==========================================================================
+   COLOR PALETTE & DESIGN TOKENS
+   ========================================================================== */
 :root {
     --rouge-noir: #5B0D18;
     --rouge-noir-hover: #420911;
@@ -13,9 +15,14 @@
     --border-light: #D5D0C8;
     --border-subtle: #EAE6E0;
     --bg-pill-neutral: #DDD8D0;
+
+    --badge-pending: #8A4E2A;
+    --badge-success: #083B3A;
 }
 
-
+/* ==========================================================================
+   BASE PAGE LAYOUT
+   ========================================================================== */
 body {
     background-color: var(--white-sand);
     color: var(--anthracite);
@@ -40,6 +47,11 @@ body {
     margin-bottom: 10px;
 }
 
+.breadcrumb a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
 .breadcrumb span {
     color: var(--anthracite);
     font-weight: 500;
@@ -49,12 +61,25 @@ body {
     margin-bottom: 24px;
 }
 
-.dashboard-header h1 {
+.dashboard-header h1,
+.header-row h1 {
     font-size: 1.85rem;
     font-weight: 700;
     color: var(--anthracite);
     margin: 0 0 6px 0;
     letter-spacing: -0.02em;
+}
+
+.header-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+.header-row h1 {
+    margin: 0;
 }
 
 .header-meta {
@@ -66,7 +91,14 @@ body {
     flex-wrap: wrap;
 }
 
-.date-pill {
+.header-subtext {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 4px 0 0 0;
+}
+
+.date-pill,
+.date-badge {
     background-color: var(--bg-pill-neutral);
     color: var(--anthracite);
     padding: 3px 10px;
@@ -76,13 +108,17 @@ body {
 }
 
 /* ==========================================================================
-   STATISTICS CARDS GRID (5 COLUMNS)
+   STATISTICS CARDS GRID (5-COLUMN DEFAULT, 4-COLUMN MODIFIER)
    ========================================================================== */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 16px;
     margin-bottom: 24px;
+}
+
+.stats-grid.stats-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
 }
 
 .stat-card {
@@ -97,10 +133,11 @@ body {
     box-shadow: 0 1px 2px rgba(27, 27, 31, 0.03);
 }
 
-/* Top accent bars matching the screenshot */
+/* Top accent bars */
 .stat-card.accent-blue-coral { border-top-color: var(--blue-coral); }
 .stat-card.accent-cognac     { border-top-color: var(--cognac); }
 .stat-card.accent-rouge-noir { border-top-color: var(--rouge-noir); }
+.stat-card.accent-neutral    { border-top-color: var(--text-muted); }
 
 .stat-card-top {
     display: flex;
@@ -123,6 +160,7 @@ body {
 .stat-icon.blue-coral { color: var(--blue-coral); }
 .stat-icon.cognac     { color: var(--cognac); }
 .stat-icon.rouge-noir { color: var(--rouge-noir); }
+.stat-icon.neutral    { color: var(--text-muted); }
 
 .stat-value-row {
     display: flex;
@@ -193,11 +231,32 @@ body {
     justify-content: center;
 }
 
-/* Section Toolbar (Search + Filter inside "All Competitions") */
+.count-badge.pending {
+    background-color: var(--badge-pending);
+}
+
+/* ==========================================================================
+   SECTION TOOLBAR (SEARCH & FILTER)
+   ========================================================================== */
 .section-actions {
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+.search-input-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 11px;
+    width: 15px;
+    height: 15px;
+    color: rgba(255, 255, 255, 0.72);
+    pointer-events: none;
 }
 
 .table-search {
@@ -205,14 +264,24 @@ body {
     color: var(--surface-white);
     border: 1px solid var(--blue-coral);
     border-radius: 6px;
-    padding: 7px 12px 7px 32px;
+    padding: 7px 12px 7px 34px;
     font-size: 0.85rem;
     width: 190px;
     outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.table-search:focus {
+    border-color: var(--anthracite);
+    box-shadow: 0 0 0 2px rgba(8, 59, 58, 0.18);
 }
 
 .table-search::placeholder {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.filter-dropdown-wrapper {
+    position: relative;
 }
 
 .btn-filter {
@@ -232,6 +301,54 @@ body {
 
 .btn-filter:hover {
     background-color: #F6F4F0;
+}
+
+.filter-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--anthracite);
+}
+
+.filter-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(27, 27, 31, 0.08);
+    min-width: 145px;
+    padding: 6px;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 20;
+}
+
+.filter-menu.show {
+    display: flex;
+}
+
+.filter-option {
+    background: transparent;
+    border: none;
+    text-align: left;
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 0.83rem;
+    color: var(--anthracite);
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.filter-option:hover {
+    background-color: #F6F4F0;
+}
+
+.filter-option.active {
+    background-color: var(--blue-coral);
+    color: var(--surface-white);
+    font-weight: 600;
 }
 
 /* ==========================================================================
@@ -283,11 +400,17 @@ body {
 }
 
 /* Cell helpers: Avatar / Icon + Text */
-.cell-with-media {
+.cell-with-media,
+.cell-media {
     display: inline-flex;
     align-items: center;
     gap: 10px;
     font-weight: 600;
+}
+
+.cell-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
 }
 
 .avatar-circle {
@@ -340,12 +463,37 @@ body {
     color: var(--surface-white);
 }
 
+/* Soft tinted pills (used in Competition Admin Dashboard) */
+.badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.badge-pill.open {
+    background-color: #EAF4F2;
+    color: var(--badge-success);
+}
+
+.badge-pill.requires-review {
+    background-color: #F8ECE7;
+    color: var(--badge-pending);
+}
+
 .status-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background-color: var(--surface-white);
 }
+
+.status-dot.green  { background-color: var(--badge-success); }
+.status-dot.cognac { background-color: var(--badge-pending); }
 
 /* ==========================================================================
    ACTION BUTTONS
@@ -367,8 +515,10 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 6px;
     transition: background-color 0.15s ease, border-color 0.15s ease;
     border: 1px solid transparent;
+    white-space: nowrap;
 }
 
 .btn-primary {
@@ -398,6 +548,10 @@ body {
     .stats-grid {
         grid-template-columns: repeat(3, 1fr);
     }
+
+    .stats-grid.stats-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 768px) {
@@ -405,7 +559,8 @@ body {
         padding: 20px 16px 40px;
     }
 
-    .stats-grid {
+    .stats-grid,
+    .stats-grid.stats-grid-4 {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -420,101 +575,27 @@ body {
 }
 
 @media (max-width: 480px) {
-    .stats-grid {
+    .stats-grid,
+    .stats-grid.stats-grid-4 {
         grid-template-columns: 1fr;
     }
 }
 
 
-
-
-/* Search input wrapper with SVG icon */
-.search-input-wrapper {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
+/* Ensure the page body and container align cleanly with the viewport */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: var(--white-sand);
 }
 
-.search-icon {
-    position: absolute;
-    left: 11px;
-    width: 15px;
-    height: 15px;
-    color: rgba(255, 255, 255, 0.72);
-    pointer-events: none;
-}
-
-/* Override/refine existing .table-search */
-.table-search {
-    background-color: var(--blue-coral);
-    color: var(--surface-white);
-    border: 1px solid var(--blue-coral);
-    border-radius: 6px;
-    padding: 7px 12px 7px 34px;
-    font-size: 0.85rem;
-    width: 190px;
-    outline: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.table-search:focus {
-    border-color: var(--anthracite);
-    box-shadow: 0 0 0 2px rgba(8, 59, 58, 0.18);
-}
-
-.table-search::placeholder {
-    color: rgba(255, 255, 255, 0.72);
-}
-
-/* Filter dropdown */
-.filter-dropdown-wrapper {
-    position: relative;
-}
-
-.filter-icon {
-    width: 14px;
-    height: 14px;
-    color: var(--anthracite);
-}
-
-.filter-menu {
-    position: absolute;
-    top: calc(100% + 6px);
-    right: 0;
-    background-color: var(--surface-white);
-    border: 1px solid var(--border-light);
-    border-radius: 8px;
-    box-shadow: 0 6px 18px rgba(27, 27, 31, 0.08);
-    min-width: 145px;
-    padding: 6px;
-    display: none;
-    flex-direction: column;
-    gap: 2px;
-    z-index: 20;
-}
-
-.filter-menu.show {
-    display: flex;
-}
-
-.filter-option {
-    background: transparent;
-    border: none;
-    text-align: left;
-    padding: 7px 10px;
-    border-radius: 5px;
-    font-size: 0.83rem;
-    color: var(--anthracite);
-    cursor: pointer;
-    transition: background-color 0.12s ease;
-}
-
-.filter-option:hover {
-    background-color: #F6F4F0;
-}
-
-.filter-option.active {
-    background-color: var(--blue-coral);
-    color: var(--surface-white);
-    font-weight: 600;
+/* Fix left-side clipping and center the dashboard content */
+.dashboard-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 28px 32px 60px;
+    box-sizing: border-box;
 }
