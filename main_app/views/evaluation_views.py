@@ -10,7 +10,7 @@ from django.db.models.functions import Round
 def calculate_team_points(team):
     evaluations = Evaluation.objects.filter(team_id=team)
     result = evaluations.aggregate(
-        points=Round(Avg("rating", default=0), 0)
+        points=Round(Avg("rating", default=0), 2)
     )
     team.total_points = int(result['points'])
     team.save(update_fields=['total_points'])

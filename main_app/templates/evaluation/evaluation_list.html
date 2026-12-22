@@ -6,8 +6,9 @@
 
     {% for oneEvaluation in evaluations %}
         <div>
-            <a href="/evaluations/{{oneEvaluation.id}}">{{ oneEvaluation.criteria }}</a>
-            <span>Max rating: {{ oneEvaluation.max_rating }}</span>
+            <p>Criteia:  <a href="/evaluations/{{oneEvaluation.id}}">{{ oneEvaluation.criteria_id}}</a></p>
+            <p>Team: {{ oneEvaluation.team_id}}<p> 
+            <span>Rating: {{ oneEvaluation.rating }}</span>
             <a href="/evaluations/{{oneEvaluation.id}}/edit/">Edit</a>
         </div>
     {% empty %}
