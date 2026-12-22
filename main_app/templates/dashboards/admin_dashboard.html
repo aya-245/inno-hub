@@ -1,136 +1,332 @@
-
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/dashboards.css' %}">
+{% endblock extra_css %}
 
 {% block content %}
+<div class="dashboard-container">
 
-    <h1>Platform Admin Dashboard</h1>
+    <!-- Page Header & Breadcrumbs -->
+    <div class="breadcrumb">
+        Dashboard / <span>Admin Dashboard</span>
+    </div>
 
-    <h2>Platform Overview</h2>
+    <header class="dashboard-header">
+        <h1>Admin Dashboard</h1>
+        <div class="header-meta">
+            <span>Overview, competitions, and user role requests</span>
+            <span class="date-pill">{% now "F j, Y" %}</span>
+        </div>
+    </header>
 
-    <h3>Users</h3>
-    <p>Total Users: {{ users_count }}</p>
-    <p>Admins: {{ admins_count }}</p>
-    <p>Competition Admins: {{ comp_admins_count }}</p>
-    <p>Judges: {{ judges_count }}</p>
-    <p>Participants: {{ participants_count }}</p>
+    <!-- 5-Column Statistics Grid -->
+    <section class="stats-grid">
+        <!-- Total Users -->
+        <div class="stat-card accent-blue-coral">
+            <div class="stat-card-top">
+                <span class="stat-title">Total Users</span>
+                <span class="stat-icon blue-coral">👥</span>
+            </div>
+            <div class="stat-value-row">
+                <span class="stat-number">{{ users_count }}</span>
+            </div>
+            <div class="stat-subtitle">
+                {{ admins_count }} Admins · {{ comp_admins_count }} Comp Admin · {{ judges_count }} Judges · {{ participants_count }} Participants
+            </div>
+        </div>
 
-    <hr>
+        <!-- Competitions -->
+        <div class="stat-card accent-cognac">
+            <div class="stat-card-top">
+                <span class="stat-title">Competitions</span>
+                <span class="stat-icon cognac">🏆</span>
+            </div>
+            <div class="stat-value-row">
+                <span class="stat-number">{{ competitions_count }}</span>
+            </div>
+            <div class="stat-subtitle">
+                {{ open_competitions_count }} Open Competitions
+            </div>
+        </div>
 
-    <h3>Competitions</h3>
-    <p>Total Competitions: {{ competitions_count }}</p>
-    <p>Open Competitions: {{ open_competitions_count }}</p>
-
-    <hr>
-
-    <h3>Other Statistics</h3>
-    <p>Pending User Requests: {{ pending_users_count }}</p>
-    <p>Total Evaluations: {{ evaluations_count }}</p>
-    <p>Total Criteria: {{ criteria_count }}</p>
-    <p>Total Awards: {{ awards_count }}</p>
-    <hr>
-
-    <h2>All Competitions</h2>
-
-    <table>
-        <tr>
-            <th>Name</th>
-            <th>Location</th>
-            <th>Start Date</th>
-            <th>Competition Admin</th>
-            <th>Status</th>
-        </tr>
-
-        {% for competition in competitions %}
-        <tr>
-            <td>{{ competition.name }}</td>
-            <td>{{ competition.location }}</td>
-            <td>{{ competition.start_date }}</td>
-            <td>{{ competition.comp_Admin.name }}</td>
-            <td>{{ competition.comp_status }}</td>
-        </tr>
-        {% empty %}
-        <tr>No competitions found.</tr>
-        {% endfor %}
-    </table>
-
-    <hr>
-
-    <h2>Pending Role Requests</h2>
-
-    <p>
-        Total Pending Requests: {{ pending_role_requests_count }}
-    </p>
-
-    <table>
-        <tr>
-            <th>Name</th>
-            <th>CPR</th>
-            <th>Email</th>
-            <th>Requested Role</th>
-            <th>Request Date</th>
-            <th>Action</th>
-        </tr>
-
-        {% for user in pending_role_requests %}
-        <tr>
-            <td>{{ user.name }}</td>
-            <td>{{ user.cpr }}</td>
-            <td>{{ user.email }}</td>
-            <td>{{ user.role }}</td>
-            <td>{{ user.date_joined|date:"d M Y" }}</td>
-            <td>
-                <form method="POST"
-                    action="{% url 'approve_role_request' user.id %}">
-                    {% csrf_token %}
-                    <button type="submit">Approve</button>
-                </form>
-            </td>
-        </tr>
-
-        {% empty %}
-        <tr>
-            <td>No pending role requests.</td>
-        </tr>
-        {% endfor %}
-    </table>
-
-
-    <hr>
-
-    <h2>Judges & Competition Admins</h2>
-
-    <table>
-        <tr>
-            <th>Name</th>
-            <th>CPR</th>
-            <th>Email</th>
-            <th>Role</th>
-            <th>Approval Status</th>
-        </tr>
-
-        {% for user in users %}
-        <tr>
-            <td>{{ user.name }}</td>
-            <td>{{ user.cpr }}</td>
-            <td>{{ user.email }}</td>
-            <td>{{ user.role }}</td>
-            <td>
-                {% if user.accepted %}
-                    Approved
-                {% elif user.role == "Participant" %}
-                    Active
-                {% else %}
-                    Pending Approval
+        <!-- Pending Requests -->
+        <div class="stat-card accent-cognac">
+            <div class="stat-card-top">
+                <span class="stat-title">Pending Requests</span>
+                <span class="stat-icon cognac">⚠️</span>
+            </div>
+            <div class="stat-value-row">
+                <span class="stat-number">{{ pending_role_requests_count }}</span>
+                {% if pending_role_requests_count > 0 %}
+                    <span class="badge badge-cognac">Requires Review</span>
                 {% endif %}
-            </td>
-        </tr>
-        {% empty %}
-        <tr>No users found.</tr>
-        {% endfor %}
-    </table>
+            </div>
+            <div class="stat-subtitle">
+                {{ pending_users_count }} Role Request{% if pending_users_count != 1 %}s{% endif %} Pending
+            </div>
+        </div>
 
+        <!-- Evaluations & Criteria -->
+        <div class="stat-card accent-blue-coral">
+            <div class="stat-card-top">
+                <span class="stat-title">Evaluations & Criteria</span>
+                <span class="stat-icon blue-coral">📈</span>
+            </div>
+            <div class="stat-value-row">
+                <span class="stat-number">{{ evaluations_count }}</span>
+            </div>
+            <div class="stat-subtitle">
+                {{ criteria_count }} Criteria · {{ evaluations_count }} Evaluations
+            </div>
+        </div>
 
+        <!-- Awards -->
+        <div class="stat-card accent-rouge-noir">
+            <div class="stat-card-top">
+                <span class="stat-title">Awards</span>
+                <span class="stat-icon rouge-noir">🏅</span>
+            </div>
+            <div class="stat-value-row">
+                <span class="stat-number">{{ awards_count }}</span>
+            </div>
+            <div class="stat-subtitle">
+                {{ awards_count }} Total Awards
+            </div>
+        </div>
+    </section>
 
+    <!-- All Competitions Section -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title-group">
+                <h2>All Competitions</h2>
+                <span class="count-badge">{{ competitions_count }}</span>
+            </div>
 
+            <div class="section-actions">
+                <!-- Search Bar -->
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input
+                        type="text"
+                        id="competitionSearch"
+                        class="table-search"
+                        placeholder="Search"
+                        aria-label="Search competitions"
+                    >
+                </div>
 
+                <!-- Filter Dropdown -->
+                <div class="filter-dropdown-wrapper">
+                    <button type="button" id="filterToggleBtn" class="btn-filter">
+                        <svg class="filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                        </svg>
+                        <span>Filter</span>
+                    </button>
+
+                    <div id="filterMenu" class="filter-menu">
+                        <button type="button" class="filter-option active" data-status="all">All Statuses</button>
+                        <button type="button" class="filter-option" data-status="open">Open</button>
+                        <button type="button" class="filter-option" data-status="pending">Pending</button>
+                        <button type="button" class="filter-option" data-status="closed">Closed</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Start Date</th>
+                        <th>Competition Admin</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="competitionsTableBody">
+                    {% for competition in competitions %}
+                    <tr data-status="{{ competition.comp_status|lower }}">
+                        <td>
+                            <div class="cell-with-media">
+                                <span>🏆</span>
+                                <span>{{ competition.name }}</span>
+                            </div>
+                        </td>
+                        <td>{{ competition.location }}</td>
+                        <td>{{ competition.start_date }}</td>
+                        <td>
+                            <div class="cell-with-media">
+                                <span class="avatar-circle">{{ competition.comp_Admin.name|slice:":1"|upper }}</span>
+                                <span>{{ competition.comp_Admin.name }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            {% if competition.comp_status == "Open" %}
+                                <span class="badge badge-blue-coral">
+                                    <span class="status-dot"></span> {{ competition.comp_status }}
+                                </span>
+                            {% elif competition.comp_status == "Pending" %}
+                                <span class="badge badge-cognac">
+                                    <span class="status-dot"></span> {{ competition.comp_status }}
+                                </span>
+                            {% else %}
+                                <span class="badge badge-rouge-noir">
+                                    <span class="status-dot"></span> {{ competition.comp_status }}
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="actions-group">
+                                <a href="{% url 'competition_detail' competition.id %}" class="btn btn-primary">View Details</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 28px;">
+                            No competitions found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Pending Role Requests Section -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title-group">
+                <h2>Pending Role Requests</h2>
+                {% if pending_role_requests_count > 0 %}
+                    <span class="badge badge-cognac">{{ pending_role_requests_count }} Pending</span>
+                {% else %}
+                    <span class="count-badge">0</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>CPR</th>
+                        <th>Email</th>
+                        <th>Requested Role</th>
+                        <th>Request Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in pending_role_requests %}
+                    <tr>
+                        <td>
+                            <div class="cell-with-media">
+                                <span class="avatar-circle">{{ user.name|slice:":1"|upper }}</span>
+                                <span>{{ user.name }}</span>
+                            </div>
+                        </td>
+                        <td>{{ user.cpr }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            <span class="badge badge-blue-coral">{{ user.role }}</span>
+                        </td>
+                        <td>{{ user.date_joined|date:"d M Y" }}</td>
+                        <td>
+                            <div class="actions-group">
+                                <form method="POST" action="{% url 'approve_role_request' user.id %}" style="margin: 0;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-primary">Approve</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 28px;">
+                            No pending role requests.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Judges & Competition Admins Section -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title-group">
+                <h2>Judges & Competition Admins</h2>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>CPR</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Approval Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>
+                            <div class="cell-with-media">
+                                <span class="avatar-circle">{{ user.name|slice:":1"|upper }}</span>
+                                <span>{{ user.name }}</span>
+                            </div>
+                        </td>
+                        <td>{{ user.cpr }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            <span class="badge badge-blue-coral">{{ user.role }}</span>
+                        </td>
+                        <td>
+                            {% if user.accepted %}
+                                <span class="badge badge-blue-coral">
+                                    <span class="status-dot"></span> Approved
+                                </span>
+                            {% elif user.role == "Participant" %}
+                                <span class="badge badge-blue-coral">
+                                    <span class="status-dot"></span> Active
+                                </span>
+                            {% else %}
+                                <span class="badge badge-cognac">
+                                    <span class="status-dot"></span> Pending Approval
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 28px;">
+                            No users found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
 {% endblock content %}
+
+{% block extra_js %}
+    <script src="{% static 'js/searchbar-dashboard.js' %}"></script>
+{% endblock extra_js %}
