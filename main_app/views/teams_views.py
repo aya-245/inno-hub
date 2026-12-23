@@ -131,6 +131,15 @@ class AddMemberView(LoginRequiredMixin, FormView):
         self.team.save(update_fields=['number_of_members'])
         return redirect(f'/teams/{self.team.id}/')
 
+    def form_invalid(self, form):
+        return render(self.request, 'teams/team_details.html', {
+            'team': self.team,
+            'judge_form': AssignJudgeForm(team=self.team),
+            'booth_form': AssignBoothForm(),
+            'add_member_form': form,
+            'open_add_member_dialog': True,
+        })
+
 
 class RemoveMemberView(LoginRequiredMixin, View):
     def post(self, request, team_id, member_id):
