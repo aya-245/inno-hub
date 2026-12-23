@@ -13,7 +13,7 @@ class JudgeDashboardView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
     def test_func(self):
         return (
             self.request.user.is_superuser or
-            self.request.user.role == User.Roles.JUDGE
+            self.request.user.role == User.Roles.JUDGE and self.request.user.accepted
         )
 
     def get_context_data(self, **kwargs):
