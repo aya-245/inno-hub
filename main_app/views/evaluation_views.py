@@ -107,6 +107,7 @@ class TeamEvaluationListView(EvaluationAccessMixin, ListView):
     def get_context_data(self, **kwargs) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
         context["is_team"] = True
+        context["team_id"] = self.kwargs['team_id']
         return context
     
     

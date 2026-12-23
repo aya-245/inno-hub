@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 {% load static %}
 
@@ -7,7 +6,6 @@
 {% endblock %}
 
 {% block content %}
-
 <div class="page-container">
 
     <!-- Header -->
@@ -18,27 +16,16 @@
         </div>
     </div>
 
-
     <!-- Open Competitions -->
     <section class="competition-section">
-
         <div class="competition-section-header">
             <h2>Open Competitions</h2>
-            <span class="status-pill status-open">
-                Open
-            </span>
+            <span class="status-pill status-open">Open</span>
         </div>
 
-        <p class="competition-section-description">
-            Explore competitions that are currently accepting registrations.
-        </p>
-
         <div class="folders-grid">
-
             {% for competition in open_competitions %}
-
                 <div class="folder-card">
-
                     <div class="folder-tab">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
@@ -49,9 +36,7 @@
                     <div class="paperclip"></div>
 
                     <div class="folder-body">
-
                         <div class="folder-meta-top">
-
                             <div class="icon-badge">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
@@ -62,11 +47,9 @@
                                     <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
                                 </svg>
                             </div>
-
                             <span class="status-pill status-open">
                                 <span class="status-dot"></span> Open
                             </span>
-
                         </div>
 
                         <h2 class="folder-title" title="{{ competition.name }}">
@@ -74,7 +57,6 @@
                         </h2>
 
                         <div class="folder-info-grid">
-
                             <div class="info-item">
                                 <svg class="info-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
@@ -98,7 +80,6 @@
                                     {{ competition.start_date }}
                                 </span>
                             </div>
-
                         </div>
 
                         <a href="/competitions/{{ competition.id }}" class="btn-details">
@@ -108,40 +89,26 @@
                                 <polyline points="12 5 19 12 12 19"/>
                             </svg>
                         </a>
-
                     </div>
                 </div>
-
             {% empty %}
                 <div class="empty-state">
                     <p>No open competitions available.</p>
                 </div>
             {% endfor %}
-
         </div>
     </section>
 
-
     <!-- In Progress Competitions -->
     <section class="competition-section">
-
         <div class="competition-section-header">
-            <h2>In Progress</h2>
-            <span class="status-pill status-pending">
-                In Progress
-            </span>
+            <h2>In Progress Competitions</h2>
+            <span class="status-pill status-pending">In Progress</span>
         </div>
 
-        <p class="competition-section-description">
-            Discover competitions that are currently taking place.
-        </p>
-
         <div class="folders-grid">
-
             {% for competition in in_progress_competitions %}
-
                 <div class="folder-card">
-
                     <div class="folder-tab">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
@@ -152,24 +119,20 @@
                     <div class="paperclip"></div>
 
                     <div class="folder-body">
-
                         <div class="folder-meta-top">
-
                             <div class="icon-badge">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
                                     <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
                                     <path d="M4 22h16"/>
                                     <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-                                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                                    <path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/>
                                     <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
                                 </svg>
                             </div>
-
                             <span class="status-pill status-pending">
                                 <span class="status-dot"></span> In Progress
                             </span>
-
                         </div>
 
                         <h2 class="folder-title" title="{{ competition.name }}">
@@ -177,7 +140,6 @@
                         </h2>
 
                         <div class="folder-info-grid">
-
                             <div class="info-item">
                                 <svg class="info-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
@@ -201,7 +163,6 @@
                                     {{ competition.start_date }}
                                 </span>
                             </div>
-
                         </div>
 
                         <a href="/competitions/{{ competition.id }}" class="btn-details">
@@ -211,40 +172,26 @@
                                 <polyline points="12 5 19 12 12 19"/>
                             </svg>
                         </a>
-
                     </div>
                 </div>
-
             {% empty %}
                 <div class="empty-state">
                     <p>No competitions in progress.</p>
                 </div>
             {% endfor %}
-
         </div>
     </section>
 
-
     <!-- Closed Competitions -->
     <section class="competition-section">
-
         <div class="competition-section-header">
             <h2>Closed Competitions</h2>
-            <span class="status-pill status-closed">
-                Closed
-            </span>
+            <span class="status-pill status-closed">Closed</span>
         </div>
 
-        <p class="competition-section-description">
-            Explore previously completed competitions.
-        </p>
-
         <div class="folders-grid">
-
             {% for competition in closed_competitions %}
-
                 <div class="folder-card">
-
                     <div class="folder-tab">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
@@ -255,24 +202,20 @@
                     <div class="paperclip"></div>
 
                     <div class="folder-body">
-
                         <div class="folder-meta-top">
-
                             <div class="icon-badge">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
                                     <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
                                     <path d="M4 22h16"/>
                                     <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-                                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                                    <path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/>
                                     <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
                                 </svg>
                             </div>
-
                             <span class="status-pill status-closed">
                                 <span class="status-dot"></span> Closed
                             </span>
-
                         </div>
 
                         <h2 class="folder-title" title="{{ competition.name }}">
@@ -280,7 +223,6 @@
                         </h2>
 
                         <div class="folder-info-grid">
-
                             <div class="info-item">
                                 <svg class="info-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
@@ -304,7 +246,6 @@
                                     {{ competition.start_date }}
                                 </span>
                             </div>
-
                         </div>
 
                         <a href="/competitions/{{ competition.id }}" class="btn-details">
@@ -314,19 +255,15 @@
                                 <polyline points="12 5 19 12 12 19"/>
                             </svg>
                         </a>
-
                     </div>
                 </div>
-
             {% empty %}
                 <div class="empty-state">
                     <p>No closed competitions available.</p>
                 </div>
             {% endfor %}
-
         </div>
     </section>
 
 </div>
-
 {% endblock content %}

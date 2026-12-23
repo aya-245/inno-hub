@@ -1,13 +1,19 @@
 :root {
     --bg-cream: #F2EFE9;
+    --nav-bg: #1F171A;
+    --nav-text: #F3F0EE;
+    --nav-text-muted: #D8D2CF;
+    --copper-accent: #A66A46;
     --teal-dark: #14403E;
-    --burgundy: #6E1423;
+    --burgundy: #6B1A29;
     --burgundy-hover: #570F1B;
     --border-muted: #9BA3A0;
     --text-dark: #1A2421;
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -28,10 +34,10 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 0.85rem 0.5rem 0.85rem 2.5rem; /* top right bottom left */
-    background-color: var(--bg-cream);
-    border-top: 6px solid var(--teal-dark);
-    border-bottom: 1px solid rgba(20, 64, 62, 0.15);
+    padding: 0.85rem 2.5rem;
+    background-color: var(--nav-bg);
+    border-top: 6px solid var(--nav-bg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Left Brand Logo */
@@ -40,7 +46,7 @@ body {
     align-items: center;
     gap: 0.6rem;
     text-decoration: none;
-    color: var(--teal-dark);
+    color: var(--nav-text);
     font-weight: 800;
     font-size: 1.15rem;
     letter-spacing: 0.03em;
@@ -51,6 +57,7 @@ body {
     width: 24px;
     height: 24px;
     flex-shrink: 0;
+    color: var(--copper-accent);
 }
 
 /* Center Pill Search Bar */
@@ -68,16 +75,16 @@ body {
     width: 100%;
     max-width: 340px;
     padding: 0.45rem 1rem;
-    border: 1px solid rgba(20, 64, 62, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
-    background-color: #FFFFFF;
-    color: #5C6663;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--nav-text-muted);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .nav-search:focus-within {
-    border-color: var(--teal-dark);
-    box-shadow: 0 0 0 1px var(--teal-dark);
+    border-color: var(--copper-accent);
+    box-shadow: 0 0 0 1px var(--copper-accent);
 }
 
 .nav-search input {
@@ -86,12 +93,12 @@ body {
     background: transparent;
     outline: none;
     font-size: 0.875rem;
-    color: var(--text-dark);
+    color: var(--nav-text);
     font-family: inherit;
 }
 
 .nav-search input::placeholder {
-    color: #6E7875;
+    color: rgba(216, 210, 207, 0.65);
 }
 
 /* Right Navigation Links & Logout */
@@ -113,13 +120,14 @@ body {
     border-radius: 6px;
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--text-dark);
+    color: var(--nav-text-muted);
     text-decoration: none;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-link:hover {
-    background-color: rgba(20, 64, 62, 0.06);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF;
 }
 
 .nav-link svg {
@@ -133,17 +141,21 @@ body {
     flex-shrink: 0;
 }
 
-/* Active Tab (Burgundy Tint + Bottom Underline) */
+/* Active Tab (Burgundy Gradient Tint + Bottom Underline) */
 .nav-link.active {
-    background-color: rgba(110, 20, 35, 0.08);
-    color: var(--burgundy);
+    background: linear-gradient(
+        to bottom,
+        rgba(92, 22, 34, 0.2) 0%,
+        rgba(92, 22, 34, 0.75) 100%
+    );
+    color: #FFFFFF;
     font-weight: 600;
 }
 
 .nav-link.active::after {
     content: "";
     position: absolute;
-    bottom: -0.9rem;
+    bottom: -0.85rem;
     left: 0;
     right: 0;
     height: 3px;
@@ -165,7 +177,7 @@ body {
     border: none;
     border-radius: 6px;
     background: transparent;
-    color: var(--text-dark);
+    color: var(--nav-text-muted);
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 500;
@@ -174,7 +186,8 @@ body {
 }
 
 .btn-logout:hover {
-    background-color: rgba(20, 64, 62, 0.06);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF;
 }
 
 .btn-logout svg {
@@ -188,7 +201,7 @@ body {
     flex-shrink: 0;
 }
 
-/* Keep Solid & Outlined Buttons Available for Unauthenticated State / Page Actions */
+/* Solid & Outlined Buttons for Unauthenticated State / Page Actions */
 .btn-primary,
 .btn-outline {
     display: inline-flex;
@@ -219,13 +232,136 @@ body {
 
 .btn-outline {
     background-color: transparent;
-    color: var(--text-dark);
-    border: 1px solid var(--teal-dark);
+    color: var(--nav-text);
+    border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .btn-outline:hover {
-    background-color: var(--teal-dark);
+    background-color: rgba(255, 255, 255, 0.1);
     color: #FFFFFF;
+}
+
+/* Dropdown Wrapper */
+.nav-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.dropdown-toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-dropdown:hover .dropdown-toggle,
+.nav-dropdown:focus-within .dropdown-toggle,
+.nav-dropdown.is-open .dropdown-toggle {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+}
+
+/* Floating Menu Card (Light Version) */
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    min-width: 225px;
+    background-color: #FFFFFF;
+    border: 1.5px solid rgba(107, 26, 41, 0.25);
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(26, 36, 33, 0.12);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 1050;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+/* Invisible Hover Bridge so Mouse Doesn't Lose Focus Moving Down */
+.dropdown-menu::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 0;
+    right: 0;
+    height: 12px;
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu,
+.nav-dropdown.is-open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item.is-selected {
+    background-color: var(--bg-cream);
+    color: var(--burgundy);
+}
+
+.dropdown-item svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--copper-accent);
+    stroke-width: 1.8;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: rgba(26, 36, 33, 0.1);
+    margin: 6px 4px;
+}
+
+/* Page & Competition Section Spacing */
+.page-container {
+    padding: 3rem 2.5rem 5rem;
+}
+
+.page-header {
+    margin-bottom: 3rem;
+}
+
+.competition-section {
+    margin-bottom: 4rem;
+}
+
+.competition-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 2.25rem;
+}
+
+.folders-grid {
+    gap: 2.25rem 1.75rem;
+    padding-top: 1.25rem;
 }
 
 /* Responsive Adjustments */
@@ -255,106 +391,8 @@ body {
     .nav-search {
         max-width: none;
     }
-}
 
-/* Dropdown Wrapper */
-.nav-dropdown {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-}
-
-/* Trigger Button */
-.dropdown-toggle {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-/* Warm Gray Pill Background When Open or Hovered */
-.nav-dropdown:hover .dropdown-toggle,
-.nav-dropdown:focus-within .dropdown-toggle,
-.nav-dropdown.is-open .dropdown-toggle {
-    background-color: rgba(20, 64, 62, 0.08);
-    color: var(--text-dark);
-}
-
-/* Floating Menu Card (Left-Aligned Under Trigger with Burgundy Border) */
-.dropdown-menu {
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    min-width: 225px;
-    background-color: #FFFFFF;
-    border: 1.5px solid var(--burgundy);
-    border-radius: 10px;
-    box-shadow: 0 10px 25px rgba(26, 36, 33, 0.12);
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    z-index: 1050;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(6px);
-    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
-}
-
-/* Invisible Hover Bridge so Mouse Doesn't Lose Focus Moving Down */
-.dropdown-menu::before {
-    content: "";
-    position: absolute;
-    top: -12px;
-    left: 0;
-    right: 0;
-    height: 12px;
-}
-
-/* Open State (Hover, Keyboard Focus, or JS Click Toggle) */
-.nav-dropdown:hover .dropdown-menu,
-.nav-dropdown:focus-within .dropdown-menu,
-.nav-dropdown.is-open .dropdown-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-/* Menu Items */
-.dropdown-item {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.55rem 0.75rem;
-    border-radius: 6px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--text-dark);
-    text-decoration: none;
-    transition: background-color 0.15s ease;
-}
-
-.dropdown-item:hover,
-.dropdown-item.is-selected {
-    background-color: #F2EFE9;
-    color: var(--text-dark);
-}
-
-.dropdown-item svg {
-    width: 16px;
-    height: 16px;
-    stroke: var(--teal-dark);
-    stroke-width: 1.8;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex-shrink: 0;
-}
-
-/* Horizontal Divider Above Templates */
-.dropdown-divider {
-    height: 1px;
-    background-color: rgba(20, 64, 62, 0.12);
-    margin: 6px 4px;
+    .page-container {
+        padding: 2rem 1.25rem 3.5rem;
+    }
 }
