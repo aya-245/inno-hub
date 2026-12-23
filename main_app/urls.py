@@ -47,6 +47,7 @@ urlpatterns = [
     path('evaluations/', evaluation_views.EvaluationListView.as_view()),
     path('competitions/<int:competition_id>/evaluations/', evaluation_views.CompetitionEvaluationListView.as_view()),
     path('teams/<int:team_id>/evaluations/create/', evaluation_views.EvaluationCreateView.as_view()),
+    path('teams/<int:team_id>/evaluations/', evaluation_views.TeamEvaluationListView.as_view()),
     path('evaluations/<int:evaluation_id>/', evaluation_views.EvaluationDetailView.as_view()),
     path('evaluations/<int:evaluation_id>/edit/', evaluation_views.EvaluationUpdateView.as_view()),
     path('evaluations/<int:evaluation_id>/delete/', evaluation_views.EvaluationDeleteView.as_view()),

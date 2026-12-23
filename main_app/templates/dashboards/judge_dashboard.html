@@ -165,7 +165,7 @@
                                 <td>
                                     <div class="actions-group">
                                         {% if team.id in evaluated_team_ids %}
-                                            <a href="/teams/{{ team.id }}/evaluations/create/" class="btn btn-secondary">View Evaluation</a>
+                                            <a href="/teams/{{ team.id }}/evaluations" class="btn btn-secondary">View Evaluation</a>
                                         {% else %}
                                             <a href="/teams/{{ team.id }}/evaluations/create/" class="btn btn-primary">Evaluate ›</a>
                                         {% endif %}

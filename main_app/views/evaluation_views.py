@@ -92,3 +92,21 @@ class EvaluationDeleteView(DeleteView):
         return super().get_queryset().filter(
             judge_id=self.request.user
         )
+
+
+class TeamEvaluationListView(EvaluationAccessMixin, ListView):
+    model=Evaluation
+    template_name='evaluation/evaluation_list.html'
+    context_object_name = 'evaluations'
+
+    def get_queryset(self):
+        evaluations = super().get_queryset()
+        team = Team.objects.get(id=self.kwargs['team_id'])
+        return evaluations.filter(team_id = team)
+
+    def get_context_data(self, **kwargs) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["is_team"] = True
+        return context
+    
+    

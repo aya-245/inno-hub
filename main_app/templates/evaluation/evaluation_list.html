@@ -1,17 +1,50 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/evaluations.css' %}">
+{% endblock extra_css %}
 
 {% block content %}
-    <h1>Evaluations</h1>
-    <a href="/evaluations/create/">Create Evaluation</a>
+<main class="eval-page">
+  <header class="eval-header">
+    <div>
+      <h1>Evaluations</h1>
+      <p class="eval-subtitle">Review and manage team scores as registered ink-stamped evaluations</p>
+    </div>
+     {% if is_team %}
+      <a href="/evaluations/create/" class="btn-create-eval">+ Create Evaluation</a>
+    {% endif %}
+    
+  </header>
 
+  <section class="eval-grid">
     {% for oneEvaluation in evaluations %}
-        <div>
-            <p>Criteia:  <a href="/evaluations/{{oneEvaluation.id}}">{{ oneEvaluation.criteria_id}}</a></p>
-            <p>Team: {{ oneEvaluation.team_id}}<p> 
-            <span>Rating: {{ oneEvaluation.rating }}</span>
-            <a href="/evaluations/{{oneEvaluation.id}}/edit/">Edit</a>
+      <article class="stamp-card {% cycle 'stamp-card--teal' 'stamp-card--rouge' %}">
+        <div class="stamp-frame">
+          <div class="stamp-content">
+            <p class="stamp-criteria">
+              Criteria: {{ oneEvaluation.criteria_id }}
+            </p>
+            <p class="stamp-team">Team: {{ oneEvaluation.team_id }}</p>
+            <p class="stamp-score">{{ oneEvaluation.rating }} / {{ oneEvaluation.criteria_id.max_rating }} </p>
+            <p class="stamp-meta">Package Evaluation • Registered</p>
+          </div>
+
+          <div class="stamp-postmark" aria-hidden="true">
+            <span>Inno Hub</span>
+            <span>Evaluated</span>
+          </div>
+
+          <div class="stamp-footer">
+            <a href="/evaluations/{{ oneEvaluation.id }}/edit/" class="btn-stamp-edit">Edit</a>
+          </div>
         </div>
+      </article>
     {% empty %}
-        <p>No evaluations have been created yet.</p>
+      <p>No evaluations have been created yet.</p>
     {% endfor %}
+   
+  </section>
+</main>
 {% endblock content %}
