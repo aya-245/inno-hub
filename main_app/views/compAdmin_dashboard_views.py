@@ -48,7 +48,7 @@ class CompetitionAdminDashboardView(LoginRequiredMixin, UserPassesTestMixin, Tem
         ctx['competitions_count'] = competitions.count()
         ctx['open_competitions_count'] = competitions.filter(comp_status=Competition.Status.OPEN).count()
         ctx['teams_count'] = teams.count()
-        ctx['awards'] = Award.objects.filter(competition_id__in=competitions).count()
+        ctx['awards_count'] = Award.objects.filter(competition_id__in=competitions).count()
 
         ctx['pending_projects'] = pending_projects[:5]
         ctx['pending_projects_count'] = pending_projects.count()

@@ -425,12 +425,34 @@
   white-space: nowrap;
 }
 
-/* List Container */
+/* List Container - Scrollable after ~2 to 3 items */
 .side-card-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin-bottom: 18px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Custom Sleek Scrollbar */
+.side-card-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.side-card-list::-webkit-scrollbar-track {
+  background: #F4F1EB;
+  border-radius: 999px;
+}
+
+.side-card-list::-webkit-scrollbar-thumb {
+  background: #D6CEC0;
+  border-radius: 999px;
+}
+
+.side-card-list::-webkit-scrollbar-thumb:hover {
+  background: #B48236;
 }
 
 /* Individual Award / Criteria Item */
@@ -500,6 +522,26 @@
   line-height: 1.3;
 }
 
+/* Winner Badge (shown when a team is assigned to an award) */
+.winner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  margin-top: 2px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.winner-badge svg {
+  flex-shrink: 0;
+}
+
 /* Criteria Percentage Pill */
 .weight-pill {
   background: #FDF5E6;
@@ -513,7 +555,7 @@
   flex-shrink: 0;
 }
 
-/* Right Action Icons (Delete) */
+/* Right Action Icons (Assign, Edit, Delete) */
 .item-actions {
   display: flex;
   align-items: center;
@@ -545,6 +587,14 @@
   background: rgba(20, 64, 62, 0.08);
 }
 
+.icon-btn.assign {
+  color: #9A6B21;
+}
+
+.icon-btn.assign:hover {
+  background: rgba(180, 130, 54, 0.12);
+}
+
 .icon-btn.delete {
   color: #6E1423;
 }
@@ -558,6 +608,10 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+.side-card-footer.single-action {
+  grid-template-columns: 1fr;
 }
 
 .btn-side-primary,
