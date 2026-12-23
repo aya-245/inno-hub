@@ -19,7 +19,7 @@ class AwardCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
         return super().form_valid(form)
 
     def get_success_url(self):
-        return f'/competitions/{self.object.competition_id.id}/awards'
+        return f'/competitions/{self.object.competition_id.pk}/'
 
 # get all awards
 class AwardListView(ListView):
@@ -45,7 +45,7 @@ class AwardUpdateView(LoginRequiredMixin, UpdateView):
         )
 
     def get_success_url(self):
-        return f'/competitions/{self.object.competition_id.id}/awards'
+        return f'/competitions/{self.object.competition_id.id}/'
         
 
 # delete award
@@ -60,11 +60,11 @@ class AwardDeleteView(LoginRequiredMixin, DeleteView):
         )
 
     def get_success_url(self):
-        return f'/competitions/{self.object.competition_id.id}/awards'
+        return f'/competitions/{self.object.competition_id.id}/'
 
 class AssignWiningTeam(LoginRequiredMixin, UpdateView):
     model = Award
-    template_name = 'awards/award_form.html'
+    template_name = 'awards/award_team.html'
     form_class = AsignWiningTeam
     pk_url_kwarg = 'award_id'
 
@@ -74,4 +74,10 @@ class AssignWiningTeam(LoginRequiredMixin, UpdateView):
         )
 
     def get_success_url(self):
-        return f'/competitions/{self.object.competition_id.id}/awards'
+        return f'/competitions/{self.object.competition_id.id}/'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['name'] = self.object.name
+        return context
+    

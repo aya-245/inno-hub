@@ -7,7 +7,6 @@ class CriteriaCreateView(CreateView):
     model = Criteria
     template_name='criteria/criteria_form.html'
     form_class= CriteriaForm
-    success_url='/criteria'    
 
     def get_queryset(self):
         criteria = super().get_queryset()
@@ -20,7 +19,7 @@ class CriteriaCreateView(CreateView):
         return super().form_valid(form)
     
     def get_success_url(self):
-        return f'/competitions/{self.object.competition_id.pk}/criteria'
+        return f'/competitions/{self.object.competition_id.pk}/'
     
 
 class CriteriaListView(LoginRequiredMixin, ListView):
@@ -46,7 +45,6 @@ class CriteriaUpdateView(LoginRequiredMixin, UpdateView):
     model = Criteria
     template_name = 'criteria/criteria_form.html'
     form_class = CriteriaForm
-    success_url = "/criteria/"
     pk_url_kwarg = 'criteria_id'
 
     def get_queryset(self):
@@ -55,9 +53,11 @@ class CriteriaUpdateView(LoginRequiredMixin, UpdateView):
             return criteria
         return criteria.filter(competition_id__comp_Admin=self.request.user)
 
-class CriteriaDeleteView(UserPassesTestMixin, LoginRequiredMixin, DeleteView):
+    def get_success_url(self):
+        return f'/competitions/{self.object.competition_id.pk}/'
+
+class CriteriaDeleteView(LoginRequiredMixin, DeleteView):
     model= Criteria
-    success_url='/criteria/'
     pk_url_kwarg='criteria_id'
 
     def get_queryset(self):
@@ -65,3 +65,6 @@ class CriteriaDeleteView(UserPassesTestMixin, LoginRequiredMixin, DeleteView):
         if self.request.user.role == CustomUser.Roles.ADMIN:
             return criteria
         return criteria.filter(competition_id__comp_Admin=self.request.user)
+
+    def get_success_url(self):
+        return f'/competitions/{self.object.competition_id.pk}/'
