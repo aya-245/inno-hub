@@ -2,6 +2,8 @@ from ..models import Evaluation, CustomUser, Competition, Team, Criteria
 from ..forms import EvaluationForm
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
+from functools import cached_property
+from django.shortcuts import get_object_or_404
 
 from django.db.models import Avg
 from django.db.models.functions import Round
@@ -10,7 +12,7 @@ from django.db.models.functions import Round
 def calculate_team_points(team):
     evaluations = Evaluation.objects.filter(team_id=team)
     result = evaluations.aggregate(
-        points=Round(Avg("rating", default=0), 2)
+        points=Round(Avg('rating', default=0), 2)
     )
     team.total_points = int(result['points'])
     team.save(update_fields=['total_points'])
@@ -36,6 +38,10 @@ class EvaluationCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     template_name='evaluation/evaluation_form.html'
     form_class= EvaluationForm
     success_url='/evaluations'
+
+    @cached_property
+    def team(self):
+        return get_object_or_404(Team, pk=self.kwargs['team_id'])
 
     def form_valid(self, form):
         form.instance.judge_id = self.request.user
@@ -74,7 +80,7 @@ class EvaluationUpdateView(UpdateView):
     model = Evaluation
     template_name = 'evaluation/evaluation_form.html'
     form_class = EvaluationForm
-    success_url = "/evaluations/"
+    success_url = '/evaluations/'
     pk_url_kwarg = 'evaluation_id'
 
     def get_queryset(self):
@@ -106,8 +112,8 @@ class TeamEvaluationListView(EvaluationAccessMixin, ListView):
 
     def get_context_data(self, **kwargs) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        context["is_team"] = True
-        context["team_id"] = self.kwargs['team_id']
+        context['is_team'] = True
+        context['team_id'] = self.kwargs['team_id']
         return context
     
     

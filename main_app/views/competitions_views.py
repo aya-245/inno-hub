@@ -45,8 +45,8 @@ class CompetitionDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['awards'] = Award.objects.all()
-        context['criteria'] = Criteria.objects.all()
+        context['awards'] = Award.objects.filter(competition_id=self.kwargs['competition_id'])
+        context['criteria'] = Criteria.objects.filter(competition_id=self.kwargs['competition_id'])
         return context
 
 # update competition

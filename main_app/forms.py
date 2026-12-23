@@ -13,7 +13,7 @@ class CompetitionForm(forms.ModelForm):
             accepted=True
         ),
         required=False,
-        label="Assign Competition Admin"
+        label='Assign Competition Admin'
     )
 
     class Meta:
@@ -40,7 +40,7 @@ class CompetitionForm(forms.ModelForm):
         start_date = cleaned_data.get('start_date')
         end_date = cleaned_data.get('end_date')
         if start_date and end_date and end_date < start_date:
-            raise ValidationError("End date cannot be earlier than start date.")
+            raise ValidationError('End date cannot be earlier than start date.')
         return cleaned_data
 # award
 class AwardForm(forms.ModelForm):
@@ -158,6 +158,22 @@ class EvaluationForm(forms.ModelForm):
         widgets = {
             'rating': forms.NumberInput(attrs={'min': 0}),
         }
+
+    def clean(self):
+        cleaned = super().clean()
+        criteria = cleaned.get('criteria_id')
+        rating = cleaned.get('rating')
+
+        if criteria and rating is not None and rating > criteria.max_rating:
+            self.add_error('rating', f'The maximum rating is {criteria.max_rating}.')
+
+        if criteria and Evaluation.objects.filter(
+            team_id=self.instance.team_id,
+            judge_id=self.instance.judge_id,
+            criteria_id=criteria,
+        ).exists():
+            raise ValidationError('You have already rated this criteria for this team.')
+        return cleaned
 
 # critera
 class CriteriaForm(forms.ModelForm):
