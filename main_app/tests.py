@@ -1,10 +1,11 @@
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from django.test import RequestFactory, SimpleTestCase
 from django.urls import reverse
 
 from .views.participant_dashboard_views import ParticipantDashboardView
+from .views.teams_views import AssignJudgeView
 
 
 class ParticipantDashboardViewTests(SimpleTestCase):
@@ -30,3 +31,43 @@ class ParticipantDashboardViewTests(SimpleTestCase):
             reverse('participant_competition_dashboard', args=[42]),
             '/dashboard/competitions/42/participant/',
         )
+
+
+class AssignJudgeViewTests(SimpleTestCase):
+    def setUp(self):
+        self.request = RequestFactory().post('/teams/42/judges/add/', {'judge': '7'})
+        self.request.user = SimpleNamespace(is_authenticated=True, role='Admin')
+        self.view = AssignJudgeView()
+        self.view.setup(self.request, team_id=42)
+
+    def test_valid_assignment_adds_judge_and_redirects(self):
+        team = Mock(pk=42)
+        judge = Mock()
+        form = Mock()
+        form.is_valid.return_value = True
+        form.cleaned_data = {'judge': judge}
+
+        with patch('main_app.views.teams_views.Team.objects.get', return_value=team):
+            with patch('main_app.views.teams_views.AssignJudgeForm', return_value=form):
+                response = self.view.post(self.request, team_id=42)
+
+        team.assigned_judges.add.assert_called_once_with(judge)
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, '/teams/42/')
+
+    def test_invalid_assignment_renders_bound_form(self):
+        team = Mock(pk=42)
+        form = Mock()
+        form.is_valid.return_value = False
+        response = object()
+
+        with patch('main_app.views.teams_views.Team.objects.get', return_value=team):
+            with patch('main_app.views.teams_views.AssignJudgeForm', return_value=form):
+                with patch('main_app.views.teams_views.AssignBoothForm'):
+                    with patch('main_app.views.teams_views.AddMemberForm'):
+                        with patch('main_app.views.teams_views.render', return_value=response) as render:
+                            result = self.view.post(self.request, team_id=42)
+
+        self.assertIs(result, response)
+        self.assertEqual(render.call_args.args[1], 'teams/team_details.html')
+        self.assertIs(render.call_args.args[2]['judge_form'], form)
