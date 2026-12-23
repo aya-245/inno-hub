@@ -2,7 +2,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
 from django.db.models import Q
 from django.views.generic import FormView
-from django.shortcuts import get_object_or_404, redirect
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views import View
 from functools import cached_property
 
@@ -184,7 +184,14 @@ class AssignJudgeView(LoginRequiredMixin, UserPassesTestMixin, View):
         form = AssignJudgeForm(request.POST, team=team)
         if form.is_valid():
             team.assigned_judges.add(form.cleaned_data['judge'])
-        return redirect(f'/teams/{team.pk}/')
+            return redirect(f'/teams/{team.pk}/')
+
+        return render(request, 'teams/team_details.html', {
+            'team': team,
+            'judge_form': form,
+            'booth_form': AssignBoothForm(),
+            'add_member_form': AddMemberForm(team=team),
+        })
 
 
 class RemoveJudgeView(AssignJudgeView):
