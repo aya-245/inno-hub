@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+{% endblock head %}
+
+{% block content %}
+<div class="form-wrapper">
+    <div class="form-card">
+        <span class="form-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                <path d="M5 17L5.8 19.2L8 20L5.8 20.8L5 23L4.2 20.8L2 20L4.2 19.2L5 17Z"/>
+            </svg>
+            Competition Awards
+        </span>
+
+        <div class="form-header">
+            <div class="header-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="6"></circle>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+            </div>
+            <div class="header-text">
+                <h1> {{name}} Award</h1>
+                <p class="form-subtitle">
+                    Award the winning team.
+                </p>
+            </div>
+        </div>
+
+        <form method="post" class="styled-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="form-fields-container">
+                <div class="field-group">
+                    <label for="{{ form.team_id.id_for_label }}" class="field-label">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="5"></circle>
+                            <path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5"></path>
+                        </svg>
+                        <span>{{ form.team_id.label }}</span>
+                    </label>
+                    {{ form.team_id.errors }}
+                    {{ form.team_id }}
+                    {% if form.team_id.help_text %}
+                        <span class="helptext">{{ form.team_id.help_text }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="/dashboard" class="btn-outline">Cancel</a>
+                <button type="submit" class="btn-teal">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                        <path d="M5 17L5.8 19.2L8 20L5.8 20.8L5 23L4.2 20.8L2 20L4.2 19.2L5 17Z"/>
+                    </svg>
+                    <span>Award Team</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}
