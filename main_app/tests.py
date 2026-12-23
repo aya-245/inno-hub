@@ -5,7 +5,7 @@ from django.test import RequestFactory, SimpleTestCase
 from django.urls import reverse
 
 from .views.participant_dashboard_views import ParticipantDashboardView
-from .views.teams_views import AssignJudgeView
+from .views.teams_views import AddMemberView, AssignJudgeView
 
 
 class ParticipantDashboardViewTests(SimpleTestCase):
@@ -71,3 +71,26 @@ class AssignJudgeViewTests(SimpleTestCase):
         self.assertIs(result, response)
         self.assertEqual(render.call_args.args[1], 'teams/team_details.html')
         self.assertIs(render.call_args.args[2]['judge_form'], form)
+
+
+class AddMemberViewTests(SimpleTestCase):
+    def setUp(self):
+        self.request = RequestFactory().post('/teams/42/members/add', {'cpr': 'incorrect'})
+        self.request.user = SimpleNamespace(is_authenticated=True)
+        self.view = AddMemberView()
+        self.view.setup(self.request, team_id=42)
+        self.view.team = Mock(pk=42)
+
+    def test_invalid_cpr_renders_team_details_with_dialog_open(self):
+        form = Mock()
+        response = object()
+
+        with patch('main_app.views.teams_views.AssignJudgeForm'):
+            with patch('main_app.views.teams_views.AssignBoothForm'):
+                with patch('main_app.views.teams_views.render', return_value=response) as render:
+                    result = self.view.form_invalid(form)
+
+        self.assertIs(result, response)
+        self.assertEqual(render.call_args.args[1], 'teams/team_details.html')
+        self.assertIs(render.call_args.args[2]['add_member_form'], form)
+        self.assertTrue(render.call_args.args[2]['open_add_member_dialog'])
