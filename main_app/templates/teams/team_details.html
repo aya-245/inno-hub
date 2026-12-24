@@ -85,9 +85,11 @@
                 </div>
 
                 {% if user.role == 'Admin' or user.role == 'CompAdmin' and user == team.competition_id.comp_Admin %}
-                    <form method="post" action="/teams/{{ team.id }}/booth/" style="margin-bottom: 18px;">
+                    <form method="post" action="/teams/{{ team.id }}/booth/" class="inline-action-form">
                         {% csrf_token %}
-                        {{ booth_form.as_p }}
+                        <div class="form-fields">
+                            {{ booth_form.as_p }}
+                        </div>
                         <button type="submit" class="btn btn-outline-neutral btn-sm">Set booth number</button>
                     </form>
                 {% endif %}
@@ -181,10 +183,12 @@
                     {% endfor %}
                 </ul>
 
-                {% if user.role == 'Admin' or user.role == 'CompAdmin' %}
-                    <form method="post" action="/teams/{{ team.id }}/judges/add/" style="margin-top: 14px;">
+                {% if user.role == 'Admin' or user.role == 'CompAdmin' and user == team.competition_id.comp_Admin %}
+                    <form method="post" action="/teams/{{ team.id }}/judges/add/" class="stacked-action-form">
                         {% csrf_token %}
-                        {{ judge_form.as_p }}
+                        <div class="form-fields">
+                            {{ judge_form.as_p }}
+                        </div>
                         <button type="submit" class="btn btn-primary btn-sm btn-full">Assign judge</button>
                     </form>
                 {% endif %}
@@ -223,7 +227,7 @@
             <button type="button" class="modal-close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
         </div>
 
-        <form method="post" action="/teams/{{ team.pk }}/members/add">
+        <form method="post" action="/teams/{{ team.id }}/members/add/">
             {% csrf_token %}
             <div class="modal-body">
                 {{ add_member_form.as_p }}
@@ -239,6 +243,10 @@
 <script>
   const dialog = document.getElementById('addMemberDialog');
   if (dialog) {
+    {% if open_add_member_dialog or add_member_form.errors or add_member_form.non_field_errors %}
+      dialog.showModal();
+    {% endif %}
+
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
     });
